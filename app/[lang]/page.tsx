@@ -13,6 +13,7 @@ import { SoundPlayerProvider } from "@/components/sounds/SoundPlayerProvider";
 import SoundCard from "@/components/sounds/SoundCard";
 import { MEMES, getMemePosterUrl } from "@/lib/memes-data";
 import { EMOJIS, getEmojiUrl } from "@/lib/emojis-data";
+import RecommendedProducts from "@/components/RecommendedProducts";
 
 // Revalidate periodically so newly uploaded sounds appear in the spotlight
 // without requiring a redeploy.
@@ -268,6 +269,8 @@ export default async function Home({ params }: Props) {
           </Link>
         </div>
       </section>
+
+      <RecommendedProducts lang={currentLang} />
     </main>
   );
 }

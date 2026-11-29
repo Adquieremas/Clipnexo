@@ -1,0 +1,29 @@
+import type { SupportedLang } from "./routes";
+
+export type RecommendedProduct = {
+  id: string;
+  url: string;
+  name: string;
+  description: Record<SupportedLang, string>;
+  badge: Record<SupportedLang, string>;
+};
+
+// Curated affiliate/partner products relevant to content creators. Links use
+// rel="sponsored noopener" and are disclosed as affiliate links in the UI.
+export const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
+  {
+    id: "mega-pack-creador-de-contenido",
+    url: "https://go.hotmart.com/O82869476Q?dp=1",
+    name: "Mega Pack Creador de Contenido",
+    description: {
+      es: "Pack de recursos digitales: efectos de sonido, emojis, memes, iconos, motion backgrounds, videos y más para tus ediciones.",
+      en: "Digital resource bundle: sound effects, emojis, memes, icons, motion backgrounds, videos and more for your edits.",
+      pt: "Pacote de recursos digitais: efeitos sonoros, emojis, memes, ícones, motion backgrounds, vídeos e mais para suas edições.",
+    },
+    badge: {
+      es: "Recomendado",
+      en: "Recommended",
+      pt: "Recomendado",
+    },
+  },
+];
