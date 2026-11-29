@@ -58,6 +58,7 @@ export const footerContent: Record<string, FooterLangContent> = {
           { label: "Generador de hashtags", routeKey: "tiktokHashtags" },
           { label: "Contador de caracteres", routeKey: "socialMediaCharacterCounter" },
           { label: "Crear textos para redes sociales", routeKey: "socialMediaTextGenerator" },
+          { label: "Recomendaciones para creadores", routeKey: "recommendedProducts" },
         ],
       },
       {
@@ -113,6 +114,7 @@ export const footerContent: Record<string, FooterLangContent> = {
           { label: "Hashtag generator", routeKey: "tiktokHashtags" },
           { label: "Character counter", routeKey: "socialMediaCharacterCounter" },
           { label: "Social media text generator", routeKey: "socialMediaTextGenerator" },
+          { label: "Recommendations for creators", routeKey: "recommendedProducts" },
         ],
       },
       {
@@ -168,6 +170,7 @@ export const footerContent: Record<string, FooterLangContent> = {
           { label: "Gerador de hashtags", routeKey: "tiktokHashtags" },
           { label: "Contador de caracteres", routeKey: "socialMediaCharacterCounter" },
           { label: "Gerador de textos para redes sociais", routeKey: "socialMediaTextGenerator" },
+          { label: "Recomendações para criadores", routeKey: "recommendedProducts" },
         ],
       },
       {

@@ -42,6 +42,9 @@ Clipnexo helps users:
 - [Free memes (ES)](https://clipnexo.com/es/memes-gratis)
 - [Free memes (EN)](https://clipnexo.com/en/free-memes)
 - [Free memes (PT)](https://clipnexo.com/pt/memes-gratis)
+- [Recomendaciones para creadores (ES)](https://clipnexo.com/es/recomendaciones)
+- [Recommendations for creators (EN)](https://clipnexo.com/en/recommendations)
+- [Recomendações para criadores (PT)](https://clipnexo.com/pt/recomendacoes)
 
 ## TikTok creator tools
 

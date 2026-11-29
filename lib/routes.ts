@@ -20,6 +20,7 @@ export type RouteKey =
   | "memesLibrary"
   | "stickersLibrary"
   | "soundStickerGenerator"
+  | "recommendedProducts"
   | "socialMediaTextGenerator"
   | "youtubeTagGenerator"
   | "youtubeTagExtractor"
@@ -171,6 +172,11 @@ export const localizedRoutes: Readonly<Record<RouteKey, Readonly<Record<Supporte
     es: "/es/generador-stickers-sonido-whatsapp",
     en: "/en/sound-sticker-generator-whatsapp",
     pt: "/pt/gerador-figurinhas-som-whatsapp",
+  },
+  recommendedProducts: {
+    es: "/es/recomendaciones",
+    en: "/en/recommendations",
+    pt: "/pt/recomendacoes",
   },
   socialMediaTextGenerator: {
     es: "/es/crear-textos-redes-sociales",
@@ -445,6 +451,7 @@ export const indexableRouteKeys: readonly RouteKey[] = [
   "memesLibrary",
   "stickersLibrary",
   "soundStickerGenerator",
+  "recommendedProducts",
   "socialMediaTextGenerator",
   "youtubeTagGenerator",
   "youtubeTagExtractor",

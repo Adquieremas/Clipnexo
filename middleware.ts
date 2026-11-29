@@ -21,6 +21,7 @@ const INTERNAL_ROUTE_SEGMENTS: Partial<Record<RouteKey, string>> = {
   memesLibrary: "/memes-gratis",
   stickersLibrary: "/stickers-whatsapp",
   soundStickerGenerator: "/generador-stickers-sonido-whatsapp",
+  recommendedProducts: "/recomendaciones",
   socialMediaTextGenerator: "/crear-textos-redes-sociales",
   youtubeTagGenerator: "/generador-etiquetas-youtube",
   youtubeTagExtractor: "/extractor-etiquetas-youtube",
