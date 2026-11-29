@@ -41,4 +41,19 @@ export const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
       pt: "Recomendado",
     },
   },
+  {
+    id: "subtitulos-dinamicos-davinci-resolve",
+    url: "https://go.hotmart.com/U107730904Y",
+    name: "Subtítulos Dinámicos - Plugin DaVinci Resolve",
+    description: {
+      es: "Plugin para DaVinci Resolve que transcribe tu video y genera subtítulos dinámicos automáticos, con un pack de más de 180 efectos de sonido incluido.",
+      en: "A DaVinci Resolve plugin that transcribes your video and auto-generates dynamic subtitles, including a pack of 180+ sound effects.",
+      pt: "Plugin para DaVinci Resolve que transcreve seu vídeo e gera legendas dinâmicas automáticas, com um pacote de mais de 180 efeitos sonoros incluído.",
+    },
+    badge: {
+      es: "Recomendado",
+      en: "Recommended",
+      pt: "Recomendado",
+    },
+  },
 ];
