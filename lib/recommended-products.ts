@@ -26,4 +26,19 @@ export const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
       pt: "Recomendado",
     },
   },
+  {
+    id: "mega-pack-2000-libros-audiolibros",
+    url: "https://go.hotmart.com/X92913484H",
+    name: "Mega Pack 2000 Libros y Audiolibros",
+    description: {
+      es: "Colección de libros y audiolibros sobre ventas, marketing, superación y crecimiento personal, útil para mejorar tu marca personal como creador.",
+      en: "Collection of books and audiobooks on sales, marketing, self-improvement and personal growth, useful for building your personal brand as a creator.",
+      pt: "Coleção de livros e audiolivros sobre vendas, marketing, superação e crescimento pessoal, útil para fortalecer sua marca pessoal como criador.",
+    },
+    badge: {
+      es: "Recomendado",
+      en: "Recommended",
+      pt: "Recomendado",
+    },
+  },
 ];
