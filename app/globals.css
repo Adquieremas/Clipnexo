@@ -10,6 +10,7 @@
   --accent: #52525b;
   --accent-hover: #71717a;
   --accent-soft: rgba(113, 113, 122, 0.14);
+  --accent-text: #d4d4d8;
 }
 
 /* RESET */
@@ -103,7 +104,7 @@ input::placeholder, textarea::placeholder {
 }
 
 .nav-link:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   background: var(--surface);
 }
 
@@ -132,7 +133,7 @@ input::placeholder, textarea::placeholder {
 
 .nav-btn:hover,
 .nav-dropdown:hover .nav-btn {
-  color: var(--accent);
+  color: var(--accent-text);
   background: var(--surface);
 }
 
@@ -172,7 +173,7 @@ input::placeholder, textarea::placeholder {
 }
 
 .nav-dropdown.nav-dropdown-open .nav-btn {
-  color: var(--accent);
+  color: var(--accent-text);
   background: var(--surface);
 }
 
@@ -194,7 +195,7 @@ input::placeholder, textarea::placeholder {
 
 .nav-dropdown-link:hover {
   background: var(--surface);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* Tools mega menu */
@@ -224,7 +225,7 @@ input::placeholder, textarea::placeholder {
 }
 
 .nav-tools-dropdown.nav-dropdown-open .nav-btn {
-  color: var(--accent);
+  color: var(--accent-text);
   background: var(--surface);
 }
 
@@ -285,7 +286,7 @@ input::placeholder, textarea::placeholder {
 
 .nav-tool-group-title a:hover,
 .nav-tool-section-title:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .nav-tool-group-sections-split {
@@ -336,7 +337,7 @@ input::placeholder, textarea::placeholder {
 
 .nav-tool-option:hover,
 .nav-tool-option:focus-visible {
-  color: var(--accent);
+  color: var(--accent-text);
   background: var(--accent-soft);
   border-color: rgba(113, 113, 122, 0.25);
   transform: translateY(-1px);
@@ -404,7 +405,7 @@ input::placeholder, textarea::placeholder {
 
 .nav-tool-option:hover .nav-tool-option-name,
 .nav-tool-option:focus-visible .nav-tool-option-name {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .nav-tool-option-desc {
@@ -429,7 +430,7 @@ input::placeholder, textarea::placeholder {
   justify-content: center;
   gap: 6px;
   text-decoration: none;
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 14px;
   font-weight: 700;
   padding: 9px;
@@ -490,7 +491,7 @@ input::placeholder, textarea::placeholder {
 
 .language-trigger:hover,
 .language-selector-open .language-trigger {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(113, 113, 122, 0.3);
   background: var(--surface);
 }
@@ -557,12 +558,12 @@ input::placeholder, textarea::placeholder {
 
 .language-option:hover,
 .language-option:focus-visible {
-  color: var(--accent);
+  color: var(--accent-text);
   background: var(--accent-soft);
 }
 
 .language-option-active {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .language-check {
@@ -708,7 +709,7 @@ input::placeholder, textarea::placeholder {
 
   .mobile-drawer-close:hover {
     background: var(--surface);
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   .mobile-drawer-body {
@@ -849,7 +850,7 @@ input::placeholder, textarea::placeholder {
     min-height: 44px;
     margin-top: 10px;
     padding: 10px 12px;
-    color: var(--accent);
+    color: var(--accent-text);
     background: linear-gradient(90deg, var(--surface), var(--surface));
     border-radius: 10px;
     font-size: 13px;
@@ -948,7 +949,7 @@ input::placeholder, textarea::placeholder {
 
   .mobile-language-option:hover,
   .mobile-language-option-active {
-    color: var(--accent);
+    color: var(--accent-text);
     background: var(--surface);
     box-shadow: 0 2px 8px rgba(63, 53, 111, 0.09);
   }
@@ -976,7 +977,7 @@ input::placeholder, textarea::placeholder {
   }
 
   .mobile-footer-link:hover {
-    color: var(--accent);
+    color: var(--accent-text);
     background: var(--surface);
   }
 
@@ -1244,7 +1245,7 @@ input::placeholder, textarea::placeholder {
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 14px;
   font-weight: 700;
   line-height: 1;
@@ -1311,7 +1312,7 @@ input::placeholder, textarea::placeholder {
 .tool-link-grid a {
   border: 1px solid var(--border);
   border-radius: 10px;
-  color: var(--accent);
+  color: var(--accent-text);
   background: var(--surface);
   font-size: 16px;
   font-weight: 700;
@@ -1475,7 +1476,7 @@ input::placeholder, textarea::placeholder {
 .blog-featured-category {
   font-size: 13px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -1492,7 +1493,7 @@ input::placeholder, textarea::placeholder {
 }
 
 .blog-featured-link h3:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .blog-featured-excerpt {
@@ -1513,7 +1514,7 @@ input::placeholder, textarea::placeholder {
   padding: 8px 16px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 14px;
   font-weight: 600;
   background: var(--surface);
@@ -1539,7 +1540,7 @@ input::placeholder, textarea::placeholder {
 .blog-card-category {
   font-size: 12px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -1557,7 +1558,7 @@ input::placeholder, textarea::placeholder {
 }
 
 .blog-card-link:hover .blog-card-title {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .blog-card-excerpt {
@@ -1589,7 +1590,7 @@ input::placeholder, textarea::placeholder {
 .blog-interlink {
   border: 1px solid var(--border);
   border-radius: 10px;
-  color: var(--accent);
+  color: var(--accent-text);
   background: var(--surface);
   font-size: 15px;
   font-weight: 700;
@@ -1623,7 +1624,7 @@ input::placeholder, textarea::placeholder {
 }
 
 .blog-breadcrumb-link {
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: none;
 }
 
@@ -1654,7 +1655,7 @@ input::placeholder, textarea::placeholder {
   display: inline-block;
   font-size: 13px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   margin-bottom: 8px;
@@ -1853,7 +1854,7 @@ input::placeholder, textarea::placeholder {
 .blog-tool-card {
   border: 1px solid var(--border);
   border-radius: 10px;
-  color: var(--accent);
+  color: var(--accent-text);
   background: var(--surface);
   font-size: 14px;
   font-weight: 700;
@@ -1898,7 +1899,7 @@ input::placeholder, textarea::placeholder {
 .blog-related-category {
   font-size: 12px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -2053,7 +2054,7 @@ input::placeholder, textarea::placeholder {
   flex: none;
   font-size: 14px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -2338,7 +2339,7 @@ input::placeholder, textarea::placeholder {
   height: 44px;
   border-radius: 12px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
   border: 1px solid rgba(113, 113, 122, 0.18);
   transition: background 0.18s ease, color 0.18s ease;
 }
@@ -2346,7 +2347,7 @@ input::placeholder, textarea::placeholder {
 .home-tool-card:hover .home-tool-card-icon,
 .home-tool-card:focus-visible .home-tool-card-icon {
   background: rgba(113, 113, 122, 0.18);
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(113, 113, 122, 0.28);
 }
 
@@ -2427,7 +2428,7 @@ input::placeholder, textarea::placeholder {
 .home-cluster-link:hover {
   border-color: rgba(113, 113, 122, 0.45);
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .home-blog-grid {
@@ -2460,7 +2461,7 @@ input::placeholder, textarea::placeholder {
   align-self: flex-start;
   font-size: 11px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   background: var(--accent-soft);
@@ -2546,7 +2547,7 @@ input::placeholder, textarea::placeholder {
 .home-diff-check {
   flex-shrink: 0;
   margin-top: 1px;
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 18px;
   font-weight: 800;
 }
@@ -2554,7 +2555,7 @@ input::placeholder, textarea::placeholder {
 .home-blog-readmore {
   font-size: 13px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-top: 4px;
 }
 
@@ -3224,7 +3225,7 @@ input::placeholder, textarea::placeholder {
 }
 
 .sound-card-icon-btn-active {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: var(--border);
   background: var(--surface);
 }
@@ -3441,7 +3442,7 @@ input::placeholder, textarea::placeholder {
 }
 
 .sound-detail-btn-active {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: var(--border);
   background: var(--surface);
 }
