@@ -16,7 +16,7 @@ export type ClusterContent = {
 const clusters: Record<string, Record<SupportedLang, ClusterContent>> = {
   tiktok: {
     es: {
-      metaTitle: "Herramientas para TikTok gratis | Clipnexo",
+      metaTitle: "Herramientas para TikTok gratis",
       metaDescription: "Explora herramientas gratis para TikTok: genera hashtags, captions, bios, ideas y ganchos virales online.",
       h1: "Herramientas para TikTok gratis",
       intro: "Descubre todas las herramientas de Clipnexo para TikTok. Genera hashtags, captions, bios, ideas de contenido y ganchos virales. Todo gratis y sin instalar nada.",
@@ -35,7 +35,7 @@ const clusters: Record<string, Record<SupportedLang, ClusterContent>> = {
       ],
     },
     en: {
-      metaTitle: "Free TikTok Tools Online | Clipnexo",
+      metaTitle: "Free TikTok Tools Online",
       metaDescription: "Explore free TikTok tools: generate hashtags, captions, bios, video ideas and viral hooks online.",
       h1: "Free TikTok Tools",
       intro: "Discover all Clipnexo tools for TikTok. Generate hashtags, captions, bios, content ideas and viral hooks. All free with no installation required.",
@@ -54,7 +54,7 @@ const clusters: Record<string, Record<SupportedLang, ClusterContent>> = {
       ],
     },
     pt: {
-      metaTitle: "Ferramentas para TikTok grátis | Clipnexo",
+      metaTitle: "Ferramentas para TikTok grátis",
       metaDescription: "Explore ferramentas grátis para TikTok: gere hashtags, legendas, bios, ideias e ganchos virais online.",
       h1: "Ferramentas para TikTok grátis",
       intro: "Descubra todas as ferramentas do Clipnexo para TikTok. Gere hashtags, legendas, bios, ideias de conteúdo e ganchos virais. Tudo grátis sem instalar nada.",
@@ -75,7 +75,7 @@ const clusters: Record<string, Record<SupportedLang, ClusterContent>> = {
   },
   youtube: {
     es: {
-      metaTitle: "Herramientas de YouTube gratis | Clipnexo",
+      metaTitle: "Herramientas de YouTube gratis",
       metaDescription: "Usa herramientas gratis para YouTube: genera títulos, etiquetas, hashtags, descripciones, miniaturas, enlaces y calcula métricas útiles.",
       h1: "Herramientas de YouTube gratis",
       intro: "Explora todas las herramientas de Clipnexo para YouTube. Genera títulos, etiquetas, hashtags, descripciones, extrae información, descarga miniaturas y calcula métricas para optimizar tus videos.",
@@ -96,7 +96,7 @@ const clusters: Record<string, Record<SupportedLang, ClusterContent>> = {
       ],
     },
     en: {
-      metaTitle: "Free YouTube Tools Online | Clipnexo",
+      metaTitle: "Free YouTube Tools Online",
       metaDescription: "Use free YouTube tools: generate titles, tags, hashtags, descriptions, thumbnails, links and calculate useful metrics.",
       h1: "Free YouTube Tools",
       intro: "Explore all Clipnexo tools for YouTube. Generate titles, tags, hashtags, descriptions, extract info, download thumbnails and calculate metrics to optimize your videos.",
@@ -117,7 +117,7 @@ const clusters: Record<string, Record<SupportedLang, ClusterContent>> = {
       ],
     },
     pt: {
-      metaTitle: "Ferramentas para YouTube grátis | Clipnexo",
+      metaTitle: "Ferramentas para YouTube grátis",
       metaDescription: "Use ferramentas grátis para YouTube: gere títulos, tags, hashtags, descrições, miniaturas, links e calcule métricas úteis.",
       h1: "Ferramentas para YouTube grátis",
       intro: "Explore todas as ferramentas do Clipnexo para YouTube. Gere títulos, tags, hashtags, descrições, extraia informações, baixe miniaturas e calcule métricas para otimizar seus vídeos.",
@@ -140,7 +140,7 @@ const clusters: Record<string, Record<SupportedLang, ClusterContent>> = {
   },
   instagram: {
     es: {
-      metaTitle: "Herramientas para Instagram gratis | Clipnexo",
+      metaTitle: "Herramientas para Instagram gratis",
       metaDescription: "Crea captions, hashtags, bios, ideas para Reels y ganchos para Instagram con herramientas gratis, rápidas y online.",
       h1: "Herramientas para Instagram gratis",
       intro: "Descubre las herramientas de Clipnexo para Instagram. Genera captions, hashtags, bios, ideas para Reels y ganchos virales. Todo gratis y sin complicaciones.",
@@ -160,7 +160,7 @@ const clusters: Record<string, Record<SupportedLang, ClusterContent>> = {
       ],
     },
     en: {
-      metaTitle: "Free Instagram Tools Online | Clipnexo",
+      metaTitle: "Free Instagram Tools Online",
       metaDescription: "Create captions, hashtags, bios, Reels ideas and hooks for Instagram with free, fast online tools.",
       h1: "Free Instagram Tools",
       intro: "Discover Clipnexo tools for Instagram. Generate captions, hashtags, bios, Reels ideas and viral hooks. All free and easy to use.",
@@ -180,7 +180,7 @@ const clusters: Record<string, Record<SupportedLang, ClusterContent>> = {
       ],
     },
     pt: {
-      metaTitle: "Ferramentas para Instagram grátis | Clipnexo",
+      metaTitle: "Ferramentas para Instagram grátis",
       metaDescription: "Crie legendas, hashtags, bios, ideias para Reels e ganchos para Instagram com ferramentas grátis, rápidas e online.",
       h1: "Ferramentas para Instagram grátis",
       intro: "Descubra as ferramentas do Clipnexo para Instagram. Gere legendas, hashtags, bios, ideias para Reels e ganchos virais. Tudo grátis e sem complicação.",
@@ -202,7 +202,7 @@ const clusters: Record<string, Record<SupportedLang, ClusterContent>> = {
   },
   facebook: {
     es: {
-      metaTitle: "Herramientas para Facebook gratis | Clipnexo",
+      metaTitle: "Herramientas para Facebook gratis",
       metaDescription: "Genera posts, anuncios y textos para Marketplace con herramientas gratis para Facebook, ideales para creadores, marcas y negocios.",
       h1: "Herramientas para Facebook gratis",
       intro: "Explora las herramientas de Clipnexo para Facebook. Crea posts, anuncios publicitarios y textos para Marketplace de forma rápida y gratuita.",
@@ -222,7 +222,7 @@ const clusters: Record<string, Record<SupportedLang, ClusterContent>> = {
       ],
     },
     en: {
-      metaTitle: "Free Facebook Tools Online | Clipnexo",
+      metaTitle: "Free Facebook Tools Online",
       metaDescription: "Generate posts, ads and Marketplace texts with free Facebook tools, ideal for creators, brands and businesses.",
       h1: "Free Facebook Tools",
       intro: "Explore Clipnexo tools for Facebook. Create posts, advertising texts and Marketplace listings quickly and free.",
@@ -242,7 +242,7 @@ const clusters: Record<string, Record<SupportedLang, ClusterContent>> = {
       ],
     },
     pt: {
-      metaTitle: "Ferramentas para Facebook grátis | Clipnexo",
+      metaTitle: "Ferramentas para Facebook grátis",
       metaDescription: "Gere posts, anúncios e textos para Marketplace com ferramentas grátis para Facebook, ideais para criadores, marcas e negócios.",
       h1: "Ferramentas para Facebook grátis",
       intro: "Explore as ferramentas do Clipnexo para Facebook. Crie posts, anúncios publicitários e textos para Marketplace de forma rápida e gratuita.",
@@ -264,7 +264,7 @@ const clusters: Record<string, Record<SupportedLang, ClusterContent>> = {
   },
   shortVideo: {
     es: {
-      metaTitle: "Herramientas para videos cortos | Clipnexo",
+      metaTitle: "Herramientas para videos cortos",
       metaDescription: "Crea guiones, títulos, hashtags, ideas y ganchos para videos cortos en TikTok, Reels y Shorts con herramientas gratuitas.",
       h1: "Herramientas para videos cortos",
       intro: "Descubre herramientas para crear contenido para videos cortos en TikTok, Instagram Reels y YouTube Shorts. Genera guiones, títulos, hashtags, ideas y ganchos virales.",
@@ -285,7 +285,7 @@ const clusters: Record<string, Record<SupportedLang, ClusterContent>> = {
       ],
     },
     en: {
-      metaTitle: "Short Video Tools | Clipnexo",
+      metaTitle: "Short Video Tools",
       metaDescription: "Create scripts, titles, hashtags, ideas and hooks for short videos on TikTok, Reels and Shorts with free tools.",
       h1: "Short Video Tools",
       intro: "Discover tools for creating short video content on TikTok, Instagram Reels and YouTube Shorts. Generate scripts, titles, hashtags, ideas and viral hooks.",
@@ -306,7 +306,7 @@ const clusters: Record<string, Record<SupportedLang, ClusterContent>> = {
       ],
     },
     pt: {
-      metaTitle: "Ferramentas para vídeos curtos | Clipnexo",
+      metaTitle: "Ferramentas para vídeos curtos",
       metaDescription: "Crie roteiros, títulos, hashtags, ideias e ganchos para vídeos curtos no TikTok, Reels e Shorts com ferramentas gratuitas.",
       h1: "Ferramentas para vídeos curtos",
       intro: "Descubra ferramentas para criar conteúdo para vídeos curtos no TikTok, Instagram Reels e YouTube Shorts. Gere roteiros, títulos, hashtags, ideias e ganchos virais.",
@@ -329,7 +329,7 @@ const clusters: Record<string, Record<SupportedLang, ClusterContent>> = {
   },
   students: {
     es: {
-      metaTitle: "Herramientas para estudiantes gratis | Clipnexo",
+      metaTitle: "Herramientas para estudiantes gratis",
       metaDescription: "Herramientas gratuitas para estudiantes: contador de palabras, convertidor de mayúsculas, generador de índices, títulos, introducciones y conclusiones.",
       h1: "Herramientas para estudiantes",
       intro: "Descubre herramientas gratuitas para estudiantes. Cuenta palabras y caracteres, convierte mayúsculas y minúsculas, genera índices, títulos, introducciones y conclusiones para tus trabajos académicos.",
@@ -348,7 +348,7 @@ const clusters: Record<string, Record<SupportedLang, ClusterContent>> = {
       ],
     },
     en: {
-      metaTitle: "Free Student Tools Online | Clipnexo",
+      metaTitle: "Free Student Tools Online",
       metaDescription: "Free tools for students: word counter, case converter, outline generator, title generator, introduction and conclusion generators.",
       h1: "Student Tools",
       intro: "Discover free tools for students. Count words and characters, convert text case, generate outlines, titles, introductions and conclusions for your academic work.",
@@ -367,7 +367,7 @@ const clusters: Record<string, Record<SupportedLang, ClusterContent>> = {
       ],
     },
     pt: {
-      metaTitle: "Ferramentas para estudantes grátis | Clipnexo",
+      metaTitle: "Ferramentas para estudantes grátis",
       metaDescription: "Ferramentas gratuitas para estudantes: contador de palavras, conversor de maiúsculas, gerador de índices, títulos, introduções e conclusões.",
       h1: "Ferramentas para estudantes",
       intro: "Descubra ferramentas gratuitas para estudantes. Conte palavras e caracteres, converta maiúsculas e minúsculas, gere índices, títulos, introduções e conclusões para seus trabalhos acadêmicos.",
@@ -388,7 +388,7 @@ const clusters: Record<string, Record<SupportedLang, ClusterContent>> = {
   },
   socialMedia: {
     es: {
-      metaTitle: "Herramientas para redes sociales | Clipnexo",
+      metaTitle: "Herramientas para redes sociales",
       metaDescription: "Crea textos, captions, hashtags, guiones y mide caracteres para redes sociales con herramientas gratis y fáciles de usar.",
       h1: "Herramientas para redes sociales",
       intro: "Explora herramientas para gestionar tus redes sociales. Crea textos, captions, guiones, hashtags y mide la longitud de tus publicaciones en una sola plataforma.",
@@ -408,7 +408,7 @@ const clusters: Record<string, Record<SupportedLang, ClusterContent>> = {
       ],
     },
     en: {
-      metaTitle: "Social Media Tools | Clipnexo",
+      metaTitle: "Social Media Tools",
       metaDescription: "Create texts, captions, hashtags, scripts and measure characters for social media with free and easy-to-use tools.",
       h1: "Social Media Tools",
       intro: "Explore tools to manage your social media. Create texts, captions, scripts, hashtags and measure post length in one platform.",
@@ -428,7 +428,7 @@ const clusters: Record<string, Record<SupportedLang, ClusterContent>> = {
       ],
     },
     pt: {
-      metaTitle: "Ferramentas para redes sociais | Clipnexo",
+      metaTitle: "Ferramentas para redes sociais",
       metaDescription: "Crie textos, legendas, hashtags, roteiros e meça caracteres para redes sociais com ferramentas grátis e fáceis de usar.",
       h1: "Ferramentas para redes sociais",
       intro: "Explore ferramentas para gerenciar suas redes sociais. Crie textos, legendas, roteiros, hashtags e meça o comprimento das suas publicações em uma única plataforma.",

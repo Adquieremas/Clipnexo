@@ -114,9 +114,9 @@ export default async function RecommendedProductsPage({ params }: PageProps) {
           <h1>{c.h1}</h1>
           <p>{c.lead}</p>
         </div>
-      </section>
 
-      <RecommendedProducts lang={currentLang} />
+        <RecommendedProducts lang={currentLang} />
+      </section>
 
       <section className="tool-content">
         <section className="tool-section">

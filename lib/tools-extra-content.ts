@@ -2849,7 +2849,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         ]
       },
       en: {
-        metaTitle: "Text Summarizer by Characters | Clipnexo",
+        metaTitle: "Text Summarizer by Characters",
         metaDescription: "Summarize long texts to a specific character limit. Free tool for students, assignments, summaries, posts and documents.",
         h1: "Text summarizer by characters",
         lead: "Paste your text, choose the maximum character count and get an instant summary keeping the main ideas. No registration or data sent to servers.",
@@ -2922,7 +2922,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
     routeKey: "textParaphraser",
     content: {
       es: {
-        metaTitle: "Parafraseador de texto gratis | Clipnexo",
+        metaTitle: "Parafraseador de texto gratis",
         metaDescription: "Reescribe textos con un estilo claro, formal o simple. Herramienta gratis para mejorar redacción, tareas, apuntes y documentos.",
         h1: "Parafraseador de texto gratis",
         lead: "Pega tu texto, elige un estilo y obtén una versión parafraseada manteniendo el sentido original.",
@@ -2938,7 +2938,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         faqs: [{ q: "¿El texto parafraseado es original?", a: "La herramienta transforma la estructura del texto, pero debes revisarlo y adaptarlo a tu estilo." }, { q: "¿Se guarda mi texto?", a: "No. Todo el procesamiento ocurre en tu navegador." }]
       },
       en: {
-        metaTitle: "Free Text Paraphraser | Clipnexo",
+        metaTitle: "Free Text Paraphraser",
         metaDescription: "Rewrite texts in a clear, formal or simple style. Free tool to improve writing, assignments, notes and documents.",
         h1: "Free text paraphraser",
         lead: "Paste your text, choose a style and get a paraphrased version keeping the original meaning.",
@@ -2954,7 +2954,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         faqs: [{ q: "Is the paraphrased text original?", a: "The tool transforms the text structure, but you should review and adapt it to your style." }, { q: "Is my text saved?", a: "No. All processing happens in your browser." }]
       },
       pt: {
-        metaTitle: "Parafraseador de texto grátis | Clipnexo",
+        metaTitle: "Parafraseador de texto grátis",
         metaDescription: "Reescreva textos com estilo claro, formal ou simples. Ferramenta grátis para melhorar redações, tarefas, notas e documentos.",
         h1: "Parafraseador de texto grátis",
         lead: "Cole seu texto, escolha um estilo e obtenha uma versão parafraseada mantendo o sentido original.",
@@ -2975,7 +2975,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
     routeKey: "apaCitationGenerator",
     content: {
       es: {
-        metaTitle: "Generador de citas APA gratis | Clipnexo",
+        metaTitle: "Generador de citas APA gratis",
         metaDescription: "Crea referencias APA para páginas web, libros, artículos y videos. Herramienta gratis para trabajos académicos y tareas.",
         h1: "Generador de citas APA gratis",
         lead: "Selecciona el tipo de fuente, completa los campos y obtén una referencia en formato APA lista para usar.",
@@ -2991,7 +2991,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         faqs: [{ q: "¿Qué versión de APA usa?", a: "Genera referencias siguiendo el formato APA 7ª edición. Verifica con tu institución si requieren ajustes." }, { q: "¿Puedo guardar mis citas?", a: "No guardamos datos. Copia tus referencias y pégalas en tu documento." }]
       },
       en: {
-        metaTitle: "Free APA Citation Generator | Clipnexo",
+        metaTitle: "Free APA Citation Generator",
         metaDescription: "Create APA references for websites, books, articles and videos. Free tool for academic papers, assignments and research.",
         h1: "Free APA citation generator",
         lead: "Select the source type, fill in the fields and get an APA-formatted reference ready to use.",
@@ -3007,7 +3007,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         faqs: [{ q: "Which APA version does it use?", a: "It generates references following APA 7th edition format. Check with your institution if adjustments are needed." }, { q: "Can I save my citations?", a: "We do not save data. Copy your references and paste them into your document." }]
       },
       pt: {
-        metaTitle: "Gerador de citações APA grátis | Clipnexo",
+        metaTitle: "Gerador de citações APA grátis",
         metaDescription: "Crie referências APA para sites, livros, artigos e vídeos. Ferramenta grátis para trabalhos acadêmicos e pesquisas.",
         h1: "Gerador de citações APA grátis",
         lead: "Selecione o tipo de fonte, preencha os campos e obtenha uma referência em formato APA pronta para usar.",
@@ -3028,7 +3028,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
     routeKey: "textCorrector",
     content: {
       es: {
-        metaTitle: "Corrector de texto básico | Clipnexo",
+        metaTitle: "Corrector de texto básico",
         metaDescription: "Revisa errores comunes, espacios dobles, signos repetidos y frases largas. Herramienta gratis para mejorar textos y tareas.",
         h1: "Corrector de texto básico",
         lead: "Pega tu texto y encuentra errores comunes como espacios dobles, signos repetidos y frases demasiado largas.",
@@ -3044,7 +3044,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         faqs: [{ q: "¿Corrige errores gramaticales?", a: "Detecta errores comunes de formato y estructura. No reemplaza un corrector gramatical completo." }, { q: "¿Mis textos son privados?", a: "Sí. Todo el análisis ocurre en tu navegador." }]
       },
       en: {
-        metaTitle: "Basic Text Corrector | Clipnexo",
+        metaTitle: "Basic Text Corrector",
         metaDescription: "Check common errors, double spaces, repeated signs and long sentences. Free tool to improve texts, notes and assignments.",
         h1: "Basic text corrector",
         lead: "Paste your text and find common errors like double spaces, repeated punctuation and overly long sentences.",
@@ -3060,7 +3060,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         faqs: [{ q: "Does it correct grammar errors?", a: "It detects common format and structure errors. It does not replace a full grammar checker." }, { q: "Are my texts private?", a: "Yes. All analysis happens in your browser." }]
       },
       pt: {
-        metaTitle: "Corretor de texto básico | Clipnexo",
+        metaTitle: "Corretor de texto básico",
         metaDescription: "Revise erros comuns, espaços duplos, sinais repetidos e frases longas. Ferramenta grátis para melhorar textos e tarefas.",
         h1: "Corretor de texto básico",
         lead: "Cole seu texto e encontre erros comuns como espaços duplos, sinais repetidos e frases muito longas.",
@@ -3081,7 +3081,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
     routeKey: "pdfToText",
     content: {
       es: {
-        metaTitle: "Convertir PDF a texto gratis | Clipnexo",
+        metaTitle: "Convertir PDF a texto gratis",
         metaDescription: "Extrae texto de archivos PDF propios desde el navegador. Herramienta gratis para estudiantes, documentos, apuntes y tareas.",
         h1: "Convertir PDF a texto",
         lead: "Sube tu archivo PDF y extrae el texto para editarlo o copiarlo. Todo el procesamiento ocurre en tu navegador.",
@@ -3097,7 +3097,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         faqs: [{ q: "¿Funciona con PDF escaneados?", a: "No. Esta herramienta extrae texto de PDFs que ya contienen texto digital. No realiza OCR." }, { q: "¿Se envían mis archivos a un servidor?", a: "No. Todo el procesamiento es local en tu navegador." }]
       },
       en: {
-        metaTitle: "Convert PDF to Text Free | Clipnexo",
+        metaTitle: "Convert PDF to Text Free",
         metaDescription: "Extract text from your own PDF files in the browser. Free tool for students, documents, notes and assignments.",
         h1: "Convert PDF to text",
         lead: "Upload your PDF file and extract the text for editing or copying. All processing happens in your browser.",
@@ -3113,7 +3113,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         faqs: [{ q: "Does it work with scanned PDFs?", a: "No. This tool extracts text from PDFs that already contain digital text. It does not perform OCR." }, { q: "Are my files sent to a server?", a: "No. All processing is local in your browser." }]
       },
       pt: {
-        metaTitle: "Converter PDF em texto grátis | Clipnexo",
+        metaTitle: "Converter PDF em texto grátis",
         metaDescription: "Extraia texto de arquivos PDF próprios no navegador. Ferramenta grátis para estudantes, documentos, notas e tarefas.",
         h1: "Converter PDF em texto",
         lead: "Envie seu arquivo PDF e extraia o texto para editar ou copiar. Todo o processamento acontece no navegador.",
@@ -3134,7 +3134,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
     routeKey: "textToPdf",
     content: {
       es: {
-        metaTitle: "Convertir texto a PDF gratis | Clipnexo",
+        metaTitle: "Convertir texto a PDF gratis",
         metaDescription: "Pega tu texto y crea un PDF simple desde el navegador. Herramienta gratis para tareas, apuntes, documentos y trabajos.",
         h1: "Convertir texto a PDF",
         lead: "Escribe o pega tu texto, elige el formato y genera un PDF listo para guardar o imprimir.",
@@ -3150,7 +3150,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         faqs: [{ q: "¿El PDF incluye formato?", a: "El PDF generado es simple e incluye el texto con la alineación y tamaño seleccionados." }, { q: "¿Puedo agregar imágenes?", a: "No en esta versión. Solo se convierte texto plano a PDF." }]
       },
       en: {
-        metaTitle: "Convert Text to PDF Free | Clipnexo",
+        metaTitle: "Convert Text to PDF Free",
         metaDescription: "Paste your text and create a simple PDF in the browser. Free tool for notes, assignments, documents and school work.",
         h1: "Convert text to PDF",
         lead: "Type or paste your text, choose the format and generate a PDF ready to save or print.",
@@ -3166,7 +3166,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         faqs: [{ q: "Does the PDF include formatting?", a: "The generated PDF is simple and includes the text with the selected alignment and size." }, { q: "Can I add images?", a: "Not in this version. Only plain text is converted to PDF." }]
       },
       pt: {
-        metaTitle: "Converter texto em PDF grátis | Clipnexo",
+        metaTitle: "Converter texto em PDF grátis",
         metaDescription: "Cole seu texto e crie um PDF simples no navegador. Ferramenta grátis para notas, tarefas, documentos e trabalhos.",
         h1: "Converter texto em PDF",
         lead: "Digite ou cole seu texto, escolha o formato e gere um PDF pronto para salvar ou imprimir.",
@@ -3203,7 +3203,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         faqs: [{ q: "¿Qué es la técnica Pomodoro?", a: "Es un método de gestión del tiempo que alterna 25 minutos de trabajo con 5 minutos de descanso." }, { q: "¿Funciona sin conexión?", a: "Sí, el temporizador funciona completamente en el navegador." }]
       },
       en: {
-        metaTitle: "Online Pomodoro Timer | Clipnexo",
+        metaTitle: "Online Pomodoro Timer",
         metaDescription: "Use a free Pomodoro timer to study, focus and organize breaks. Works online directly from your browser.",
         h1: "Online Pomodoro timer",
         lead: "Organize your study time with a Pomodoro timer. Alternate focused work blocks with scheduled breaks.",
@@ -3240,7 +3240,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
     routeKey: "gradeAverageCalculator",
     content: {
       es: {
-        metaTitle: "Calculadora de promedio de notas | Clipnexo",
+        metaTitle: "Calculadora de promedio de notas",
         metaDescription: "Calcula tu promedio de notas con pesos o porcentajes. Herramienta gratis para estudiantes de colegio, instituto o universidad.",
         h1: "Calculadora de promedio de notas",
         lead: "Agrega tus notas, asígnales un peso porcentual y calcula tu promedio simple y ponderado al instante.",
@@ -3256,7 +3256,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         faqs: [{ q: "¿Qué es el promedio ponderado?", a: "Es un promedio donde cada nota tiene un peso o importancia diferente según su porcentaje." }, { q: "¿Funciona con cualquier escala?", a: "Sí, puedes elegir entre escala 0-20, 0-100 o personalizada." }]
       },
       en: {
-        metaTitle: "Grade Average Calculator | Clipnexo",
+        metaTitle: "Grade Average Calculator",
         metaDescription: "Calculate your grade average with weights or percentages. Free tool for school, college and university students.",
         h1: "Grade average calculator",
         lead: "Add your grades, assign percentage weights and calculate your simple and weighted average instantly.",
@@ -3272,7 +3272,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         faqs: [{ q: "What is a weighted average?", a: "It's an average where each grade has a different weight or importance based on its percentage." }, { q: "Does it work with any scale?", a: "Yes, you can choose between 0-20, 0-100, or custom scale." }]
       },
       pt: {
-        metaTitle: "Calculadora de média de notas | Clipnexo",
+        metaTitle: "Calculadora de média de notas",
         metaDescription: "Calcule sua média de notas com pesos ou porcentagens. Ferramenta grátis para estudantes de escola, instituto ou universidade.",
         h1: "Calculadora de média de notas",
         lead: "Adicione suas notas, atribua pesos percentuais e calcule sua média simples e ponderada instantaneamente.",
@@ -3293,7 +3293,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
     routeKey: "studyScheduleGenerator",
     content: {
       es: {
-        metaTitle: "Generador de horario de estudio | Clipnexo",
+        metaTitle: "Generador de horario de estudio",
         metaDescription: "Crea un horario de estudio según tus materias, días disponibles y horas. Herramienta gratis para organizar mejor tu semana.",
         h1: "Generador de horario de estudio",
         lead: "Ingresa tus materias, elige los días y horas disponibles y genera un horario de estudio equilibrado.",
@@ -3309,7 +3309,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         faqs: [{ q: "¿Puedo personalizar el horario?", a: "El horario generado es una sugerencia. Puedes copiarlo y ajustarlo manualmente." }, { q: "¿Se guarda mi horario?", a: "No guardamos datos. Descarga el horario como TXT para conservarlo." }]
       },
       en: {
-        metaTitle: "Study Schedule Generator | Clipnexo",
+        metaTitle: "Study Schedule Generator",
         metaDescription: "Create a study schedule based on your subjects, available days and hours. Free tool to organize your week better.",
         h1: "Study schedule generator",
         lead: "Enter your subjects, choose available days and hours and generate a balanced study schedule.",
@@ -3325,7 +3325,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         faqs: [{ q: "Can I customize the schedule?", a: "The generated schedule is a suggestion. You can copy it and adjust manually." }, { q: "Is my schedule saved?", a: "We do not save data. Download the schedule as TXT to keep it." }]
       },
       pt: {
-        metaTitle: "Gerador de horário de estudo | Clipnexo",
+        metaTitle: "Gerador de horário de estudo",
         metaDescription: "Crie um horário de estudo com base em matérias, dias disponíveis e horas. Ferramenta grátis para organizar sua semana.",
         h1: "Gerador de horário de estudo",
         lead: "Insira suas matérias, escolha os dias e horas disponíveis e gere um horário de estudo equilibrado.",
@@ -3346,7 +3346,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
     routeKey: "usernameGenerator",
     content: {
       es: {
-        metaTitle: "Generador de nombres de usuario | Clipnexo",
+        metaTitle: "Generador de nombres de usuario",
         metaDescription: "Crea ideas de nombres de usuario para TikTok, Instagram, YouTube, juegos o marca personal. Herramienta gratis y rápida.",
         h1: "Generador de nombres de usuario",
         lead: "Ingresa una palabra clave, elige un estilo y genera 20 ideas de nombres de usuario únicos.",
@@ -3362,7 +3362,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         faqs: [{ q: "¿Los nombres generados están disponibles?", a: "La herramienta genera ideas creativas. Debes verificar la disponibilidad en cada plataforma." }, { q: "¿Cuántos nombres genera?", a: "Genera 20 sugerencias. Puedes regenerar para obtener más opciones." }]
       },
       en: {
-        metaTitle: "Username Generator | Clipnexo",
+        metaTitle: "Username Generator",
         metaDescription: "Create username ideas for TikTok, Instagram, YouTube, games or personal brands. Free and fast online tool.",
         h1: "Username generator",
         lead: "Enter a keyword, choose a style and generate 20 unique username ideas.",
@@ -3378,7 +3378,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         faqs: [{ q: "Are the generated names available?", a: "The tool generates creative ideas. You must verify availability on each platform." }, { q: "How many names does it generate?", a: "It generates 20 suggestions. You can regenerate for more options." }]
       },
       pt: {
-        metaTitle: "Gerador de nomes de usuário | Clipnexo",
+        metaTitle: "Gerador de nomes de usuário",
         metaDescription: "Crie ideias de nomes de usuário para TikTok, Instagram, YouTube, jogos ou marca pessoal. Ferramenta grátis e rápida.",
         h1: "Gerador de nomes de usuário",
         lead: "Insira uma palavra-chave, escolha um estilo e gere 20 ideias de nomes de usuário únicos.",
@@ -3399,7 +3399,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
     routeKey: "contentCalendarGenerator",
     content: {
       es: {
-        metaTitle: "Generador de calendario de contenido | Clipnexo",
+        metaTitle: "Generador de calendario de contenido",
         metaDescription: "Crea un calendario de contenido para redes sociales según tu nicho, plataforma y frecuencia de publicación. Gratis y online.",
         h1: "Generador de calendario de contenido",
         lead: "Define tu nicho, plataforma y período para generar un calendario con ideas de contenido, formato y llamados a la acción.",
@@ -3415,7 +3415,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         faqs: [{ q: "¿Las ideas son únicas?", a: "La herramienta genera sugerencias basadas en tu nicho. Adáptalas a tu contenido real." }, { q: "¿Puedo generar para múltiples plataformas?", a: "Selecciona una plataforma a la vez para obtener ideas más enfocadas." }]
       },
       en: {
-        metaTitle: "Content Calendar Generator | Clipnexo",
+        metaTitle: "Content Calendar Generator",
         metaDescription: "Create a social media content calendar based on your niche, platform and posting frequency. Free online tool.",
         h1: "Content calendar generator",
         lead: "Define your niche, platform and period to generate a calendar with content ideas, format and calls to action.",
@@ -3431,7 +3431,7 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         faqs: [{ q: "Are the ideas unique?", a: "The tool generates suggestions based on your niche. Adapt them to your actual content." }, { q: "Can I generate for multiple platforms?", a: "Select one platform at a time for more focused ideas." }]
       },
       pt: {
-        metaTitle: "Gerador de calendário de conteúdo | Clipnexo",
+        metaTitle: "Gerador de calendário de conteúdo",
         metaDescription: "Crie um calendário de conteúdo para redes sociais conforme nicho, plataforma e frequência de publicação. Grátis e online.",
         h1: "Gerador de calendário de conteúdo",
         lead: "Defina seu nicho, plataforma e período para gerar um calendário com ideias de conteúdo, formato e chamadas para ação.",
