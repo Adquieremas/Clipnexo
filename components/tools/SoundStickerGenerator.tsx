@@ -14,6 +14,7 @@ const CANVAS_SIZE = 512;
 
 const strings = {
   es: {
+    imagePreviewAlt: "Vista previa de la imagen seleccionada",
     imageDropText: "Arrastra una imagen aquí o haz clic para seleccionarla",
     imageDropHint: "JPG, PNG, WebP o GIF (máx. 15 MB)",
     audioDropText: "Arrastra un audio aquí o haz clic para seleccionarlo",
@@ -39,6 +40,7 @@ const strings = {
     memesCta: "Buscar memes gratis",
   },
   en: {
+    imagePreviewAlt: "Preview of the selected image",
     imageDropText: "Drag an image here or click to select it",
     imageDropHint: "JPG, PNG, WebP or GIF (max 15 MB)",
     audioDropText: "Drag an audio file here or click to select it",
@@ -64,6 +66,7 @@ const strings = {
     memesCta: "Browse free memes",
   },
   pt: {
+    imagePreviewAlt: "Pré-visualização da imagem selecionada",
     imageDropText: "Arraste uma imagem aqui ou clique para selecionar",
     imageDropHint: "JPG, PNG, WebP ou GIF (máx. 15 MB)",
     audioDropText: "Arraste um áudio aqui ou clique para selecionar",
@@ -369,7 +372,7 @@ export default function SoundStickerGenerator({ lang }: Props) {
           >
             {imageUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={imageUrl} alt="" style={{ maxWidth: "100%", maxHeight: "140px", borderRadius: "8px", objectFit: "contain" }} />
+              <img src={imageUrl} alt={t.imagePreviewAlt} style={{ maxWidth: "100%", maxHeight: "140px", borderRadius: "8px", objectFit: "contain" }} />
             ) : (
               <>
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" strokeWidth="1.5">

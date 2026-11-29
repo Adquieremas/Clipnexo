@@ -235,7 +235,7 @@ export default async function Home({ params }: Props) {
                 <img
                   key={meme.id}
                   src={getMemePosterUrl(meme)}
-                  alt=""
+                  alt={meme.title}
                   loading="lazy"
                   decoding="async"
                   className="home-resource-thumb"
@@ -255,7 +255,7 @@ export default async function Home({ params }: Props) {
                 <img
                   key={emoji.id}
                   src={getEmojiUrl(emoji.r2Key)}
-                  alt=""
+                  alt={emoji.name}
                   loading="lazy"
                   decoding="async"
                   className="home-resource-thumb"

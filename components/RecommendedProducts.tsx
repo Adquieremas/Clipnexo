@@ -40,7 +40,7 @@ export default function RecommendedProducts({ lang }: { lang: SupportedLang }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={getRecommendedProductImageUrl(product)}
-                alt=""
+                alt={product.name}
                 loading="lazy"
                 decoding="async"
                 className="recommended-product-thumb"
