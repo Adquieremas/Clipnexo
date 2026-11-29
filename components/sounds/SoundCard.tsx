@@ -86,7 +86,7 @@ export default function SoundCard({
       <div className="sound-card-top">
         <button
           type="button"
-          className={`sound-card-play${isPlaying ? " sound-card-play-active" : ""}`}
+          className={`sound-card-play${isPlaying ? " sound-card-play-active" : " sound-card-play-cover"}`}
           onClick={handlePlay}
           aria-label={isPlaying ? t.pause : t.play}
         >
@@ -96,9 +96,8 @@ export default function SoundCard({
               <rect x="14" y="5" width="4" height="14" rx="1" />
             </svg>
           ) : (
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M8 5v14l11-7z" />
-            </svg>
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src="https://media.clipnexo.com/ui-icons/play-button.webp" alt="" className="sound-card-play-icon-img" />
           )}
         </button>
 

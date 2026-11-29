@@ -209,7 +209,7 @@ export default function SoundWaveformPlayer({
       <div className="sound-detail-player-controls">
         <button
           type="button"
-          className={`sound-detail-play${isPlaying ? " sound-detail-play-active" : ""}`}
+          className={`sound-detail-play${isPlaying ? " sound-detail-play-active" : " sound-detail-play-cover"}`}
           onClick={handlePlay}
           aria-label={isPlaying ? t.pause : t.play}
         >
@@ -219,9 +219,8 @@ export default function SoundWaveformPlayer({
               <rect x="14" y="5" width="4" height="14" rx="1" />
             </svg>
           ) : (
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M8 5v14l11-7z" />
-            </svg>
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src="https://media.clipnexo.com/ui-icons/play-button.webp" alt="" className="sound-detail-play-icon-img" />
           )}
         </button>
 

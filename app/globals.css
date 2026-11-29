@@ -3103,6 +3103,18 @@ input::placeholder, textarea::placeholder {
   box-shadow: 0 6px 16px rgba(113, 113, 122, 0.4);
 }
 
+.sound-card-play-cover {
+  background: transparent;
+  box-shadow: none;
+}
+
+.sound-card-play-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
 .sound-card-play-active {
   background: var(--surface);
   color: #fff;
@@ -3330,6 +3342,18 @@ input::placeholder, textarea::placeholder {
 .sound-detail-play-active {
   background: var(--surface);
   color: #fff;
+}
+
+.sound-detail-play-cover {
+  background: transparent;
+  box-shadow: none;
+}
+
+.sound-detail-play-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .sound-detail-waveform {
