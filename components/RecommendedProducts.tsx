@@ -1,5 +1,5 @@
 import type { SupportedLang } from "@/lib/routes";
-import { RECOMMENDED_PRODUCTS } from "@/lib/recommended-products";
+import { RECOMMENDED_PRODUCTS, getRecommendedProductImageUrl } from "@/lib/recommended-products";
 
 const COPY: Record<SupportedLang, { title: string; disclosure: string; cta: string }> = {
   es: {
@@ -36,15 +36,27 @@ export default function RecommendedProducts({ lang }: { lang: SupportedLang }) {
             rel="sponsored noopener noreferrer"
             className="recommended-product-card"
           >
-            <span className="recommended-product-badge">{product.badge[lang]}</span>
-            <h3>{product.name}</h3>
-            <p>{product.description[lang]}</p>
-            <span className="recommended-product-cta">
-              {c.cta}
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <path d="M3 7H11M11 7L8 4M11 7L8 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </span>
+            <div className="recommended-product-cover">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={getRecommendedProductImageUrl(product)}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="recommended-product-thumb"
+              />
+            </div>
+            <div className="recommended-product-body">
+              <span className="recommended-product-badge">{product.badge[lang]}</span>
+              <h3>{product.name}</h3>
+              <p>{product.description[lang]}</p>
+              <span className="recommended-product-cta">
+                {c.cta}
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M3 7H11M11 7L8 4M11 7L8 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+            </div>
           </a>
         ))}
       </div>
