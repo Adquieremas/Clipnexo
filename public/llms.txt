@@ -280,6 +280,18 @@ Clipnexo helps users:
 - [Email and URL extractor from text](https://clipnexo.com/en/email-url-extractor)
 - [Extrator de emails e URLs de um texto](https://clipnexo.com/pt/extrator-emails-urls)
 
+- [Calculadora de tasa de interacción (engagement)](https://clipnexo.com/es/calculadora-tasa-interaccion)
+- [Engagement rate calculator](https://clipnexo.com/en/engagement-rate-calculator)
+- [Calculadora de taxa de engajamento](https://clipnexo.com/pt/calculadora-taxa-engajamento)
+
+- [Generador de slugs para URLs](https://clipnexo.com/es/generador-de-slugs)
+- [URL slug generator](https://clipnexo.com/en/slug-generator)
+- [Gerador de slugs para URLs](https://clipnexo.com/pt/gerador-de-slugs)
+
+- [Calculadora de relación de aspecto](https://clipnexo.com/es/calculadora-relacion-aspecto)
+- [Aspect ratio calculator](https://clipnexo.com/en/aspect-ratio-calculator)
+- [Calculadora de proporção de aspecto](https://clipnexo.com/pt/calculadora-proporcao-aspecto)
+
 ## Free emojis
 
 - [Emojis gratis en PNG](https://clipnexo.com/es/emojis-gratis): Descarga emojis gratis en PNG de alta calidad para diseños, videos y redes sociales.

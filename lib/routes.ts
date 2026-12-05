@@ -77,7 +77,10 @@ export type RouteKey =
   | "colorPaletteGenerator"
   | "exifRemover"
   | "profilePictureMaker"
-  | "emailUrlExtractor";
+  | "emailUrlExtractor"
+  | "engagementRateCalculator"
+  | "slugGenerator"
+  | "aspectRatioCalculator";
 
 const TRAILING_SLASH_REGEX = /\/$/;
 
@@ -469,6 +472,21 @@ export const localizedRoutes: Readonly<Record<RouteKey, Readonly<Record<Supporte
     en: "/en/email-url-extractor",
     pt: "/pt/extrator-emails-urls",
   },
+  engagementRateCalculator: {
+    es: "/es/calculadora-tasa-interaccion",
+    en: "/en/engagement-rate-calculator",
+    pt: "/pt/calculadora-taxa-engajamento",
+  },
+  slugGenerator: {
+    es: "/es/generador-de-slugs",
+    en: "/en/slug-generator",
+    pt: "/pt/gerador-de-slugs",
+  },
+  aspectRatioCalculator: {
+    es: "/es/calculadora-relacion-aspecto",
+    en: "/en/aspect-ratio-calculator",
+    pt: "/pt/calculadora-proporcao-aspecto",
+  },
 };
 
 export const seoRoutes = localizedRoutes;
@@ -545,6 +563,9 @@ export const indexableRouteKeys: readonly RouteKey[] = [
   "exifRemover",
   "profilePictureMaker",
   "emailUrlExtractor",
+  "engagementRateCalculator",
+  "slugGenerator",
+  "aspectRatioCalculator",
   "about",
   "blog",
 ];

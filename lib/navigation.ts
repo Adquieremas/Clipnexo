@@ -87,6 +87,9 @@ export const navigation: Record<string, NavLangContent> = {
             { label: "Eliminar metadatos EXIF", routeKey: "exifRemover" },
             { label: "Creador de foto de perfil", routeKey: "profilePictureMaker" },
             { label: "Extractor de emails y URLs", routeKey: "emailUrlExtractor" },
+            { label: "Calculadora de tasa de interacción", routeKey: "engagementRateCalculator" },
+            { label: "Generador de slugs", routeKey: "slugGenerator" },
+            { label: "Calculadora de relación de aspecto", routeKey: "aspectRatioCalculator" },
           ],
         },
         {
@@ -190,6 +193,9 @@ export const navigation: Record<string, NavLangContent> = {
             { label: "Remove EXIF metadata", routeKey: "exifRemover" },
             { label: "Profile picture maker", routeKey: "profilePictureMaker" },
             { label: "Email and URL extractor", routeKey: "emailUrlExtractor" },
+            { label: "Engagement rate calculator", routeKey: "engagementRateCalculator" },
+            { label: "Slug generator", routeKey: "slugGenerator" },
+            { label: "Aspect ratio calculator", routeKey: "aspectRatioCalculator" },
           ],
         },
         {
@@ -293,6 +299,9 @@ export const navigation: Record<string, NavLangContent> = {
             { label: "Remover metadados EXIF", routeKey: "exifRemover" },
             { label: "Criador de foto de perfil", routeKey: "profilePictureMaker" },
             { label: "Extrator de emails e URLs", routeKey: "emailUrlExtractor" },
+            { label: "Calculadora de taxa de engajamento", routeKey: "engagementRateCalculator" },
+            { label: "Gerador de slugs", routeKey: "slugGenerator" },
+            { label: "Calculadora de proporção de aspecto", routeKey: "aspectRatioCalculator" },
           ],
         },
         {

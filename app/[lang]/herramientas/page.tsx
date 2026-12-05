@@ -85,6 +85,9 @@ const pageContent = {
       exifRemover: "Eliminar metadatos EXIF de fotos",
       profilePictureMaker: "Creador de foto de perfil",
       emailUrlExtractor: "Extractor de emails y URLs",
+      engagementRateCalculator: "Calculadora de tasa de interacción",
+      slugGenerator: "Generador de slugs",
+      aspectRatioCalculator: "Calculadora de relación de aspecto",
     },
     faq: [
       { q: "¿Son gratuitas todas las herramientas?", a: "Sí, todas las herramientas de Clipnexo son completamente gratuitas, no requieren registro ni instalación." },
@@ -172,6 +175,9 @@ const pageContent = {
       exifRemover: "Remove EXIF Metadata from Photos",
       profilePictureMaker: "Profile Picture Maker",
       emailUrlExtractor: "Email and URL Extractor",
+      engagementRateCalculator: "Engagement Rate Calculator",
+      slugGenerator: "Slug Generator",
+      aspectRatioCalculator: "Aspect Ratio Calculator",
     },
     faq: [
       { q: "Are all tools free?", a: "Yes, all Clipnexo tools are completely free, no registration or installation required." },
@@ -259,6 +265,9 @@ const pageContent = {
       exifRemover: "Remover metadados EXIF de fotos",
       profilePictureMaker: "Criador de foto de perfil",
       emailUrlExtractor: "Extrator de emails e URLs",
+      engagementRateCalculator: "Calculadora de taxa de engajamento",
+      slugGenerator: "Gerador de slugs",
+      aspectRatioCalculator: "Calculadora de proporção de aspecto",
     },
     faq: [
       { q: "Todas as ferramentas são gratuitas?", a: "Sim, todas as ferramentas do Clipnexo são completamente gratuitas, sem necessidade de registro ou instalação." },
@@ -370,6 +379,9 @@ export default async function ToolsPage({ params }: PageProps) {
         { key: "exifRemover", name: t.tools.exifRemover },
         { key: "profilePictureMaker", name: t.tools.profilePictureMaker },
         { key: "emailUrlExtractor", name: t.tools.emailUrlExtractor },
+        { key: "engagementRateCalculator", name: t.tools.engagementRateCalculator },
+        { key: "slugGenerator", name: t.tools.slugGenerator },
+        { key: "aspectRatioCalculator", name: t.tools.aspectRatioCalculator },
       ] as const
     },
     {

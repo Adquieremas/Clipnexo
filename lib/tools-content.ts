@@ -64,7 +64,10 @@ export type ToolKey =
   | "colorPaletteGenerator"
   | "exifRemover"
   | "profilePictureMaker"
-  | "emailUrlExtractor";
+  | "emailUrlExtractor"
+  | "engagementRateCalculator"
+  | "slugGenerator"
+  | "aspectRatioCalculator";
 
 export type ToolPageContent = {
   metaTitle: string;
@@ -979,6 +982,9 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "exifRemover", label: "Eliminar metadatos EXIF de fotos" },
     { routeKey: "profilePictureMaker", label: "Creador de foto de perfil" },
     { routeKey: "emailUrlExtractor", label: "Extractor de emails y URLs" },
+    { routeKey: "engagementRateCalculator", label: "Calculadora de tasa de interacción" },
+    { routeKey: "slugGenerator", label: "Generador de slugs" },
+    { routeKey: "aspectRatioCalculator", label: "Calculadora de relación de aspecto" },
   ],
   en: [
     { routeKey: "tiktokHashtags", label: "TikTok Hashtag Generator" },
@@ -1006,6 +1012,9 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "exifRemover", label: "Remove EXIF Metadata from Photos" },
     { routeKey: "profilePictureMaker", label: "Profile Picture Maker" },
     { routeKey: "emailUrlExtractor", label: "Email and URL Extractor" },
+    { routeKey: "engagementRateCalculator", label: "Engagement Rate Calculator" },
+    { routeKey: "slugGenerator", label: "Slug Generator" },
+    { routeKey: "aspectRatioCalculator", label: "Aspect Ratio Calculator" },
   ],
   pt: [
     { routeKey: "tiktokHashtags", label: "Gerador de hashtags para TikTok" },
@@ -1033,6 +1042,9 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "exifRemover", label: "Remover metadados EXIF de fotos" },
     { routeKey: "profilePictureMaker", label: "Criador de foto de perfil" },
     { routeKey: "emailUrlExtractor", label: "Extrator de emails e URLs" },
+    { routeKey: "engagementRateCalculator", label: "Calculadora de taxa de engajamento" },
+    { routeKey: "slugGenerator", label: "Gerador de slugs" },
+    { routeKey: "aspectRatioCalculator", label: "Calculadora de proporção de aspecto" },
   ],
 };
 

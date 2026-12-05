@@ -66,6 +66,9 @@ const toolLabelMap: Record<string, Record<SupportedLang, string>> = {
   exifRemover: { es: "Eliminar metadatos EXIF de fotos", en: "Remove EXIF metadata from photos", pt: "Remover metadados EXIF de fotos" },
   profilePictureMaker: { es: "Creador de foto de perfil", en: "Profile picture maker", pt: "Criador de foto de perfil" },
   emailUrlExtractor: { es: "Extractor de emails y URLs", en: "Email and URL extractor", pt: "Extrator de emails e URLs" },
+  engagementRateCalculator: { es: "Calculadora de tasa de interacción", en: "Engagement rate calculator", pt: "Calculadora de taxa de engajamento" },
+  slugGenerator: { es: "Generador de slugs", en: "Slug generator", pt: "Gerador de slugs" },
+  aspectRatioCalculator: { es: "Calculadora de relación de aspecto", en: "Aspect ratio calculator", pt: "Calculadora de proporção de aspecto" },
 };
 
 const clusterFaqMap: Record<string, Record<SupportedLang, string>> = {
