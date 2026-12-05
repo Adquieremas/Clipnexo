@@ -58,7 +58,8 @@ export type ToolKey =
   | "studyScheduleGenerator"
   | "usernameGenerator"
   | "contentCalendarGenerator"
-  | "soundStickerGenerator";
+  | "soundStickerGenerator"
+  | "socialImageResizer";
 
 export type ToolPageContent = {
   metaTitle: string;
@@ -967,6 +968,7 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "soundsLibrary", label: "Biblioteca de sonidos" },
     { routeKey: "memesLibrary", label: "Memes gratis" },
     { routeKey: "soundStickerGenerator", label: "Generador de stickers con sonido" },
+    { routeKey: "socialImageResizer", label: "Redimensionador de imágenes para redes sociales" },
   ],
   en: [
     { routeKey: "tiktokHashtags", label: "TikTok Hashtag Generator" },
@@ -988,6 +990,7 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "soundsLibrary", label: "Sound Library" },
     { routeKey: "memesLibrary", label: "Free Memes" },
     { routeKey: "soundStickerGenerator", label: "Sound Sticker Generator" },
+    { routeKey: "socialImageResizer", label: "Social Media Image Resizer" },
   ],
   pt: [
     { routeKey: "tiktokHashtags", label: "Gerador de hashtags para TikTok" },
@@ -1009,6 +1012,7 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "soundsLibrary", label: "Biblioteca de sons" },
     { routeKey: "memesLibrary", label: "Memes grátis" },
     { routeKey: "soundStickerGenerator", label: "Gerador de figurinhas com som" },
+    { routeKey: "socialImageResizer", label: "Redimensionador de imagens para redes sociais" },
   ],
 };
 

@@ -201,7 +201,7 @@ input::placeholder, textarea::placeholder {
 /* Tools mega menu */
 .nav-tools-dropdown .nav-tools-menu {
   display: block;
-  width: min(940px, calc(100vw - 32px));
+  width: min(1040px, calc(100vw - 32px));
   min-width: 0;
   max-height: calc(100vh - 88px);
   overflow-y: auto;
@@ -235,7 +235,7 @@ input::placeholder, textarea::placeholder {
 
 .nav-tools-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -278,46 +278,19 @@ input::placeholder, textarea::placeholder {
   line-height: 1.2;
 }
 
-.nav-tool-group-title a,
-.nav-tool-section-title {
+.nav-tool-group-title a {
   color: inherit;
   text-decoration: none;
 }
 
-.nav-tool-group-title a:hover,
-.nav-tool-section-title:hover {
+.nav-tool-group-title a:hover {
   color: var(--accent-text);
-}
-
-.nav-tool-group-sections-split {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.nav-tool-section {
-  min-width: 0;
-}
-
-.nav-tool-section-title {
-  display: inline-flex;
-  margin: 1px 7px 5px;
-  color: var(--text-primary);
-  font-size: 10px;
-  font-weight: 800;
-  line-height: 1.3;
-  letter-spacing: 0.055em;
-  text-transform: uppercase;
 }
 
 .nav-tool-options {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 3px;
-}
-
-.nav-tool-group-sections-split .nav-tool-options {
   grid-template-columns: 1fr;
+  gap: 3px;
 }
 
 .nav-tool-option {
@@ -375,15 +348,10 @@ input::placeholder, textarea::placeholder {
   background: var(--surface);
 }
 
-.nav-tool-option-icon-utilities {
+.nav-tool-option-icon-social,
+.nav-tool-option-icon-students {
   color: var(--text-primary);
   background: var(--surface);
-}
-
-.nav-tool-option:hover .nav-tool-option-icon,
-.nav-tool-option:focus-visible .nav-tool-option-icon {
-  color: var(--text-primary);
-  background: var(--accent);
 }
 
 .nav-tool-option-copy {
@@ -1310,6 +1278,9 @@ input::placeholder, textarea::placeholder {
 }
 
 .tool-link-grid a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   border: 1px solid var(--border);
   border-radius: 10px;
   color: var(--accent-text);
@@ -1317,7 +1288,7 @@ input::placeholder, textarea::placeholder {
   font-size: 16px;
   font-weight: 700;
   line-height: 1.35;
-  padding: 13px 14px;
+  padding: 10px 14px;
   text-decoration: none;
 }
 
@@ -3616,4 +3587,23 @@ input::placeholder, textarea::placeholder {
     width: 100%;
     max-width: 100%;
   }
+}
+
+/* ===== Tool icon badges (herramientas index) ===== */
+.tool-card-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tool-card-link:hover {
+  border-color: var(--text-tertiary);
+  transform: translateY(-2px);
+}
+
+.tool-icon-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }

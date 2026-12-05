@@ -6,6 +6,8 @@ import { buildSeoMetadata, getAbsoluteUrl } from "@/lib/seo";
 import { fitSeoDescription } from "@/lib/media-seo";
 import { getLocalizedRoute, normalizeLang, type SupportedLang } from "@/lib/routes";
 import { WHATSAPP_CHANNEL_URL } from "@/lib/site";
+import ToolIconBadge from "@/components/ToolIconBadge";
+import { TOOL_ICON_MAP } from "@/lib/tool-icon-map";
 
 type PageProps = { params: Promise<{ lang: string }>; searchParams: Promise<{ category?: string }> };
 
@@ -199,11 +201,15 @@ export default async function MemesLibraryPage({ params, searchParams }: PagePro
           <h2>{c.relatedTitle}</h2>
           <p>{c.relatedIntro}</p>
           <div className="tool-link-grid">
-            {c.related.map((r) => (
-              <Link key={r.routeKey} href={getLocalizedRoute(r.routeKey, currentLang)}>
-                {r.label}
-              </Link>
-            ))}
+            {c.related.map((r) => {
+              const meta = TOOL_ICON_MAP[r.routeKey];
+              return (
+                <Link key={r.routeKey} href={getLocalizedRoute(r.routeKey, currentLang)}>
+                  {meta && <ToolIconBadge icon={meta.icon} color={meta.color} size={28} />}
+                  {r.label}
+                </Link>
+              );
+            })}
           </div>
         </section>
       </section>

@@ -71,7 +71,8 @@ export type RouteKey =
   | "gradeAverageCalculator"
   | "studyScheduleGenerator"
   | "usernameGenerator"
-  | "contentCalendarGenerator";
+  | "contentCalendarGenerator"
+  | "socialImageResizer";
 
 const TRAILING_SLASH_REGEX = /\/$/;
 
@@ -433,6 +434,11 @@ export const localizedRoutes: Readonly<Record<RouteKey, Readonly<Record<Supporte
     en: "/en/content-calendar-generator",
     pt: "/pt/gerador-calendario-conteudo",
   },
+  socialImageResizer: {
+    es: "/es/redimensionar-imagenes-redes-sociales",
+    en: "/en/social-media-image-resizer",
+    pt: "/pt/redimensionar-imagens-redes-sociais",
+  },
 };
 
 export const seoRoutes = localizedRoutes;
@@ -503,6 +509,7 @@ export const indexableRouteKeys: readonly RouteKey[] = [
   "studyScheduleGenerator",
   "usernameGenerator",
   "contentCalendarGenerator",
+  "socialImageResizer",
   "about",
   "blog",
 ];

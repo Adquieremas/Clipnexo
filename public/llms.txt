@@ -256,6 +256,10 @@ Clipnexo helps users:
 - [Content calendar generator](https://clipnexo.com/en/content-calendar-generator)
 - [Gerador de calendário de conteúdo](https://clipnexo.com/pt/gerador-calendario-conteudo)
 
+- [Redimensionador de imágenes para redes sociales](https://clipnexo.com/es/redimensionar-imagenes-redes-sociales)
+- [Social media image resizer](https://clipnexo.com/en/social-media-image-resizer)
+- [Redimensionador de imagens para redes sociais](https://clipnexo.com/pt/redimensionar-imagens-redes-sociais)
+
 ## Free emojis
 
 - [Emojis gratis en PNG](https://clipnexo.com/es/emojis-gratis): Descarga emojis gratis en PNG de alta calidad para diseños, videos y redes sociales.

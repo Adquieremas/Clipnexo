@@ -20,6 +20,8 @@ import { getBlogPostBySlug, getBlogUrl } from "@/lib/blog-content";
 import { navigation } from "@/lib/navigation";
 import { toolMenuContent } from "@/lib/tool-menu-content";
 import { getCategoryName, type SoundCategory } from "@/lib/sounds-db";
+import ToolIconBadge from "@/components/ToolIconBadge";
+import { TOOL_ICON_MAP } from "@/lib/tool-icon-map";
 
 type NavbarProps = {
   lang: string;
@@ -27,7 +29,7 @@ type NavbarProps = {
 };
 
 type DesktopDropdownKey = "tools" | "resources" | "sounds" | "language";
-type ToolMenuKind = "tiktok" | "instagram" | "youtube" | "utilities";
+type ToolMenuKind = "tiktok" | "instagram" | "youtube" | "social" | "students";
 
 function ToolMenuIcon({ kind }: { kind: ToolMenuKind }) {
   if (kind === "instagram") {
@@ -49,11 +51,22 @@ function ToolMenuIcon({ kind }: { kind: ToolMenuKind }) {
     );
   }
 
-  if (kind === "utilities") {
+  if (kind === "social") {
     return (
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M12 3L13.6 8.4L19 10L13.6 11.6L12 17L10.4 11.6L5 10L10.4 8.4L12 3Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-        <path d="M18.5 15L19.2 17.3L21.5 18L19.2 18.7L18.5 21L17.8 18.7L15.5 18L17.8 17.3L18.5 15Z" fill="currentColor" />
+        <circle cx="18" cy="5" r="2.6" stroke="currentColor" strokeWidth="1.7" />
+        <circle cx="6" cy="12" r="2.6" stroke="currentColor" strokeWidth="1.7" />
+        <circle cx="18" cy="19" r="2.6" stroke="currentColor" strokeWidth="1.7" />
+        <path d="M8.3 10.7 15.7 6.6M8.3 13.3l7.4 4.1" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+      </svg>
+    );
+  }
+
+  if (kind === "students") {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="m2 9 10-4 10 4-10 4-10-4Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+        <path d="M6 11v4c0 1.1 2.7 2.5 6 2.5s6-1.4 6-2.5v-4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
       </svg>
     );
   }
@@ -69,7 +82,7 @@ type ToolMenuOptionProps = {
   href: string;
   label: string;
   description: string;
-  kind: ToolMenuKind;
+  routeKey: RouteKey;
   mobile?: boolean;
   onClick?: () => void;
 };
@@ -78,10 +91,11 @@ function ToolMenuOption({
   href,
   label,
   description,
-  kind,
+  routeKey,
   mobile = false,
   onClick,
 }: ToolMenuOptionProps) {
+  const meta = TOOL_ICON_MAP[routeKey];
   return (
     <Link
       href={href}
@@ -89,8 +103,8 @@ function ToolMenuOption({
       role={mobile ? undefined : "menuitem"}
       onClick={onClick}
     >
-      <span className={`nav-tool-option-icon nav-tool-option-icon-${kind}`}>
-        <ToolMenuIcon kind={kind} />
+      <span className="nav-tool-option-icon">
+        <ToolIconBadge icon={meta?.icon ?? "type"} color={meta?.color ?? "social"} size={mobile ? 34 : 31} />
       </span>
       <span className="nav-tool-option-copy">
         <span className="nav-tool-option-name">{label}</span>
@@ -119,31 +133,37 @@ export default function Navbar({ lang, soundCategories = [] }: NavbarProps) {
 
   const nav = navigation[currentLang] || navigation.es;
   const toolCopy = toolMenuContent[currentLang];
-  const [tiktokColumn, youtubeColumn, instagramColumn, ...utilityColumns] = nav.tools.columns;
+  const [tiktokColumn, youtubeColumn, instagramColumn, socialColumn, studentsColumn] = nav.tools.columns;
   const toolMenuGroups = [
     {
       kind: "tiktok" as const,
       title: tiktokColumn.title,
       routeKey: tiktokColumn.routeKey,
-      sections: [tiktokColumn],
+      links: tiktokColumn.links,
     },
     {
       kind: "instagram" as const,
       title: instagramColumn.title,
       routeKey: instagramColumn.routeKey,
-      sections: [instagramColumn],
+      links: instagramColumn.links,
     },
     {
       kind: "youtube" as const,
       title: youtubeColumn.title,
       routeKey: youtubeColumn.routeKey,
-      sections: [youtubeColumn],
+      links: youtubeColumn.links,
     },
     {
-      kind: "utilities" as const,
-      title: toolCopy.utilityLabel,
-      routeKey: undefined,
-      sections: utilityColumns,
+      kind: "social" as const,
+      title: socialColumn.title,
+      routeKey: socialColumn.routeKey,
+      links: socialColumn.links,
+    },
+    {
+      kind: "students" as const,
+      title: studentsColumn.title,
+      routeKey: studentsColumn.routeKey,
+      links: studentsColumn.links,
     },
   ];
 
@@ -393,46 +413,26 @@ export default function Navbar({ lang, soundCategories = [] }: NavbarProps) {
                         <ToolMenuIcon kind={group.kind} />
                       </span>
                       <div className="nav-tool-group-title">
-                        {group.routeKey ? (
-                          <Link
-                            href={resolveHref(group.routeKey)}
-                            role="menuitem"
-                            onClick={closeDesktopDropdown}
-                          >
-                            {group.title}
-                          </Link>
-                        ) : (
-                          group.title
-                        )}
+                        <Link
+                          href={resolveHref(group.routeKey as RouteKey)}
+                          role="menuitem"
+                          onClick={closeDesktopDropdown}
+                        >
+                          {group.title}
+                        </Link>
                       </div>
                     </div>
 
-                    <div className={`nav-tool-group-sections${group.kind === "utilities" ? " nav-tool-group-sections-split" : ""}`}>
-                      {group.sections.map((section) => (
-                        <div key={section.title} className="nav-tool-section">
-                          {group.kind === "utilities" && section.routeKey && (
-                            <Link
-                              href={resolveHref(section.routeKey)}
-                              className="nav-tool-section-title"
-                              role="menuitem"
-                              onClick={closeDesktopDropdown}
-                            >
-                              {section.title}
-                            </Link>
-                          )}
-                          <div className="nav-tool-options">
-                            {section.links.map((link) => (
-                              <ToolMenuOption
-                                key={link.label}
-                                href={resolveHref(link.routeKey)}
-                                label={link.label}
-                                description={toolCopy.descriptions[link.routeKey] || link.label}
-                                kind={group.kind}
-                                onClick={closeDesktopDropdown}
-                              />
-                            ))}
-                          </div>
-                        </div>
+                    <div className="nav-tool-options">
+                      {group.links.map((link) => (
+                        <ToolMenuOption
+                          key={link.label}
+                          href={resolveHref(link.routeKey)}
+                          label={link.label}
+                          description={toolCopy.descriptions[link.routeKey] || link.label}
+                          routeKey={link.routeKey}
+                          onClick={closeDesktopDropdown}
+                        />
                       ))}
                     </div>
                   </section>
@@ -711,11 +711,7 @@ export default function Navbar({ lang, soundCategories = [] }: NavbarProps) {
                 <div id="mobile-tools-menu" className="mobile-accordion-content mobile-tools-content">
                   <div className="mobile-tools-groups">
                     {toolMenuGroups.map((group) => {
-                      const groupRouteKeys = new Set(
-                        group.sections.flatMap((section) =>
-                          section.links.map((link) => link.routeKey)
-                        )
-                      );
+                      const groupRouteKeys = new Set(group.links.map((link) => link.routeKey));
                       const mobileLinks = nav.mobileHighlightedTools.filter((link) =>
                         groupRouteKeys.has(link.routeKey)
                       );
@@ -737,7 +733,7 @@ export default function Navbar({ lang, soundCategories = [] }: NavbarProps) {
                                 href={resolveHref(link.routeKey)}
                                 label={link.label}
                                 description={toolCopy.descriptions[link.routeKey] || link.label}
-                                kind={group.kind}
+                                routeKey={link.routeKey}
                                 mobile
                                 onClick={closeMobile}
                               />

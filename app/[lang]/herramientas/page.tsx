@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getLocalizedRoute, normalizeLang, type RouteKey } from "@/lib/routes";
 import { buildSeoMetadata } from "@/lib/seo";
+import ToolIconBadge from "@/components/ToolIconBadge";
+import { TOOL_ICON_MAP } from "@/lib/tool-icon-map";
 
 type PageProps = {
   params: Promise<{
@@ -77,6 +79,7 @@ const pageContent = {
       studyScheduleGenerator: "Generador de horario de estudio",
       usernameGenerator: "Generador de nombres de usuario",
       contentCalendarGenerator: "Generador de calendario de contenido",
+      socialImageResizer: "Redimensionador de imágenes para redes sociales",
     },
     faq: [
       { q: "¿Son gratuitas todas las herramientas?", a: "Sí, todas las herramientas de Clipnexo son completamente gratuitas, no requieren registro ni instalación." },
@@ -158,6 +161,7 @@ const pageContent = {
       studyScheduleGenerator: "Study Schedule Generator",
       usernameGenerator: "Username Generator",
       contentCalendarGenerator: "Content Calendar Generator",
+      socialImageResizer: "Social Media Image Resizer",
     },
     faq: [
       { q: "Are all tools free?", a: "Yes, all Clipnexo tools are completely free, no registration or installation required." },
@@ -239,6 +243,7 @@ const pageContent = {
       studyScheduleGenerator: "Gerador de horário de estudo",
       usernameGenerator: "Gerador de nomes de usuário",
       contentCalendarGenerator: "Gerador de calendário de conteúdo",
+      socialImageResizer: "Redimensionador de imagens para redes sociais",
     },
     faq: [
       { q: "Todas as ferramentas são gratuitas?", a: "Sim, todas as ferramentas do Clipnexo são completamente gratuitas, sem necessidade de registro ou instalação." },
@@ -344,6 +349,7 @@ export default async function ToolsPage({ params }: PageProps) {
         { key: "socialMediaCharacterCounter", name: t.tools.socialMediaCharacterCounter },
         { key: "usernameGenerator", name: t.tools.usernameGenerator },
         { key: "contentCalendarGenerator", name: t.tools.contentCalendarGenerator },
+        { key: "socialImageResizer", name: t.tools.socialImageResizer },
       ] as const
     },
     {
@@ -423,27 +429,30 @@ export default async function ToolsPage({ params }: PageProps) {
             gap: "20px",
           }}
         >
-          {popularTools.map((item) => (
-            <Link
-              key={item.key}
-              href={getLocalizedRoute(item.key, currentLang)}
-              style={{
-                display: "block",
-                padding: "20px",
-                backgroundColor: "var(--surface)",
-                borderRadius: "12px",
-                textDecoration: "none",
-                color: "var(--text-primary)",
-                fontWeight: 600,
-                fontSize: "18px",
-                transition: "transform 0.2s, box-shadow 0.2s",
-                border: "1px solid var(--border)",
-              }}
-              className="tool-card-link"
-            >
-              {item.name}
-            </Link>
-          ))}
+          {popularTools.map((item) => {
+            const meta = TOOL_ICON_MAP[item.key as RouteKey];
+            return (
+              <Link
+                key={item.key}
+                href={getLocalizedRoute(item.key, currentLang)}
+                style={{
+                  padding: "16px 20px",
+                  backgroundColor: "var(--surface)",
+                  borderRadius: "12px",
+                  textDecoration: "none",
+                  color: "var(--text-primary)",
+                  fontWeight: 600,
+                  fontSize: "17px",
+                  transition: "transform 0.2s, box-shadow 0.2s, border-color 0.2s",
+                  border: "1px solid var(--border)",
+                }}
+                className="tool-card-link"
+              >
+                {meta && <ToolIconBadge icon={meta.icon} color={meta.color} />}
+                {item.name}
+              </Link>
+            );
+          })}
         </div>
       </section>
 
@@ -466,27 +475,30 @@ export default async function ToolsPage({ params }: PageProps) {
               gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
               gap: "20px"
             }}>
-              {cluster.items.map((item) => (
-                <Link
-                  key={item.key}
-                  href={getLocalizedRoute(item.key, currentLang)}
-                  style={{
-                    display: "block",
-                    padding: "20px",
-                    backgroundColor: "var(--surface)",
-                    borderRadius: "12px",
-                    textDecoration: "none",
-                    color: "var(--text-primary)",
-                    fontWeight: 600,
-                    fontSize: "18px",
-                    transition: "transform 0.2s, box-shadow 0.2s",
-                    border: "1px solid var(--border)",
-                  }}
-                  className="tool-card-link"
-                >
-                  {item.name}
-                </Link>
-              ))}
+              {cluster.items.map((item) => {
+                const meta = TOOL_ICON_MAP[item.key as RouteKey];
+                return (
+                  <Link
+                    key={item.key}
+                    href={getLocalizedRoute(item.key, currentLang)}
+                    style={{
+                      padding: "16px 20px",
+                      backgroundColor: "var(--surface)",
+                      borderRadius: "12px",
+                      textDecoration: "none",
+                      color: "var(--text-primary)",
+                      fontWeight: 600,
+                      fontSize: "17px",
+                      transition: "transform 0.2s, box-shadow 0.2s, border-color 0.2s",
+                      border: "1px solid var(--border)",
+                    }}
+                    className="tool-card-link"
+                  >
+                    {meta && <ToolIconBadge icon={meta.icon} color={meta.color} />}
+                    {item.name}
+                  </Link>
+                );
+              })}
             </div>
           </section>
         ))}

@@ -8,6 +8,8 @@ import {
 } from "@/lib/tools-content";
 import { type RouteKey, type SupportedLang, getLocalizedRoute } from "@/lib/routes";
 import { getAbsoluteUrl } from "@/lib/seo";
+import ToolIconBadge from "@/components/ToolIconBadge";
+import { TOOL_ICON_MAP } from "@/lib/tool-icon-map";
 
 type ToolPageLayoutProps = {
   content: ToolPageContent;
@@ -144,11 +146,15 @@ export default function ToolPageLayout({
           <h2>{content.moreToolsTitle}</h2>
           <p>{content.moreToolsIntro}</p>
           <div className="tool-link-grid">
-            {relatedLinks.map((link) => (
-              <Link key={link.routeKey} href={link.href}>
-                {link.label}
-              </Link>
-            ))}
+            {relatedLinks.map((link) => {
+              const meta = TOOL_ICON_MAP[link.routeKey];
+              return (
+                <Link key={link.routeKey} href={link.href}>
+                  {meta && <ToolIconBadge icon={meta.icon} color={meta.color} size={28} />}
+                  {link.label}
+                </Link>
+              );
+            })}
           </div>
         </section>
 

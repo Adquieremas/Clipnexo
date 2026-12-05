@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { getLocalizedRoute, normalizeLang, type RouteKey, type SupportedLang } from "@/lib/routes";
 import { getClusterContent, getClusterRouteKey, getClusterToolKeys, type ClusterKey } from "@/lib/cluster-content";
+import ToolIconBadge from "@/components/ToolIconBadge";
+import { TOOL_ICON_MAP } from "@/lib/tool-icon-map";
 
 type Props = {
   clusterKey: ClusterKey;
@@ -169,24 +171,25 @@ export default function ClusterPage({ clusterKey, lang }: Props) {
           {toolKeys.map((toolKey) => {
             const label =
               toolLabelMap[toolKey]?.[currentLang] ?? toolKey;
+            const meta = TOOL_ICON_MAP[toolKey as RouteKey];
             return (
               <Link
                 key={toolKey}
                 href={getLocalizedRoute(toolKey as RouteKey, currentLang)}
                 style={{
-                  display: "block",
-                  padding: "20px",
+                  padding: "16px 20px",
                   backgroundColor: "var(--surface)",
                   borderRadius: "12px",
                   textDecoration: "none",
                   color: "var(--text-primary)",
                   fontWeight: 600,
                   fontSize: "16px",
-                  transition: "transform 0.2s, box-shadow 0.2s",
+                  transition: "transform 0.2s, box-shadow 0.2s, border-color 0.2s",
                   border: "1px solid var(--border)",
                 }}
                 className="tool-card-link"
               >
+                {meta && <ToolIconBadge icon={meta.icon} color={meta.color} />}
                 {label}
               </Link>
             );

@@ -81,6 +81,7 @@ export const navigation: Record<string, NavLangContent> = {
             { label: "Guiones para videos cortos", routeKey: "shortVideoScriptGenerator" },
             { label: "Títulos y hashtags", routeKey: "shortVideoTitleHashtag" },
             { label: "Stickers con sonido para WhatsApp", routeKey: "soundStickerGenerator" },
+            { label: "Redimensionar imágenes", routeKey: "socialImageResizer" },
           ],
         },
         {
@@ -178,6 +179,7 @@ export const navigation: Record<string, NavLangContent> = {
             { label: "Short video scripts", routeKey: "shortVideoScriptGenerator" },
             { label: "Title & hashtag generator", routeKey: "shortVideoTitleHashtag" },
             { label: "WhatsApp sound sticker generator", routeKey: "soundStickerGenerator" },
+            { label: "Resize images", routeKey: "socialImageResizer" },
           ],
         },
         {
@@ -275,6 +277,7 @@ export const navigation: Record<string, NavLangContent> = {
             { label: "Roteiros para vídeos curtos", routeKey: "shortVideoScriptGenerator" },
             { label: "Títulos e hashtags", routeKey: "shortVideoTitleHashtag" },
             { label: "Gerador de figurinhas com som", routeKey: "soundStickerGenerator" },
+            { label: "Redimensionar imagens", routeKey: "socialImageResizer" },
           ],
         },
         {
