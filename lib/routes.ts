@@ -80,7 +80,10 @@ export type RouteKey =
   | "emailUrlExtractor"
   | "engagementRateCalculator"
   | "slugGenerator"
-  | "aspectRatioCalculator";
+  | "aspectRatioCalculator"
+  | "brandNameGenerator"
+  | "sponsoredRateCalculator"
+  | "sponsoredDisclosureGenerator";
 
 const TRAILING_SLASH_REGEX = /\/$/;
 
@@ -487,6 +490,21 @@ export const localizedRoutes: Readonly<Record<RouteKey, Readonly<Record<Supporte
     en: "/en/aspect-ratio-calculator",
     pt: "/pt/calculadora-proporcao-aspecto",
   },
+  brandNameGenerator: {
+    es: "/es/generador-nombres-marca",
+    en: "/en/brand-name-generator",
+    pt: "/pt/gerador-nomes-marca",
+  },
+  sponsoredRateCalculator: {
+    es: "/es/calculadora-tarifas-contenido-patrocinado",
+    en: "/en/sponsored-post-rate-calculator",
+    pt: "/pt/calculadora-tarifas-conteudo-patrocinado",
+  },
+  sponsoredDisclosureGenerator: {
+    es: "/es/generador-disclaimer-publicidad",
+    en: "/en/sponsored-disclosure-generator",
+    pt: "/pt/gerador-aviso-publicidade",
+  },
 };
 
 export const seoRoutes = localizedRoutes;
@@ -566,6 +584,9 @@ export const indexableRouteKeys: readonly RouteKey[] = [
   "engagementRateCalculator",
   "slugGenerator",
   "aspectRatioCalculator",
+  "brandNameGenerator",
+  "sponsoredRateCalculator",
+  "sponsoredDisclosureGenerator",
   "about",
   "blog",
 ];

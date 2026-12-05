@@ -90,6 +90,9 @@ export const navigation: Record<string, NavLangContent> = {
             { label: "Calculadora de tasa de interacción", routeKey: "engagementRateCalculator" },
             { label: "Generador de slugs", routeKey: "slugGenerator" },
             { label: "Calculadora de relación de aspecto", routeKey: "aspectRatioCalculator" },
+            { label: "Generador de nombres de marca", routeKey: "brandNameGenerator" },
+            { label: "Calculadora de tarifas para contenido patrocinado", routeKey: "sponsoredRateCalculator" },
+            { label: "Generador de disclaimer de publicidad", routeKey: "sponsoredDisclosureGenerator" },
           ],
         },
         {
@@ -196,6 +199,9 @@ export const navigation: Record<string, NavLangContent> = {
             { label: "Engagement rate calculator", routeKey: "engagementRateCalculator" },
             { label: "Slug generator", routeKey: "slugGenerator" },
             { label: "Aspect ratio calculator", routeKey: "aspectRatioCalculator" },
+            { label: "Brand name generator", routeKey: "brandNameGenerator" },
+            { label: "Sponsored post rate calculator", routeKey: "sponsoredRateCalculator" },
+            { label: "Sponsored disclosure generator", routeKey: "sponsoredDisclosureGenerator" },
           ],
         },
         {
@@ -302,6 +308,9 @@ export const navigation: Record<string, NavLangContent> = {
             { label: "Calculadora de taxa de engajamento", routeKey: "engagementRateCalculator" },
             { label: "Gerador de slugs", routeKey: "slugGenerator" },
             { label: "Calculadora de proporção de aspecto", routeKey: "aspectRatioCalculator" },
+            { label: "Gerador de nomes de marca", routeKey: "brandNameGenerator" },
+            { label: "Calculadora de tarifas para conteúdo patrocinado", routeKey: "sponsoredRateCalculator" },
+            { label: "Gerador de aviso de publicidade", routeKey: "sponsoredDisclosureGenerator" },
           ],
         },
         {

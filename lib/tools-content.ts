@@ -67,7 +67,10 @@ export type ToolKey =
   | "emailUrlExtractor"
   | "engagementRateCalculator"
   | "slugGenerator"
-  | "aspectRatioCalculator";
+  | "aspectRatioCalculator"
+  | "brandNameGenerator"
+  | "sponsoredRateCalculator"
+  | "sponsoredDisclosureGenerator";
 
 export type ToolPageContent = {
   metaTitle: string;
@@ -985,6 +988,9 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "engagementRateCalculator", label: "Calculadora de tasa de interacción" },
     { routeKey: "slugGenerator", label: "Generador de slugs" },
     { routeKey: "aspectRatioCalculator", label: "Calculadora de relación de aspecto" },
+    { routeKey: "brandNameGenerator", label: "Generador de nombres de marca" },
+    { routeKey: "sponsoredRateCalculator", label: "Calculadora de tarifas para contenido patrocinado" },
+    { routeKey: "sponsoredDisclosureGenerator", label: "Generador de disclaimer de publicidad" },
   ],
   en: [
     { routeKey: "tiktokHashtags", label: "TikTok Hashtag Generator" },
@@ -1015,6 +1021,9 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "engagementRateCalculator", label: "Engagement Rate Calculator" },
     { routeKey: "slugGenerator", label: "Slug Generator" },
     { routeKey: "aspectRatioCalculator", label: "Aspect Ratio Calculator" },
+    { routeKey: "brandNameGenerator", label: "Brand Name Generator" },
+    { routeKey: "sponsoredRateCalculator", label: "Sponsored Post Rate Calculator" },
+    { routeKey: "sponsoredDisclosureGenerator", label: "Sponsored Disclosure Generator" },
   ],
   pt: [
     { routeKey: "tiktokHashtags", label: "Gerador de hashtags para TikTok" },
@@ -1045,6 +1054,9 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "engagementRateCalculator", label: "Calculadora de taxa de engajamento" },
     { routeKey: "slugGenerator", label: "Gerador de slugs" },
     { routeKey: "aspectRatioCalculator", label: "Calculadora de proporção de aspecto" },
+    { routeKey: "brandNameGenerator", label: "Gerador de nomes de marca" },
+    { routeKey: "sponsoredRateCalculator", label: "Calculadora de tarifas para conteúdo patrocinado" },
+    { routeKey: "sponsoredDisclosureGenerator", label: "Gerador de aviso de publicidade" },
   ],
 };
 

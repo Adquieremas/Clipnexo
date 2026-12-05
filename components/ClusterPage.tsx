@@ -69,6 +69,9 @@ const toolLabelMap: Record<string, Record<SupportedLang, string>> = {
   engagementRateCalculator: { es: "Calculadora de tasa de interacción", en: "Engagement rate calculator", pt: "Calculadora de taxa de engajamento" },
   slugGenerator: { es: "Generador de slugs", en: "Slug generator", pt: "Gerador de slugs" },
   aspectRatioCalculator: { es: "Calculadora de relación de aspecto", en: "Aspect ratio calculator", pt: "Calculadora de proporção de aspecto" },
+  brandNameGenerator: { es: "Generador de nombres de marca", en: "Brand name generator", pt: "Gerador de nomes de marca" },
+  sponsoredRateCalculator: { es: "Calculadora de tarifas para contenido patrocinado", en: "Sponsored post rate calculator", pt: "Calculadora de tarifas para conteúdo patrocinado" },
+  sponsoredDisclosureGenerator: { es: "Generador de disclaimer de publicidad", en: "Sponsored disclosure generator", pt: "Gerador de aviso de publicidade" },
 };
 
 const clusterFaqMap: Record<string, Record<SupportedLang, string>> = {

@@ -88,6 +88,9 @@ const pageContent = {
       engagementRateCalculator: "Calculadora de tasa de interacción",
       slugGenerator: "Generador de slugs",
       aspectRatioCalculator: "Calculadora de relación de aspecto",
+      brandNameGenerator: "Generador de nombres de marca",
+      sponsoredRateCalculator: "Calculadora de tarifas para contenido patrocinado",
+      sponsoredDisclosureGenerator: "Generador de disclaimer de publicidad",
     },
     faq: [
       { q: "¿Son gratuitas todas las herramientas?", a: "Sí, todas las herramientas de Clipnexo son completamente gratuitas, no requieren registro ni instalación." },
@@ -178,6 +181,9 @@ const pageContent = {
       engagementRateCalculator: "Engagement Rate Calculator",
       slugGenerator: "Slug Generator",
       aspectRatioCalculator: "Aspect Ratio Calculator",
+      brandNameGenerator: "Brand Name Generator",
+      sponsoredRateCalculator: "Sponsored Post Rate Calculator",
+      sponsoredDisclosureGenerator: "Sponsored Disclosure Generator",
     },
     faq: [
       { q: "Are all tools free?", a: "Yes, all Clipnexo tools are completely free, no registration or installation required." },
@@ -268,6 +274,9 @@ const pageContent = {
       engagementRateCalculator: "Calculadora de taxa de engajamento",
       slugGenerator: "Gerador de slugs",
       aspectRatioCalculator: "Calculadora de proporção de aspecto",
+      brandNameGenerator: "Gerador de nomes de marca",
+      sponsoredRateCalculator: "Calculadora de tarifas para conteúdo patrocinado",
+      sponsoredDisclosureGenerator: "Gerador de aviso de publicidade",
     },
     faq: [
       { q: "Todas as ferramentas são gratuitas?", a: "Sim, todas as ferramentas do Clipnexo são completamente gratuitas, sem necessidade de registro ou instalação." },
@@ -382,6 +391,9 @@ export default async function ToolsPage({ params }: PageProps) {
         { key: "engagementRateCalculator", name: t.tools.engagementRateCalculator },
         { key: "slugGenerator", name: t.tools.slugGenerator },
         { key: "aspectRatioCalculator", name: t.tools.aspectRatioCalculator },
+        { key: "brandNameGenerator", name: t.tools.brandNameGenerator },
+        { key: "sponsoredRateCalculator", name: t.tools.sponsoredRateCalculator },
+        { key: "sponsoredDisclosureGenerator", name: t.tools.sponsoredDisclosureGenerator },
       ] as const
     },
     {

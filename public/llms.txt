@@ -292,6 +292,18 @@ Clipnexo helps users:
 - [Aspect ratio calculator](https://clipnexo.com/en/aspect-ratio-calculator)
 - [Calculadora de proporção de aspecto](https://clipnexo.com/pt/calculadora-proporcao-aspecto)
 
+- [Generador de nombres de marca y canal](https://clipnexo.com/es/generador-nombres-marca)
+- [Brand and channel name generator](https://clipnexo.com/en/brand-name-generator)
+- [Gerador de nomes de marca e canal](https://clipnexo.com/pt/gerador-nomes-marca)
+
+- [Calculadora de tarifas para contenido patrocinado](https://clipnexo.com/es/calculadora-tarifas-contenido-patrocinado)
+- [Sponsored post rate calculator](https://clipnexo.com/en/sponsored-post-rate-calculator)
+- [Calculadora de tarifas para conteúdo patrocinado](https://clipnexo.com/pt/calculadora-tarifas-conteudo-patrocinado)
+
+- [Generador de disclaimer de publicidad](https://clipnexo.com/es/generador-disclaimer-publicidad)
+- [Sponsored disclosure generator](https://clipnexo.com/en/sponsored-disclosure-generator)
+- [Gerador de aviso de publicidade](https://clipnexo.com/pt/gerador-aviso-publicidade)
+
 ## Free emojis
 
 - [Emojis gratis en PNG](https://clipnexo.com/es/emojis-gratis): Descarga emojis gratis en PNG de alta calidad para diseños, videos y redes sociales.

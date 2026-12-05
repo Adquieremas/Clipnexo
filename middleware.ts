@@ -82,6 +82,9 @@ const INTERNAL_ROUTE_SEGMENTS: Partial<Record<RouteKey, string>> = {
   engagementRateCalculator: "/calculadora-tasa-interaccion",
   slugGenerator: "/generador-de-slugs",
   aspectRatioCalculator: "/calculadora-relacion-aspecto",
+  brandNameGenerator: "/generador-nombres-marca",
+  sponsoredRateCalculator: "/calculadora-tarifas-contenido-patrocinado",
+  sponsoredDisclosureGenerator: "/generador-disclaimer-publicidad",
 };
 
 function buildInternalPath(routeKey: RouteKey, lang: string) {
