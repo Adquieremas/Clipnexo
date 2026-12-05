@@ -80,6 +80,9 @@ const pageContent = {
       usernameGenerator: "Generador de nombres de usuario",
       contentCalendarGenerator: "Generador de calendario de contenido",
       socialImageResizer: "Redimensionador de imágenes para redes sociales",
+      imageCompressor: "Comprimir imágenes online",
+      colorPaletteGenerator: "Generador de paletas de colores",
+      exifRemover: "Eliminar metadatos EXIF de fotos",
     },
     faq: [
       { q: "¿Son gratuitas todas las herramientas?", a: "Sí, todas las herramientas de Clipnexo son completamente gratuitas, no requieren registro ni instalación." },
@@ -162,6 +165,9 @@ const pageContent = {
       usernameGenerator: "Username Generator",
       contentCalendarGenerator: "Content Calendar Generator",
       socialImageResizer: "Social Media Image Resizer",
+      imageCompressor: "Compress Images Online",
+      colorPaletteGenerator: "Color Palette Generator",
+      exifRemover: "Remove EXIF Metadata from Photos",
     },
     faq: [
       { q: "Are all tools free?", a: "Yes, all Clipnexo tools are completely free, no registration or installation required." },
@@ -244,6 +250,9 @@ const pageContent = {
       usernameGenerator: "Gerador de nomes de usuário",
       contentCalendarGenerator: "Gerador de calendário de conteúdo",
       socialImageResizer: "Redimensionador de imagens para redes sociais",
+      imageCompressor: "Comprimir imagens online",
+      colorPaletteGenerator: "Gerador de paletas de cores",
+      exifRemover: "Remover metadados EXIF de fotos",
     },
     faq: [
       { q: "Todas as ferramentas são gratuitas?", a: "Sim, todas as ferramentas do Clipnexo são completamente gratuitas, sem necessidade de registro ou instalação." },
@@ -350,6 +359,9 @@ export default async function ToolsPage({ params }: PageProps) {
         { key: "usernameGenerator", name: t.tools.usernameGenerator },
         { key: "contentCalendarGenerator", name: t.tools.contentCalendarGenerator },
         { key: "socialImageResizer", name: t.tools.socialImageResizer },
+        { key: "imageCompressor", name: t.tools.imageCompressor },
+        { key: "colorPaletteGenerator", name: t.tools.colorPaletteGenerator },
+        { key: "exifRemover", name: t.tools.exifRemover },
       ] as const
     },
     {

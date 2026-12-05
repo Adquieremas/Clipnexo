@@ -35,7 +35,9 @@ export type ToolIconName =
   | "sticker"
   | "gift"
   | "grid"
-  | "crop";
+  | "crop"
+  | "palette"
+  | "shield";
 
 export type ToolIconColor =
   | "tiktok"
@@ -189,6 +191,15 @@ const ICON_PATHS: Record<ToolIconName, ReactNode> = {
     </>
   ),
   crop: <path d="M7 2v15a2 2 0 0 0 2 2h15M2 7h15a2 2 0 0 1 2 2v15" />,
+  palette: (
+    <>
+      <path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.8 1.8-1.8H16a4.5 4.5 0 0 0 4.5-4.5C20.5 6.3 16.7 3 12 3Z" />
+      <circle cx="7.5" cy="12" r="1.1" fill="currentColor" stroke="none" />
+      <circle cx="9.5" cy="7.8" r="1.1" fill="currentColor" stroke="none" />
+      <circle cx="14.5" cy="7.5" r="1.1" fill="currentColor" stroke="none" />
+    </>
+  ),
+  shield: <path d="M12 3 5 6v5c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z" />,
 };
 
 const COLOR_HEX: Record<ToolIconColor, string> = {

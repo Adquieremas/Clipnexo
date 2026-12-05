@@ -482,7 +482,7 @@ const clusterToolKeys: Record<ClusterKey, string[]> = {
     "instagramCaptionGenerator", "facebookPostGenerator",
     "shortVideoScriptGenerator",
     "usernameGenerator", "contentCalendarGenerator",
-    "socialImageResizer",
+    "socialImageResizer", "imageCompressor", "colorPaletteGenerator", "exifRemover",
   ],
   students: [
     "wordCounter", "caseConverter",

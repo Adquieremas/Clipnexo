@@ -61,6 +61,7 @@ const strings = {
     dropHint: "JPG, PNG o WebP (máx. 25 MB)",
     notImage: "El archivo seleccionado no es una imagen válida.",
     tooBig: "La imagen es demasiado grande. Usa un archivo de máximo 25 MB.",
+    loadError: "No se pudo abrir esta imagen. Prueba con otro archivo.",
     presetLabel: "Formato",
     zoomLabel: "Zoom",
     dragHint: "Arrastra la imagen para ajustar el encuadre",
@@ -75,6 +76,7 @@ const strings = {
     dropHint: "JPG, PNG or WebP (max 25 MB)",
     notImage: "The selected file is not a valid image.",
     tooBig: "The image is too large. Use a file up to 25 MB.",
+    loadError: "This image couldn't be opened. Try a different file.",
     presetLabel: "Format",
     zoomLabel: "Zoom",
     dragHint: "Drag the image to adjust the framing",
@@ -89,6 +91,7 @@ const strings = {
     dropHint: "JPG, PNG ou WebP (máx. 25 MB)",
     notImage: "O arquivo selecionado não é uma imagem válida.",
     tooBig: "A imagem é muito grande. Use um arquivo de no máximo 25 MB.",
+    loadError: "Não foi possível abrir esta imagem. Tente outro arquivo.",
     presetLabel: "Formato",
     zoomLabel: "Zoom",
     dragHint: "Arraste a imagem para ajustar o enquadramento",
@@ -133,6 +136,10 @@ export default function SocialImageResizer({ lang }: Props) {
       setImageEl(img);
       setZoom(1);
       setPan({ x: 0, y: 0 });
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      setError(t.loadError);
     };
     img.src = url;
     setImageUrl(url);

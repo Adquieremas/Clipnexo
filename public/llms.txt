@@ -260,6 +260,18 @@ Clipnexo helps users:
 - [Social media image resizer](https://clipnexo.com/en/social-media-image-resizer)
 - [Redimensionador de imagens para redes sociais](https://clipnexo.com/pt/redimensionar-imagens-redes-sociais)
 
+- [Comprimir imágenes online gratis](https://clipnexo.com/es/comprimir-imagenes)
+- [Compress images online for free](https://clipnexo.com/en/image-compressor)
+- [Comprimir imagens online grátis](https://clipnexo.com/pt/comprimir-imagens)
+
+- [Generador de paletas de colores](https://clipnexo.com/es/generador-paleta-colores)
+- [Color palette generator](https://clipnexo.com/en/color-palette-generator)
+- [Gerador de paletas de cores](https://clipnexo.com/pt/gerador-paleta-cores)
+
+- [Eliminar metadatos EXIF de fotos](https://clipnexo.com/es/eliminar-metadatos-exif)
+- [Remove EXIF metadata from photos](https://clipnexo.com/en/exif-remover)
+- [Remover metadados EXIF de fotos](https://clipnexo.com/pt/remover-metadados-exif)
+
 ## Free emojis
 
 - [Emojis gratis en PNG](https://clipnexo.com/es/emojis-gratis): Descarga emojis gratis en PNG de alta calidad para diseños, videos y redes sociales.

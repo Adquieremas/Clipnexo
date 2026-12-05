@@ -82,6 +82,9 @@ export const navigation: Record<string, NavLangContent> = {
             { label: "Títulos y hashtags", routeKey: "shortVideoTitleHashtag" },
             { label: "Stickers con sonido para WhatsApp", routeKey: "soundStickerGenerator" },
             { label: "Redimensionar imágenes", routeKey: "socialImageResizer" },
+            { label: "Comprimir imágenes", routeKey: "imageCompressor" },
+            { label: "Generador de paleta de colores", routeKey: "colorPaletteGenerator" },
+            { label: "Eliminar metadatos EXIF", routeKey: "exifRemover" },
           ],
         },
         {
@@ -180,6 +183,9 @@ export const navigation: Record<string, NavLangContent> = {
             { label: "Title & hashtag generator", routeKey: "shortVideoTitleHashtag" },
             { label: "WhatsApp sound sticker generator", routeKey: "soundStickerGenerator" },
             { label: "Resize images", routeKey: "socialImageResizer" },
+            { label: "Compress images", routeKey: "imageCompressor" },
+            { label: "Color palette generator", routeKey: "colorPaletteGenerator" },
+            { label: "Remove EXIF metadata", routeKey: "exifRemover" },
           ],
         },
         {
@@ -278,6 +284,9 @@ export const navigation: Record<string, NavLangContent> = {
             { label: "Títulos e hashtags", routeKey: "shortVideoTitleHashtag" },
             { label: "Gerador de figurinhas com som", routeKey: "soundStickerGenerator" },
             { label: "Redimensionar imagens", routeKey: "socialImageResizer" },
+            { label: "Comprimir imagens", routeKey: "imageCompressor" },
+            { label: "Gerador de paleta de cores", routeKey: "colorPaletteGenerator" },
+            { label: "Remover metadados EXIF", routeKey: "exifRemover" },
           ],
         },
         {

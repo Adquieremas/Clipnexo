@@ -59,7 +59,10 @@ export type ToolKey =
   | "usernameGenerator"
   | "contentCalendarGenerator"
   | "soundStickerGenerator"
-  | "socialImageResizer";
+  | "socialImageResizer"
+  | "imageCompressor"
+  | "colorPaletteGenerator"
+  | "exifRemover";
 
 export type ToolPageContent = {
   metaTitle: string;
@@ -969,6 +972,9 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "memesLibrary", label: "Memes gratis" },
     { routeKey: "soundStickerGenerator", label: "Generador de stickers con sonido" },
     { routeKey: "socialImageResizer", label: "Redimensionador de imágenes para redes sociales" },
+    { routeKey: "imageCompressor", label: "Comprimir imágenes online" },
+    { routeKey: "colorPaletteGenerator", label: "Generador de paletas de colores" },
+    { routeKey: "exifRemover", label: "Eliminar metadatos EXIF de fotos" },
   ],
   en: [
     { routeKey: "tiktokHashtags", label: "TikTok Hashtag Generator" },
@@ -991,6 +997,9 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "memesLibrary", label: "Free Memes" },
     { routeKey: "soundStickerGenerator", label: "Sound Sticker Generator" },
     { routeKey: "socialImageResizer", label: "Social Media Image Resizer" },
+    { routeKey: "imageCompressor", label: "Compress Images Online" },
+    { routeKey: "colorPaletteGenerator", label: "Color Palette Generator" },
+    { routeKey: "exifRemover", label: "Remove EXIF Metadata from Photos" },
   ],
   pt: [
     { routeKey: "tiktokHashtags", label: "Gerador de hashtags para TikTok" },
@@ -1013,6 +1022,9 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "memesLibrary", label: "Memes grátis" },
     { routeKey: "soundStickerGenerator", label: "Gerador de figurinhas com som" },
     { routeKey: "socialImageResizer", label: "Redimensionador de imagens para redes sociais" },
+    { routeKey: "imageCompressor", label: "Comprimir imagens online" },
+    { routeKey: "colorPaletteGenerator", label: "Gerador de paletas de cores" },
+    { routeKey: "exifRemover", label: "Remover metadados EXIF de fotos" },
   ],
 };
 

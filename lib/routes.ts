@@ -72,7 +72,10 @@ export type RouteKey =
   | "studyScheduleGenerator"
   | "usernameGenerator"
   | "contentCalendarGenerator"
-  | "socialImageResizer";
+  | "socialImageResizer"
+  | "imageCompressor"
+  | "colorPaletteGenerator"
+  | "exifRemover";
 
 const TRAILING_SLASH_REGEX = /\/$/;
 
@@ -439,6 +442,21 @@ export const localizedRoutes: Readonly<Record<RouteKey, Readonly<Record<Supporte
     en: "/en/social-media-image-resizer",
     pt: "/pt/redimensionar-imagens-redes-sociais",
   },
+  imageCompressor: {
+    es: "/es/comprimir-imagenes",
+    en: "/en/image-compressor",
+    pt: "/pt/comprimir-imagens",
+  },
+  colorPaletteGenerator: {
+    es: "/es/generador-paleta-colores",
+    en: "/en/color-palette-generator",
+    pt: "/pt/gerador-paleta-cores",
+  },
+  exifRemover: {
+    es: "/es/eliminar-metadatos-exif",
+    en: "/en/exif-remover",
+    pt: "/pt/remover-metadados-exif",
+  },
 };
 
 export const seoRoutes = localizedRoutes;
@@ -510,6 +528,9 @@ export const indexableRouteKeys: readonly RouteKey[] = [
   "usernameGenerator",
   "contentCalendarGenerator",
   "socialImageResizer",
+  "imageCompressor",
+  "colorPaletteGenerator",
+  "exifRemover",
   "about",
   "blog",
 ];
