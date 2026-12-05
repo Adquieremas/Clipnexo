@@ -75,7 +75,9 @@ export type RouteKey =
   | "socialImageResizer"
   | "imageCompressor"
   | "colorPaletteGenerator"
-  | "exifRemover";
+  | "exifRemover"
+  | "profilePictureMaker"
+  | "emailUrlExtractor";
 
 const TRAILING_SLASH_REGEX = /\/$/;
 
@@ -457,6 +459,16 @@ export const localizedRoutes: Readonly<Record<RouteKey, Readonly<Record<Supporte
     en: "/en/exif-remover",
     pt: "/pt/remover-metadados-exif",
   },
+  profilePictureMaker: {
+    es: "/es/creador-foto-perfil",
+    en: "/en/profile-picture-maker",
+    pt: "/pt/criador-foto-perfil",
+  },
+  emailUrlExtractor: {
+    es: "/es/extractor-emails-urls",
+    en: "/en/email-url-extractor",
+    pt: "/pt/extrator-emails-urls",
+  },
 };
 
 export const seoRoutes = localizedRoutes;
@@ -531,6 +543,8 @@ export const indexableRouteKeys: readonly RouteKey[] = [
   "imageCompressor",
   "colorPaletteGenerator",
   "exifRemover",
+  "profilePictureMaker",
+  "emailUrlExtractor",
   "about",
   "blog",
 ];

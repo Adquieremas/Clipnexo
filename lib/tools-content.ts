@@ -62,7 +62,9 @@ export type ToolKey =
   | "socialImageResizer"
   | "imageCompressor"
   | "colorPaletteGenerator"
-  | "exifRemover";
+  | "exifRemover"
+  | "profilePictureMaker"
+  | "emailUrlExtractor";
 
 export type ToolPageContent = {
   metaTitle: string;
@@ -975,6 +977,8 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "imageCompressor", label: "Comprimir imágenes online" },
     { routeKey: "colorPaletteGenerator", label: "Generador de paletas de colores" },
     { routeKey: "exifRemover", label: "Eliminar metadatos EXIF de fotos" },
+    { routeKey: "profilePictureMaker", label: "Creador de foto de perfil" },
+    { routeKey: "emailUrlExtractor", label: "Extractor de emails y URLs" },
   ],
   en: [
     { routeKey: "tiktokHashtags", label: "TikTok Hashtag Generator" },
@@ -1000,6 +1004,8 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "imageCompressor", label: "Compress Images Online" },
     { routeKey: "colorPaletteGenerator", label: "Color Palette Generator" },
     { routeKey: "exifRemover", label: "Remove EXIF Metadata from Photos" },
+    { routeKey: "profilePictureMaker", label: "Profile Picture Maker" },
+    { routeKey: "emailUrlExtractor", label: "Email and URL Extractor" },
   ],
   pt: [
     { routeKey: "tiktokHashtags", label: "Gerador de hashtags para TikTok" },
@@ -1025,6 +1031,8 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "imageCompressor", label: "Comprimir imagens online" },
     { routeKey: "colorPaletteGenerator", label: "Gerador de paletas de cores" },
     { routeKey: "exifRemover", label: "Remover metadados EXIF de fotos" },
+    { routeKey: "profilePictureMaker", label: "Criador de foto de perfil" },
+    { routeKey: "emailUrlExtractor", label: "Extrator de emails e URLs" },
   ],
 };
 

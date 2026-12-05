@@ -60,6 +60,12 @@ const toolLabelMap: Record<string, Record<SupportedLang, string>> = {
   studyScheduleGenerator: { es: "Generador de horario de estudio", en: "Study schedule generator", pt: "Gerador de horário de estudo" },
   usernameGenerator: { es: "Generador de nombres de usuario", en: "Username generator", pt: "Gerador de nomes de usuário" },
   contentCalendarGenerator: { es: "Generador de calendario de contenido", en: "Content calendar generator", pt: "Gerador de calendário de conteúdo" },
+  socialImageResizer: { es: "Redimensionador de imágenes para redes sociales", en: "Social media image resizer", pt: "Redimensionador de imagens para redes sociais" },
+  imageCompressor: { es: "Comprimir imágenes online", en: "Compress images online", pt: "Comprimir imagens online" },
+  colorPaletteGenerator: { es: "Generador de paletas de colores", en: "Color palette generator", pt: "Gerador de paletas de cores" },
+  exifRemover: { es: "Eliminar metadatos EXIF de fotos", en: "Remove EXIF metadata from photos", pt: "Remover metadados EXIF de fotos" },
+  profilePictureMaker: { es: "Creador de foto de perfil", en: "Profile picture maker", pt: "Criador de foto de perfil" },
+  emailUrlExtractor: { es: "Extractor de emails y URLs", en: "Email and URL extractor", pt: "Extrator de emails e URLs" },
 };
 
 const clusterFaqMap: Record<string, Record<SupportedLang, string>> = {

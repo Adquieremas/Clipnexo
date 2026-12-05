@@ -85,6 +85,8 @@ export const navigation: Record<string, NavLangContent> = {
             { label: "Comprimir imágenes", routeKey: "imageCompressor" },
             { label: "Generador de paleta de colores", routeKey: "colorPaletteGenerator" },
             { label: "Eliminar metadatos EXIF", routeKey: "exifRemover" },
+            { label: "Creador de foto de perfil", routeKey: "profilePictureMaker" },
+            { label: "Extractor de emails y URLs", routeKey: "emailUrlExtractor" },
           ],
         },
         {
@@ -186,6 +188,8 @@ export const navigation: Record<string, NavLangContent> = {
             { label: "Compress images", routeKey: "imageCompressor" },
             { label: "Color palette generator", routeKey: "colorPaletteGenerator" },
             { label: "Remove EXIF metadata", routeKey: "exifRemover" },
+            { label: "Profile picture maker", routeKey: "profilePictureMaker" },
+            { label: "Email and URL extractor", routeKey: "emailUrlExtractor" },
           ],
         },
         {
@@ -287,6 +291,8 @@ export const navigation: Record<string, NavLangContent> = {
             { label: "Comprimir imagens", routeKey: "imageCompressor" },
             { label: "Gerador de paleta de cores", routeKey: "colorPaletteGenerator" },
             { label: "Remover metadados EXIF", routeKey: "exifRemover" },
+            { label: "Criador de foto de perfil", routeKey: "profilePictureMaker" },
+            { label: "Extrator de emails e URLs", routeKey: "emailUrlExtractor" },
           ],
         },
         {

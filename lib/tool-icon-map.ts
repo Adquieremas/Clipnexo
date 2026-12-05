@@ -71,6 +71,8 @@ export const TOOL_ICON_MAP: Partial<Record<RouteKey, { icon: ToolIconName; color
   imageCompressor: { icon: "shrink", color: "social" },
   colorPaletteGenerator: { icon: "palette", color: "social" },
   exifRemover: { icon: "shield", color: "social" },
+  profilePictureMaker: { icon: "user", color: "social" },
+  emailUrlExtractor: { icon: "at-sign", color: "social" },
   soundsLibrary: { icon: "music", color: "resources" },
   memesLibrary: { icon: "image", color: "resources" },
   stickersLibrary: { icon: "sticker", color: "resources" },

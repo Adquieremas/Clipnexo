@@ -83,6 +83,8 @@ const pageContent = {
       imageCompressor: "Comprimir imágenes online",
       colorPaletteGenerator: "Generador de paletas de colores",
       exifRemover: "Eliminar metadatos EXIF de fotos",
+      profilePictureMaker: "Creador de foto de perfil",
+      emailUrlExtractor: "Extractor de emails y URLs",
     },
     faq: [
       { q: "¿Son gratuitas todas las herramientas?", a: "Sí, todas las herramientas de Clipnexo son completamente gratuitas, no requieren registro ni instalación." },
@@ -168,6 +170,8 @@ const pageContent = {
       imageCompressor: "Compress Images Online",
       colorPaletteGenerator: "Color Palette Generator",
       exifRemover: "Remove EXIF Metadata from Photos",
+      profilePictureMaker: "Profile Picture Maker",
+      emailUrlExtractor: "Email and URL Extractor",
     },
     faq: [
       { q: "Are all tools free?", a: "Yes, all Clipnexo tools are completely free, no registration or installation required." },
@@ -253,6 +257,8 @@ const pageContent = {
       imageCompressor: "Comprimir imagens online",
       colorPaletteGenerator: "Gerador de paletas de cores",
       exifRemover: "Remover metadados EXIF de fotos",
+      profilePictureMaker: "Criador de foto de perfil",
+      emailUrlExtractor: "Extrator de emails e URLs",
     },
     faq: [
       { q: "Todas as ferramentas são gratuitas?", a: "Sim, todas as ferramentas do Clipnexo são completamente gratuitas, sem necessidade de registro ou instalação." },
@@ -362,6 +368,8 @@ export default async function ToolsPage({ params }: PageProps) {
         { key: "imageCompressor", name: t.tools.imageCompressor },
         { key: "colorPaletteGenerator", name: t.tools.colorPaletteGenerator },
         { key: "exifRemover", name: t.tools.exifRemover },
+        { key: "profilePictureMaker", name: t.tools.profilePictureMaker },
+        { key: "emailUrlExtractor", name: t.tools.emailUrlExtractor },
       ] as const
     },
     {

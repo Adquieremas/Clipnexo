@@ -77,6 +77,8 @@ const INTERNAL_ROUTE_SEGMENTS: Partial<Record<RouteKey, string>> = {
   imageCompressor: "/comprimir-imagenes",
   colorPaletteGenerator: "/generador-paleta-colores",
   exifRemover: "/eliminar-metadatos-exif",
+  profilePictureMaker: "/creador-foto-perfil",
+  emailUrlExtractor: "/extractor-emails-urls",
 };
 
 function buildInternalPath(routeKey: RouteKey, lang: string) {

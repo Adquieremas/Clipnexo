@@ -272,6 +272,14 @@ Clipnexo helps users:
 - [Remove EXIF metadata from photos](https://clipnexo.com/en/exif-remover)
 - [Remover metadados EXIF de fotos](https://clipnexo.com/pt/remover-metadados-exif)
 
+- [Creador de foto de perfil online gratis](https://clipnexo.com/es/creador-foto-perfil)
+- [Free online profile picture maker](https://clipnexo.com/en/profile-picture-maker)
+- [Criador de foto de perfil online grátis](https://clipnexo.com/pt/criador-foto-perfil)
+
+- [Extractor de emails y URLs de un texto](https://clipnexo.com/es/extractor-emails-urls)
+- [Email and URL extractor from text](https://clipnexo.com/en/email-url-extractor)
+- [Extrator de emails e URLs de um texto](https://clipnexo.com/pt/extrator-emails-urls)
+
 ## Free emojis
 
 - [Emojis gratis en PNG](https://clipnexo.com/es/emojis-gratis): Descarga emojis gratis en PNG de alta calidad para diseños, videos y redes sociales.
