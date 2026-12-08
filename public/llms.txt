@@ -328,6 +328,26 @@ Clipnexo helps users:
 - [Thread Splitter](https://clipnexo.com/en/thread-splitter)
 - [Divisor de threads](https://clipnexo.com/pt/divisor-de-threads)
 
+- [Formateador de saltos de línea](https://clipnexo.com/es/formateador-saltos-linea)
+- [Line Break Formatter](https://clipnexo.com/en/line-break-formatter)
+- [Formatador de quebras de linha](https://clipnexo.com/pt/formatador-quebras-linha)
+
+- [Limpiador de texto](https://clipnexo.com/es/limpiador-de-texto)
+- [Text Cleaner](https://clipnexo.com/en/text-cleaner)
+- [Limpador de texto](https://clipnexo.com/pt/limpador-de-texto)
+
+- [Buscar y reemplazar texto](https://clipnexo.com/es/buscar-reemplazar-texto)
+- [Find & Replace](https://clipnexo.com/en/find-and-replace)
+- [Localizar e substituir texto](https://clipnexo.com/pt/localizar-substituir-texto)
+
+- [Generador de Lorem Ipsum](https://clipnexo.com/es/generador-lorem-ipsum)
+- [Lorem Ipsum Generator](https://clipnexo.com/en/lorem-ipsum-generator)
+- [Gerador de Lorem Ipsum](https://clipnexo.com/pt/gerador-lorem-ipsum)
+
+- [Generador de contraseñas](https://clipnexo.com/es/generador-de-contrasenas)
+- [Password Generator](https://clipnexo.com/en/password-generator)
+- [Gerador de senhas](https://clipnexo.com/pt/gerador-de-senhas)
+
 ## Free emojis
 
 - [Emojis gratis en PNG](https://clipnexo.com/es/emojis-gratis): Descarga emojis gratis en PNG de alta calidad para diseños, videos y redes sociales.

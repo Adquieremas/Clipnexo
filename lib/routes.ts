@@ -89,7 +89,12 @@ export type RouteKey =
   | "hashtagMentionExtractor"
   | "urlCleaner"
   | "utmLinkBuilder"
-  | "threadSplitter";
+  | "threadSplitter"
+  | "lineBreakFormatter"
+  | "textCleaner"
+  | "findReplace"
+  | "loremIpsumGenerator"
+  | "passwordGenerator";
 
 const TRAILING_SLASH_REGEX = /\/$/;
 
@@ -541,6 +546,31 @@ export const localizedRoutes: Readonly<Record<RouteKey, Readonly<Record<Supporte
     en: "/en/thread-splitter",
     pt: "/pt/divisor-de-threads",
   },
+  lineBreakFormatter: {
+    es: "/es/formateador-saltos-linea",
+    en: "/en/line-break-formatter",
+    pt: "/pt/formatador-quebras-linha",
+  },
+  textCleaner: {
+    es: "/es/limpiador-de-texto",
+    en: "/en/text-cleaner",
+    pt: "/pt/limpador-de-texto",
+  },
+  findReplace: {
+    es: "/es/buscar-reemplazar-texto",
+    en: "/en/find-and-replace",
+    pt: "/pt/localizar-substituir-texto",
+  },
+  loremIpsumGenerator: {
+    es: "/es/generador-lorem-ipsum",
+    en: "/en/lorem-ipsum-generator",
+    pt: "/pt/gerador-lorem-ipsum",
+  },
+  passwordGenerator: {
+    es: "/es/generador-de-contrasenas",
+    en: "/en/password-generator",
+    pt: "/pt/gerador-de-senhas",
+  },
 };
 
 export const seoRoutes = localizedRoutes;
@@ -629,6 +659,11 @@ export const indexableRouteKeys: readonly RouteKey[] = [
   "urlCleaner",
   "utmLinkBuilder",
   "threadSplitter",
+  "lineBreakFormatter",
+  "textCleaner",
+  "findReplace",
+  "loremIpsumGenerator",
+  "passwordGenerator",
   "about",
   "blog",
 ];

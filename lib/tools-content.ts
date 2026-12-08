@@ -76,7 +76,12 @@ export type ToolKey =
   | "hashtagMentionExtractor"
   | "urlCleaner"
   | "utmLinkBuilder"
-  | "threadSplitter";
+  | "threadSplitter"
+  | "lineBreakFormatter"
+  | "textCleaner"
+  | "findReplace"
+  | "loremIpsumGenerator"
+  | "passwordGenerator";
 
 export type ToolPageContent = {
   metaTitle: string;
@@ -1003,6 +1008,11 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "urlCleaner", label: "Limpiador de URLs" },
     { routeKey: "utmLinkBuilder", label: "Generador de enlaces UTM" },
     { routeKey: "threadSplitter", label: "Divisor de hilos" },
+    { routeKey: "lineBreakFormatter", label: "Formateador de saltos de línea" },
+    { routeKey: "textCleaner", label: "Limpiador de texto" },
+    { routeKey: "findReplace", label: "Buscar y reemplazar texto" },
+    { routeKey: "loremIpsumGenerator", label: "Generador de Lorem Ipsum" },
+    { routeKey: "passwordGenerator", label: "Generador de contraseñas" },
   ],
   en: [
     { routeKey: "tiktokHashtags", label: "TikTok Hashtag Generator" },
@@ -1042,6 +1052,11 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "urlCleaner", label: "URL Cleaner" },
     { routeKey: "utmLinkBuilder", label: "UTM Link Builder" },
     { routeKey: "threadSplitter", label: "Thread Splitter" },
+    { routeKey: "lineBreakFormatter", label: "Line Break Formatter" },
+    { routeKey: "textCleaner", label: "Text Cleaner" },
+    { routeKey: "findReplace", label: "Find & Replace" },
+    { routeKey: "loremIpsumGenerator", label: "Lorem Ipsum Generator" },
+    { routeKey: "passwordGenerator", label: "Password Generator" },
   ],
   pt: [
     { routeKey: "tiktokHashtags", label: "Gerador de hashtags para TikTok" },
@@ -1081,6 +1096,11 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "urlCleaner", label: "Limpador de URLs" },
     { routeKey: "utmLinkBuilder", label: "Gerador de links UTM" },
     { routeKey: "threadSplitter", label: "Divisor de threads" },
+    { routeKey: "lineBreakFormatter", label: "Formatador de quebras de linha" },
+    { routeKey: "textCleaner", label: "Limpador de texto" },
+    { routeKey: "findReplace", label: "Localizar e substituir" },
+    { routeKey: "loremIpsumGenerator", label: "Gerador de Lorem Ipsum" },
+    { routeKey: "passwordGenerator", label: "Gerador de senhas" },
   ],
 };
 

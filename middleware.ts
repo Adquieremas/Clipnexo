@@ -91,6 +91,11 @@ const INTERNAL_ROUTE_SEGMENTS: Partial<Record<RouteKey, string>> = {
   urlCleaner: "/limpiador-de-urls",
   utmLinkBuilder: "/generador-enlaces-utm",
   threadSplitter: "/divisor-de-hilos",
+  lineBreakFormatter: "/formateador-saltos-linea",
+  textCleaner: "/limpiador-de-texto",
+  findReplace: "/buscar-reemplazar-texto",
+  loremIpsumGenerator: "/generador-lorem-ipsum",
+  passwordGenerator: "/generador-de-contrasenas",
 };
 
 function buildInternalPath(routeKey: RouteKey, lang: string) {

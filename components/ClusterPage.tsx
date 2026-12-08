@@ -78,6 +78,11 @@ const toolLabelMap: Record<string, Record<SupportedLang, string>> = {
   urlCleaner: { es: "Limpiador de URLs", en: "URL cleaner", pt: "Limpador de URLs" },
   utmLinkBuilder: { es: "Generador de enlaces UTM", en: "UTM link builder", pt: "Gerador de links UTM" },
   threadSplitter: { es: "Divisor de hilos", en: "Thread splitter", pt: "Divisor de threads" },
+  lineBreakFormatter: { es: "Formateador de saltos de línea", en: "Line break formatter", pt: "Formatador de quebras de linha" },
+  textCleaner: { es: "Limpiador de texto", en: "Text cleaner", pt: "Limpador de texto" },
+  findReplace: { es: "Buscar y reemplazar texto", en: "Find & replace", pt: "Localizar e substituir" },
+  loremIpsumGenerator: { es: "Generador de Lorem Ipsum", en: "Lorem Ipsum generator", pt: "Gerador de Lorem Ipsum" },
+  passwordGenerator: { es: "Generador de contraseñas", en: "Password generator", pt: "Gerador de senhas" },
 };
 
 const clusterFaqMap: Record<string, Record<SupportedLang, string>> = {

@@ -97,6 +97,11 @@ const pageContent = {
       urlCleaner: "Limpiador de URLs",
       utmLinkBuilder: "Generador de enlaces UTM",
       threadSplitter: "Divisor de hilos",
+      lineBreakFormatter: "Formateador de saltos de línea",
+      textCleaner: "Limpiador de texto",
+      findReplace: "Buscar y reemplazar texto",
+      loremIpsumGenerator: "Generador de Lorem Ipsum",
+      passwordGenerator: "Generador de contraseñas",
     },
     faq: [
       { q: "¿Son gratuitas todas las herramientas?", a: "Sí, todas las herramientas de Clipnexo son completamente gratuitas, no requieren registro ni instalación." },
@@ -196,6 +201,11 @@ const pageContent = {
       urlCleaner: "URL Cleaner",
       utmLinkBuilder: "UTM Link Builder",
       threadSplitter: "Thread Splitter",
+      lineBreakFormatter: "Line Break Formatter",
+      textCleaner: "Text Cleaner",
+      findReplace: "Find & Replace",
+      loremIpsumGenerator: "Lorem Ipsum Generator",
+      passwordGenerator: "Password Generator",
     },
     faq: [
       { q: "Are all tools free?", a: "Yes, all Clipnexo tools are completely free, no registration or installation required." },
@@ -295,6 +305,11 @@ const pageContent = {
       urlCleaner: "Limpador de URLs",
       utmLinkBuilder: "Gerador de links UTM",
       threadSplitter: "Divisor de threads",
+      lineBreakFormatter: "Formatador de quebras de linha",
+      textCleaner: "Limpador de texto",
+      findReplace: "Localizar e substituir",
+      loremIpsumGenerator: "Gerador de Lorem Ipsum",
+      passwordGenerator: "Gerador de senhas",
     },
     faq: [
       { q: "Todas as ferramentas são gratuitas?", a: "Sim, todas as ferramentas do Clipnexo são completamente gratuitas, sem necessidade de registro ou instalação." },
@@ -418,6 +433,11 @@ export default async function ToolsPage({ params }: PageProps) {
         { key: "urlCleaner", name: t.tools.urlCleaner },
         { key: "utmLinkBuilder", name: t.tools.utmLinkBuilder },
         { key: "threadSplitter", name: t.tools.threadSplitter },
+        { key: "lineBreakFormatter", name: t.tools.lineBreakFormatter },
+        { key: "textCleaner", name: t.tools.textCleaner },
+        { key: "findReplace", name: t.tools.findReplace },
+        { key: "loremIpsumGenerator", name: t.tools.loremIpsumGenerator },
+        { key: "passwordGenerator", name: t.tools.passwordGenerator },
       ] as const
     },
     {
