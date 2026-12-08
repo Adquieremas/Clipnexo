@@ -491,6 +491,7 @@ const clusterToolKeys: Record<ClusterKey, string[]> = {
     "lineBreakFormatter", "textCleaner", "findReplace", "loremIpsumGenerator", "passwordGenerator",
     "randomPicker", "randomNumberGenerator", "ageCalculator",
     "unitConverter", "bmiCalculator", "diceRoller", "randomColorGenerator", "tipCalculator",
+    "loanCalculator", "discountCalculator", "calorieCalculator", "randomNameGenerator", "freelanceRateCalculator",
   ],
   students: [
     "wordCounter", "caseConverter",

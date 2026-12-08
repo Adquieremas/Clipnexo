@@ -104,7 +104,12 @@ export type RouteKey =
   | "bmiCalculator"
   | "diceRoller"
   | "randomColorGenerator"
-  | "tipCalculator";
+  | "tipCalculator"
+  | "loanCalculator"
+  | "discountCalculator"
+  | "calorieCalculator"
+  | "randomNameGenerator"
+  | "freelanceRateCalculator";
 
 const TRAILING_SLASH_REGEX = /\/$/;
 
@@ -631,6 +636,31 @@ export const localizedRoutes: Readonly<Record<RouteKey, Readonly<Record<Supporte
     en: "/en/tip-calculator",
     pt: "/pt/calculadora-gorjeta",
   },
+  loanCalculator: {
+    es: "/es/calculadora-prestamos",
+    en: "/en/loan-calculator",
+    pt: "/pt/calculadora-emprestimos",
+  },
+  discountCalculator: {
+    es: "/es/calculadora-descuentos",
+    en: "/en/discount-calculator",
+    pt: "/pt/calculadora-descontos",
+  },
+  calorieCalculator: {
+    es: "/es/calculadora-calorias",
+    en: "/en/calorie-calculator",
+    pt: "/pt/calculadora-calorias",
+  },
+  randomNameGenerator: {
+    es: "/es/generador-nombres-aleatorios",
+    en: "/en/random-name-generator",
+    pt: "/pt/gerador-nomes-aleatorios",
+  },
+  freelanceRateCalculator: {
+    es: "/es/calculadora-tarifa-freelance",
+    en: "/en/freelance-rate-calculator",
+    pt: "/pt/calculadora-tarifa-freelancer",
+  },
 };
 
 export const seoRoutes = localizedRoutes;
@@ -734,6 +764,11 @@ export const indexableRouteKeys: readonly RouteKey[] = [
   "diceRoller",
   "randomColorGenerator",
   "tipCalculator",
+  "loanCalculator",
+  "discountCalculator",
+  "calorieCalculator",
+  "randomNameGenerator",
+  "freelanceRateCalculator",
   "about",
   "blog",
 ];

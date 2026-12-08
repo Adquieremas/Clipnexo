@@ -388,6 +388,26 @@ Clipnexo helps users:
 - [Tip Calculator](https://clipnexo.com/en/tip-calculator)
 - [Calculadora de gorjeta](https://clipnexo.com/pt/calculadora-gorjeta)
 
+- [Calculadora de préstamos](https://clipnexo.com/es/calculadora-prestamos)
+- [Loan Calculator](https://clipnexo.com/en/loan-calculator)
+- [Calculadora de empréstimos](https://clipnexo.com/pt/calculadora-emprestimos)
+
+- [Calculadora de descuentos](https://clipnexo.com/es/calculadora-descuentos)
+- [Discount Calculator](https://clipnexo.com/en/discount-calculator)
+- [Calculadora de descontos](https://clipnexo.com/pt/calculadora-descontos)
+
+- [Calculadora de calorías (TDEE)](https://clipnexo.com/es/calculadora-calorias)
+- [Calorie Calculator (TDEE)](https://clipnexo.com/en/calorie-calculator)
+- [Calculadora de calorias (TDEE)](https://clipnexo.com/pt/calculadora-calorias)
+
+- [Generador de nombres aleatorios](https://clipnexo.com/es/generador-nombres-aleatorios)
+- [Random Name Generator](https://clipnexo.com/en/random-name-generator)
+- [Gerador de nomes aleatórios](https://clipnexo.com/pt/gerador-nomes-aleatorios)
+
+- [Calculadora de tarifa freelance](https://clipnexo.com/es/calculadora-tarifa-freelance)
+- [Freelance Rate Calculator](https://clipnexo.com/en/freelance-rate-calculator)
+- [Calculadora de tarifa freelancer](https://clipnexo.com/pt/calculadora-tarifa-freelancer)
+
 ## Free emojis
 
 - [Emojis gratis en PNG](https://clipnexo.com/es/emojis-gratis): Descarga emojis gratis en PNG de alta calidad para diseños, videos y redes sociales.

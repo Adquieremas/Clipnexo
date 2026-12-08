@@ -106,6 +106,11 @@ const INTERNAL_ROUTE_SEGMENTS: Partial<Record<RouteKey, string>> = {
   diceRoller: "/lanzador-dados",
   randomColorGenerator: "/generador-colores-aleatorios",
   tipCalculator: "/calculadora-propina",
+  loanCalculator: "/calculadora-prestamos",
+  discountCalculator: "/calculadora-descuentos",
+  calorieCalculator: "/calculadora-calorias",
+  randomNameGenerator: "/generador-nombres-aleatorios",
+  freelanceRateCalculator: "/calculadora-tarifa-freelance",
 };
 
 function buildInternalPath(routeKey: RouteKey, lang: string) {

@@ -93,6 +93,11 @@ const toolLabelMap: Record<string, Record<SupportedLang, string>> = {
   diceRoller: { es: "Lanzador de dados y moneda", en: "Dice roller & coin flip", pt: "Lançador de dados e moeda" },
   randomColorGenerator: { es: "Generador de colores aleatorios", en: "Random color generator", pt: "Gerador de cores aleatórias" },
   tipCalculator: { es: "Calculadora de propinas", en: "Tip calculator", pt: "Calculadora de gorjeta" },
+  loanCalculator: { es: "Calculadora de préstamos", en: "Loan calculator", pt: "Calculadora de empréstimos" },
+  discountCalculator: { es: "Calculadora de descuentos", en: "Discount calculator", pt: "Calculadora de descontos" },
+  calorieCalculator: { es: "Calculadora de calorías (TDEE)", en: "Calorie calculator (TDEE)", pt: "Calculadora de calorias (TDEE)" },
+  randomNameGenerator: { es: "Generador de nombres aleatorios", en: "Random name generator", pt: "Gerador de nomes aleatórios" },
+  freelanceRateCalculator: { es: "Calculadora de tarifa freelance", en: "Freelance rate calculator", pt: "Calculadora de tarifa freelancer" },
 };
 
 const clusterFaqMap: Record<string, Record<SupportedLang, string>> = {
