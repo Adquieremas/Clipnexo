@@ -86,7 +86,12 @@ export type ToolKey =
   | "randomNumberGenerator"
   | "ageCalculator"
   | "dateDifferenceCalculator"
-  | "percentageCalculator";
+  | "percentageCalculator"
+  | "unitConverter"
+  | "bmiCalculator"
+  | "diceRoller"
+  | "randomColorGenerator"
+  | "tipCalculator";
 
 export type ToolPageContent = {
   metaTitle: string;
@@ -1023,6 +1028,11 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "ageCalculator", label: "Calculadora de edad" },
     { routeKey: "dateDifferenceCalculator", label: "Calculadora de diferencia de fechas" },
     { routeKey: "percentageCalculator", label: "Calculadora de porcentajes" },
+    { routeKey: "unitConverter", label: "Conversor de unidades" },
+    { routeKey: "bmiCalculator", label: "Calculadora de IMC" },
+    { routeKey: "diceRoller", label: "Lanzador de dados y moneda" },
+    { routeKey: "randomColorGenerator", label: "Generador de colores aleatorios" },
+    { routeKey: "tipCalculator", label: "Calculadora de propinas" },
   ],
   en: [
     { routeKey: "tiktokHashtags", label: "TikTok Hashtag Generator" },
@@ -1072,6 +1082,11 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "ageCalculator", label: "Age Calculator" },
     { routeKey: "dateDifferenceCalculator", label: "Date Difference Calculator" },
     { routeKey: "percentageCalculator", label: "Percentage Calculator" },
+    { routeKey: "unitConverter", label: "Unit Converter" },
+    { routeKey: "bmiCalculator", label: "BMI Calculator" },
+    { routeKey: "diceRoller", label: "Dice Roller & Coin Flip" },
+    { routeKey: "randomColorGenerator", label: "Random Color Generator" },
+    { routeKey: "tipCalculator", label: "Tip Calculator" },
   ],
   pt: [
     { routeKey: "tiktokHashtags", label: "Gerador de hashtags para TikTok" },
@@ -1121,6 +1136,11 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "ageCalculator", label: "Calculadora de idade" },
     { routeKey: "dateDifferenceCalculator", label: "Calculadora de diferença de datas" },
     { routeKey: "percentageCalculator", label: "Calculadora de porcentagem" },
+    { routeKey: "unitConverter", label: "Conversor de unidades" },
+    { routeKey: "bmiCalculator", label: "Calculadora de IMC" },
+    { routeKey: "diceRoller", label: "Lançador de dados e moeda" },
+    { routeKey: "randomColorGenerator", label: "Gerador de cores aleatórias" },
+    { routeKey: "tipCalculator", label: "Calculadora de gorjeta" },
   ],
 };
 

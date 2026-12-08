@@ -368,6 +368,26 @@ Clipnexo helps users:
 - [Percentage Calculator](https://clipnexo.com/en/percentage-calculator)
 - [Calculadora de porcentagem](https://clipnexo.com/pt/calculadora-porcentagem)
 
+- [Conversor de unidades](https://clipnexo.com/es/conversor-unidades)
+- [Unit Converter](https://clipnexo.com/en/unit-converter)
+- [Conversor de unidades](https://clipnexo.com/pt/conversor-unidades)
+
+- [Calculadora de IMC](https://clipnexo.com/es/calculadora-imc)
+- [BMI Calculator](https://clipnexo.com/en/bmi-calculator)
+- [Calculadora de IMC](https://clipnexo.com/pt/calculadora-imc)
+
+- [Lanzador de dados y moneda](https://clipnexo.com/es/lanzador-dados)
+- [Dice Roller & Coin Flip](https://clipnexo.com/en/dice-roller)
+- [Lançador de dados e moeda](https://clipnexo.com/pt/lancador-dados)
+
+- [Generador de colores aleatorios](https://clipnexo.com/es/generador-colores-aleatorios)
+- [Random Color Generator](https://clipnexo.com/en/random-color-generator)
+- [Gerador de cores aleatórias](https://clipnexo.com/pt/gerador-cores-aleatorias)
+
+- [Calculadora de propinas](https://clipnexo.com/es/calculadora-propina)
+- [Tip Calculator](https://clipnexo.com/en/tip-calculator)
+- [Calculadora de gorjeta](https://clipnexo.com/pt/calculadora-gorjeta)
+
 ## Free emojis
 
 - [Emojis gratis en PNG](https://clipnexo.com/es/emojis-gratis): Descarga emojis gratis en PNG de alta calidad para diseños, videos y redes sociales.

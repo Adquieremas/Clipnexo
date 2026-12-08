@@ -490,6 +490,7 @@ const clusterToolKeys: Record<ClusterKey, string[]> = {
     "urlCleaner", "utmLinkBuilder", "threadSplitter",
     "lineBreakFormatter", "textCleaner", "findReplace", "loremIpsumGenerator", "passwordGenerator",
     "randomPicker", "randomNumberGenerator", "ageCalculator",
+    "unitConverter", "bmiCalculator", "diceRoller", "randomColorGenerator", "tipCalculator",
   ],
   students: [
     "wordCounter", "caseConverter",

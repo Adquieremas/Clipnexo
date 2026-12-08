@@ -88,6 +88,11 @@ const toolLabelMap: Record<string, Record<SupportedLang, string>> = {
   ageCalculator: { es: "Calculadora de edad", en: "Age calculator", pt: "Calculadora de idade" },
   dateDifferenceCalculator: { es: "Calculadora de diferencia de fechas", en: "Date difference calculator", pt: "Calculadora de diferença de datas" },
   percentageCalculator: { es: "Calculadora de porcentajes", en: "Percentage calculator", pt: "Calculadora de porcentagem" },
+  unitConverter: { es: "Conversor de unidades", en: "Unit converter", pt: "Conversor de unidades" },
+  bmiCalculator: { es: "Calculadora de IMC", en: "BMI calculator", pt: "Calculadora de IMC" },
+  diceRoller: { es: "Lanzador de dados y moneda", en: "Dice roller & coin flip", pt: "Lançador de dados e moeda" },
+  randomColorGenerator: { es: "Generador de colores aleatorios", en: "Random color generator", pt: "Gerador de cores aleatórias" },
+  tipCalculator: { es: "Calculadora de propinas", en: "Tip calculator", pt: "Calculadora de gorjeta" },
 };
 
 const clusterFaqMap: Record<string, Record<SupportedLang, string>> = {

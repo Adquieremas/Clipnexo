@@ -107,6 +107,11 @@ const pageContent = {
       ageCalculator: "Calculadora de edad",
       dateDifferenceCalculator: "Calculadora de diferencia de fechas",
       percentageCalculator: "Calculadora de porcentajes",
+      unitConverter: "Conversor de unidades",
+      bmiCalculator: "Calculadora de IMC",
+      diceRoller: "Lanzador de dados y moneda",
+      randomColorGenerator: "Generador de colores aleatorios",
+      tipCalculator: "Calculadora de propinas",
     },
     faq: [
       { q: "¿Son gratuitas todas las herramientas?", a: "Sí, todas las herramientas de Clipnexo son completamente gratuitas, no requieren registro ni instalación." },
@@ -216,6 +221,11 @@ const pageContent = {
       ageCalculator: "Age Calculator",
       dateDifferenceCalculator: "Date Difference Calculator",
       percentageCalculator: "Percentage Calculator",
+      unitConverter: "Unit Converter",
+      bmiCalculator: "BMI Calculator",
+      diceRoller: "Dice Roller & Coin Flip",
+      randomColorGenerator: "Random Color Generator",
+      tipCalculator: "Tip Calculator",
     },
     faq: [
       { q: "Are all tools free?", a: "Yes, all Clipnexo tools are completely free, no registration or installation required." },
@@ -325,6 +335,11 @@ const pageContent = {
       ageCalculator: "Calculadora de idade",
       dateDifferenceCalculator: "Calculadora de diferença de datas",
       percentageCalculator: "Calculadora de porcentagem",
+      unitConverter: "Conversor de unidades",
+      bmiCalculator: "Calculadora de IMC",
+      diceRoller: "Lançador de dados e moeda",
+      randomColorGenerator: "Gerador de cores aleatórias",
+      tipCalculator: "Calculadora de gorjeta",
     },
     faq: [
       { q: "Todas as ferramentas são gratuitas?", a: "Sim, todas as ferramentas do Clipnexo são completamente gratuitas, sem necessidade de registro ou instalação." },
@@ -456,6 +471,11 @@ export default async function ToolsPage({ params }: PageProps) {
         { key: "randomPicker", name: t.tools.randomPicker },
         { key: "randomNumberGenerator", name: t.tools.randomNumberGenerator },
         { key: "ageCalculator", name: t.tools.ageCalculator },
+        { key: "unitConverter", name: t.tools.unitConverter },
+        { key: "bmiCalculator", name: t.tools.bmiCalculator },
+        { key: "diceRoller", name: t.tools.diceRoller },
+        { key: "randomColorGenerator", name: t.tools.randomColorGenerator },
+        { key: "tipCalculator", name: t.tools.tipCalculator },
       ] as const
     },
     {

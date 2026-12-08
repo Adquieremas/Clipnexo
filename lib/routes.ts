@@ -99,7 +99,12 @@ export type RouteKey =
   | "randomNumberGenerator"
   | "ageCalculator"
   | "dateDifferenceCalculator"
-  | "percentageCalculator";
+  | "percentageCalculator"
+  | "unitConverter"
+  | "bmiCalculator"
+  | "diceRoller"
+  | "randomColorGenerator"
+  | "tipCalculator";
 
 const TRAILING_SLASH_REGEX = /\/$/;
 
@@ -601,6 +606,31 @@ export const localizedRoutes: Readonly<Record<RouteKey, Readonly<Record<Supporte
     en: "/en/percentage-calculator",
     pt: "/pt/calculadora-porcentagem",
   },
+  unitConverter: {
+    es: "/es/conversor-unidades",
+    en: "/en/unit-converter",
+    pt: "/pt/conversor-unidades",
+  },
+  bmiCalculator: {
+    es: "/es/calculadora-imc",
+    en: "/en/bmi-calculator",
+    pt: "/pt/calculadora-imc",
+  },
+  diceRoller: {
+    es: "/es/lanzador-dados",
+    en: "/en/dice-roller",
+    pt: "/pt/lancador-dados",
+  },
+  randomColorGenerator: {
+    es: "/es/generador-colores-aleatorios",
+    en: "/en/random-color-generator",
+    pt: "/pt/gerador-cores-aleatorias",
+  },
+  tipCalculator: {
+    es: "/es/calculadora-propina",
+    en: "/en/tip-calculator",
+    pt: "/pt/calculadora-gorjeta",
+  },
 };
 
 export const seoRoutes = localizedRoutes;
@@ -699,6 +729,11 @@ export const indexableRouteKeys: readonly RouteKey[] = [
   "ageCalculator",
   "dateDifferenceCalculator",
   "percentageCalculator",
+  "unitConverter",
+  "bmiCalculator",
+  "diceRoller",
+  "randomColorGenerator",
+  "tipCalculator",
   "about",
   "blog",
 ];
