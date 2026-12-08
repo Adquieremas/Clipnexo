@@ -98,6 +98,16 @@ const toolLabelMap: Record<string, Record<SupportedLang, string>> = {
   calorieCalculator: { es: "Calculadora de calorías (TDEE)", en: "Calorie calculator (TDEE)", pt: "Calculadora de calorias (TDEE)" },
   randomNameGenerator: { es: "Generador de nombres aleatorios", en: "Random name generator", pt: "Gerador de nomes aleatórios" },
   freelanceRateCalculator: { es: "Calculadora de tarifa freelance", en: "Freelance rate calculator", pt: "Calculadora de tarifa freelancer" },
+  cpmCalculator: { es: "Calculadora de CPM", en: "CPM calculator", pt: "Calculadora de CPM" },
+  cpcCalculator: { es: "Calculadora de CPC", en: "CPC calculator", pt: "Calculadora de CPC" },
+  ctrCalculator: { es: "Calculadora de CTR", en: "CTR calculator", pt: "Calculadora de CTR" },
+  roasCalculator: { es: "Calculadora de ROAS", en: "ROAS calculator", pt: "Calculadora de ROAS" },
+  conversionRateCalculator: { es: "Calculadora de tasa de conversión", en: "Conversion rate calculator", pt: "Calculadora de taxa de conversão" },
+  qrCodeGenerator: { es: "Generador de códigos QR", en: "QR code generator", pt: "Gerador de códigos QR" },
+  compoundInterestCalculator: { es: "Calculadora de interés compuesto", en: "Compound interest calculator", pt: "Calculadora de juros compostos" },
+  scientificCalculator: { es: "Calculadora científica", en: "Scientific calculator", pt: "Calculadora científica" },
+  statisticsCalculator: { es: "Calculadora de estadística", en: "Statistics calculator", pt: "Calculadora de estatística" },
+  salaryCalculator: { es: "Convertidor de salario por hora a anual", en: "Hourly to annual salary calculator", pt: "Conversor de salário por hora a anual" },
 };
 
 const clusterFaqMap: Record<string, Record<SupportedLang, string>> = {

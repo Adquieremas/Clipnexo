@@ -109,7 +109,17 @@ export type RouteKey =
   | "discountCalculator"
   | "calorieCalculator"
   | "randomNameGenerator"
-  | "freelanceRateCalculator";
+  | "freelanceRateCalculator"
+  | "cpmCalculator"
+  | "cpcCalculator"
+  | "ctrCalculator"
+  | "roasCalculator"
+  | "conversionRateCalculator"
+  | "qrCodeGenerator"
+  | "compoundInterestCalculator"
+  | "scientificCalculator"
+  | "statisticsCalculator"
+  | "salaryCalculator";
 
 const TRAILING_SLASH_REGEX = /\/$/;
 
@@ -661,6 +671,56 @@ export const localizedRoutes: Readonly<Record<RouteKey, Readonly<Record<Supporte
     en: "/en/freelance-rate-calculator",
     pt: "/pt/calculadora-tarifa-freelancer",
   },
+  cpmCalculator: {
+    es: "/es/calculadora-cpm",
+    en: "/en/cpm-calculator",
+    pt: "/pt/calculadora-cpm",
+  },
+  cpcCalculator: {
+    es: "/es/calculadora-cpc",
+    en: "/en/cpc-calculator",
+    pt: "/pt/calculadora-cpc",
+  },
+  ctrCalculator: {
+    es: "/es/calculadora-ctr",
+    en: "/en/ctr-calculator",
+    pt: "/pt/calculadora-ctr",
+  },
+  roasCalculator: {
+    es: "/es/calculadora-roas",
+    en: "/en/roas-calculator",
+    pt: "/pt/calculadora-roas",
+  },
+  conversionRateCalculator: {
+    es: "/es/calculadora-tasa-conversion",
+    en: "/en/conversion-rate-calculator",
+    pt: "/pt/calculadora-taxa-conversao",
+  },
+  qrCodeGenerator: {
+    es: "/es/generador-codigos-qr",
+    en: "/en/qr-code-generator",
+    pt: "/pt/gerador-codigos-qr",
+  },
+  compoundInterestCalculator: {
+    es: "/es/calculadora-interes-compuesto",
+    en: "/en/compound-interest-calculator",
+    pt: "/pt/calculadora-juros-compostos",
+  },
+  scientificCalculator: {
+    es: "/es/calculadora-cientifica",
+    en: "/en/scientific-calculator",
+    pt: "/pt/calculadora-cientifica",
+  },
+  statisticsCalculator: {
+    es: "/es/calculadora-estadistica",
+    en: "/en/statistics-calculator",
+    pt: "/pt/calculadora-estatistica",
+  },
+  salaryCalculator: {
+    es: "/es/convertidor-salario-hora-anual",
+    en: "/en/hourly-to-annual-salary-calculator",
+    pt: "/pt/conversor-salario-hora-anual",
+  },
 };
 
 export const seoRoutes = localizedRoutes;
@@ -769,6 +829,16 @@ export const indexableRouteKeys: readonly RouteKey[] = [
   "calorieCalculator",
   "randomNameGenerator",
   "freelanceRateCalculator",
+  "cpmCalculator",
+  "cpcCalculator",
+  "ctrCalculator",
+  "roasCalculator",
+  "conversionRateCalculator",
+  "qrCodeGenerator",
+  "compoundInterestCalculator",
+  "scientificCalculator",
+  "statisticsCalculator",
+  "salaryCalculator",
   "about",
   "blog",
 ];

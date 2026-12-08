@@ -96,7 +96,17 @@ export type ToolKey =
   | "discountCalculator"
   | "calorieCalculator"
   | "randomNameGenerator"
-  | "freelanceRateCalculator";
+  | "freelanceRateCalculator"
+  | "cpmCalculator"
+  | "cpcCalculator"
+  | "ctrCalculator"
+  | "roasCalculator"
+  | "conversionRateCalculator"
+  | "qrCodeGenerator"
+  | "compoundInterestCalculator"
+  | "scientificCalculator"
+  | "statisticsCalculator"
+  | "salaryCalculator";
 
 export type ToolPageContent = {
   metaTitle: string;
@@ -1043,6 +1053,16 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "calorieCalculator", label: "Calculadora de calorías (TDEE)" },
     { routeKey: "randomNameGenerator", label: "Generador de nombres aleatorios" },
     { routeKey: "freelanceRateCalculator", label: "Calculadora de tarifa freelance" },
+    { routeKey: "cpmCalculator", label: "Calculadora de CPM" },
+    { routeKey: "cpcCalculator", label: "Calculadora de CPC" },
+    { routeKey: "ctrCalculator", label: "Calculadora de CTR" },
+    { routeKey: "roasCalculator", label: "Calculadora de ROAS" },
+    { routeKey: "conversionRateCalculator", label: "Calculadora de tasa de conversión" },
+    { routeKey: "qrCodeGenerator", label: "Generador de códigos QR" },
+    { routeKey: "compoundInterestCalculator", label: "Calculadora de interés compuesto" },
+    { routeKey: "scientificCalculator", label: "Calculadora científica" },
+    { routeKey: "statisticsCalculator", label: "Calculadora de estadística" },
+    { routeKey: "salaryCalculator", label: "Convertidor de salario por hora a anual" },
   ],
   en: [
     { routeKey: "tiktokHashtags", label: "TikTok Hashtag Generator" },
@@ -1102,6 +1122,16 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "calorieCalculator", label: "Calorie Calculator (TDEE)" },
     { routeKey: "randomNameGenerator", label: "Random Name Generator" },
     { routeKey: "freelanceRateCalculator", label: "Freelance Rate Calculator" },
+    { routeKey: "cpmCalculator", label: "CPM Calculator" },
+    { routeKey: "cpcCalculator", label: "CPC Calculator" },
+    { routeKey: "ctrCalculator", label: "CTR Calculator" },
+    { routeKey: "roasCalculator", label: "ROAS Calculator" },
+    { routeKey: "conversionRateCalculator", label: "Conversion Rate Calculator" },
+    { routeKey: "qrCodeGenerator", label: "QR Code Generator" },
+    { routeKey: "compoundInterestCalculator", label: "Compound Interest Calculator" },
+    { routeKey: "scientificCalculator", label: "Scientific Calculator" },
+    { routeKey: "statisticsCalculator", label: "Statistics Calculator" },
+    { routeKey: "salaryCalculator", label: "Hourly to Annual Salary Calculator" },
   ],
   pt: [
     { routeKey: "tiktokHashtags", label: "Gerador de hashtags para TikTok" },
@@ -1161,6 +1191,16 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "calorieCalculator", label: "Calculadora de calorias (TDEE)" },
     { routeKey: "randomNameGenerator", label: "Gerador de nomes aleatórios" },
     { routeKey: "freelanceRateCalculator", label: "Calculadora de tarifa freelancer" },
+    { routeKey: "cpmCalculator", label: "Calculadora de CPM" },
+    { routeKey: "cpcCalculator", label: "Calculadora de CPC" },
+    { routeKey: "ctrCalculator", label: "Calculadora de CTR" },
+    { routeKey: "roasCalculator", label: "Calculadora de ROAS" },
+    { routeKey: "conversionRateCalculator", label: "Calculadora de taxa de conversão" },
+    { routeKey: "qrCodeGenerator", label: "Gerador de códigos QR" },
+    { routeKey: "compoundInterestCalculator", label: "Calculadora de juros compostos" },
+    { routeKey: "scientificCalculator", label: "Calculadora científica" },
+    { routeKey: "statisticsCalculator", label: "Calculadora de estatística" },
+    { routeKey: "salaryCalculator", label: "Conversor de salário por hora a anual" },
   ],
 };
 

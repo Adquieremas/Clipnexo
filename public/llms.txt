@@ -408,6 +408,46 @@ Clipnexo helps users:
 - [Freelance Rate Calculator](https://clipnexo.com/en/freelance-rate-calculator)
 - [Calculadora de tarifa freelancer](https://clipnexo.com/pt/calculadora-tarifa-freelancer)
 
+- [Calculadora de CPM](https://clipnexo.com/es/calculadora-cpm)
+- [CPM Calculator](https://clipnexo.com/en/cpm-calculator)
+- [Calculadora de CPM](https://clipnexo.com/pt/calculadora-cpm)
+
+- [Calculadora de CPC](https://clipnexo.com/es/calculadora-cpc)
+- [CPC Calculator](https://clipnexo.com/en/cpc-calculator)
+- [Calculadora de CPC](https://clipnexo.com/pt/calculadora-cpc)
+
+- [Calculadora de CTR](https://clipnexo.com/es/calculadora-ctr)
+- [CTR Calculator](https://clipnexo.com/en/ctr-calculator)
+- [Calculadora de CTR](https://clipnexo.com/pt/calculadora-ctr)
+
+- [Calculadora de ROAS](https://clipnexo.com/es/calculadora-roas)
+- [ROAS Calculator](https://clipnexo.com/en/roas-calculator)
+- [Calculadora de ROAS](https://clipnexo.com/pt/calculadora-roas)
+
+- [Calculadora de tasa de conversión](https://clipnexo.com/es/calculadora-tasa-conversion)
+- [Conversion Rate Calculator](https://clipnexo.com/en/conversion-rate-calculator)
+- [Calculadora de taxa de conversão](https://clipnexo.com/pt/calculadora-taxa-conversao)
+
+- [Generador de códigos QR](https://clipnexo.com/es/generador-codigos-qr)
+- [QR Code Generator](https://clipnexo.com/en/qr-code-generator)
+- [Gerador de códigos QR](https://clipnexo.com/pt/gerador-codigos-qr)
+
+- [Calculadora de interés compuesto](https://clipnexo.com/es/calculadora-interes-compuesto)
+- [Compound Interest Calculator](https://clipnexo.com/en/compound-interest-calculator)
+- [Calculadora de juros compostos](https://clipnexo.com/pt/calculadora-juros-compostos)
+
+- [Calculadora científica](https://clipnexo.com/es/calculadora-cientifica)
+- [Scientific Calculator](https://clipnexo.com/en/scientific-calculator)
+- [Calculadora científica](https://clipnexo.com/pt/calculadora-cientifica)
+
+- [Calculadora de estadística](https://clipnexo.com/es/calculadora-estadistica)
+- [Statistics Calculator](https://clipnexo.com/en/statistics-calculator)
+- [Calculadora de estatística](https://clipnexo.com/pt/calculadora-estatistica)
+
+- [Convertidor de salario por hora a anual](https://clipnexo.com/es/convertidor-salario-hora-anual)
+- [Hourly to Annual Salary Calculator](https://clipnexo.com/en/hourly-to-annual-salary-calculator)
+- [Conversor de salário por hora a anual](https://clipnexo.com/pt/conversor-salario-hora-anual)
+
 ## Free emojis
 
 - [Emojis gratis en PNG](https://clipnexo.com/es/emojis-gratis): Descarga emojis gratis en PNG de alta calidad para diseños, videos y redes sociales.
