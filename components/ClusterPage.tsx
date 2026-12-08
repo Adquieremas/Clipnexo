@@ -75,6 +75,9 @@ const toolLabelMap: Record<string, Record<SupportedLang, string>> = {
   hashtagFormatter: { es: "Formateador de hashtags", en: "Hashtag formatter", pt: "Formatador de hashtags" },
   fancyTextGenerator: { es: "Generador de texto bonito", en: "Fancy text generator", pt: "Gerador de texto bonito" },
   hashtagMentionExtractor: { es: "Extractor de hashtags y menciones", en: "Hashtag & mention extractor", pt: "Extrator de hashtags e menções" },
+  urlCleaner: { es: "Limpiador de URLs", en: "URL cleaner", pt: "Limpador de URLs" },
+  utmLinkBuilder: { es: "Generador de enlaces UTM", en: "UTM link builder", pt: "Gerador de links UTM" },
+  threadSplitter: { es: "Divisor de hilos", en: "Thread splitter", pt: "Divisor de threads" },
 };
 
 const clusterFaqMap: Record<string, Record<SupportedLang, string>> = {

@@ -316,6 +316,18 @@ Clipnexo helps users:
 - [Hashtag & Mention Extractor](https://clipnexo.com/en/hashtag-mention-extractor)
 - [Extrator de hashtags e menções](https://clipnexo.com/pt/extrator-hashtags-mencoes)
 
+- [Limpiador de URLs](https://clipnexo.com/es/limpiador-de-urls)
+- [URL Cleaner](https://clipnexo.com/en/url-cleaner)
+- [Limpador de URLs](https://clipnexo.com/pt/limpador-de-urls)
+
+- [Generador de enlaces UTM](https://clipnexo.com/es/generador-enlaces-utm)
+- [UTM Link Builder](https://clipnexo.com/en/utm-link-builder)
+- [Gerador de links UTM](https://clipnexo.com/pt/gerador-links-utm)
+
+- [Divisor de hilos](https://clipnexo.com/es/divisor-de-hilos)
+- [Thread Splitter](https://clipnexo.com/en/thread-splitter)
+- [Divisor de threads](https://clipnexo.com/pt/divisor-de-threads)
+
 ## Free emojis
 
 - [Emojis gratis en PNG](https://clipnexo.com/es/emojis-gratis): Descarga emojis gratis en PNG de alta calidad para diseños, videos y redes sociales.

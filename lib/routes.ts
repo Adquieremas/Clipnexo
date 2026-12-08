@@ -86,7 +86,10 @@ export type RouteKey =
   | "sponsoredDisclosureGenerator"
   | "hashtagFormatter"
   | "fancyTextGenerator"
-  | "hashtagMentionExtractor";
+  | "hashtagMentionExtractor"
+  | "urlCleaner"
+  | "utmLinkBuilder"
+  | "threadSplitter";
 
 const TRAILING_SLASH_REGEX = /\/$/;
 
@@ -523,6 +526,21 @@ export const localizedRoutes: Readonly<Record<RouteKey, Readonly<Record<Supporte
     en: "/en/hashtag-mention-extractor",
     pt: "/pt/extrator-hashtags-mencoes",
   },
+  urlCleaner: {
+    es: "/es/limpiador-de-urls",
+    en: "/en/url-cleaner",
+    pt: "/pt/limpador-de-urls",
+  },
+  utmLinkBuilder: {
+    es: "/es/generador-enlaces-utm",
+    en: "/en/utm-link-builder",
+    pt: "/pt/gerador-links-utm",
+  },
+  threadSplitter: {
+    es: "/es/divisor-de-hilos",
+    en: "/en/thread-splitter",
+    pt: "/pt/divisor-de-threads",
+  },
 };
 
 export const seoRoutes = localizedRoutes;
@@ -608,6 +626,9 @@ export const indexableRouteKeys: readonly RouteKey[] = [
   "hashtagFormatter",
   "fancyTextGenerator",
   "hashtagMentionExtractor",
+  "urlCleaner",
+  "utmLinkBuilder",
+  "threadSplitter",
   "about",
   "blog",
 ];

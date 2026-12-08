@@ -96,6 +96,9 @@ export const navigation: Record<string, NavLangContent> = {
             { label: "Formateador de hashtags", routeKey: "hashtagFormatter" },
             { label: "Generador de texto bonito", routeKey: "fancyTextGenerator" },
             { label: "Extractor de hashtags y menciones", routeKey: "hashtagMentionExtractor" },
+            { label: "Limpiador de URLs", routeKey: "urlCleaner" },
+            { label: "Generador de enlaces UTM", routeKey: "utmLinkBuilder" },
+            { label: "Divisor de hilos", routeKey: "threadSplitter" },
           ],
         },
         {
@@ -208,6 +211,9 @@ export const navigation: Record<string, NavLangContent> = {
             { label: "Hashtag formatter", routeKey: "hashtagFormatter" },
             { label: "Fancy text generator", routeKey: "fancyTextGenerator" },
             { label: "Hashtag & mention extractor", routeKey: "hashtagMentionExtractor" },
+            { label: "URL cleaner", routeKey: "urlCleaner" },
+            { label: "UTM link builder", routeKey: "utmLinkBuilder" },
+            { label: "Thread splitter", routeKey: "threadSplitter" },
           ],
         },
         {
@@ -320,6 +326,9 @@ export const navigation: Record<string, NavLangContent> = {
             { label: "Formatador de hashtags", routeKey: "hashtagFormatter" },
             { label: "Gerador de texto bonito", routeKey: "fancyTextGenerator" },
             { label: "Extrator de hashtags e menções", routeKey: "hashtagMentionExtractor" },
+            { label: "Limpador de URLs", routeKey: "urlCleaner" },
+            { label: "Gerador de links UTM", routeKey: "utmLinkBuilder" },
+            { label: "Divisor de threads", routeKey: "threadSplitter" },
           ],
         },
         {

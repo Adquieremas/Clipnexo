@@ -73,7 +73,10 @@ export type ToolKey =
   | "sponsoredDisclosureGenerator"
   | "hashtagFormatter"
   | "fancyTextGenerator"
-  | "hashtagMentionExtractor";
+  | "hashtagMentionExtractor"
+  | "urlCleaner"
+  | "utmLinkBuilder"
+  | "threadSplitter";
 
 export type ToolPageContent = {
   metaTitle: string;
@@ -997,6 +1000,9 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "hashtagFormatter", label: "Formateador de hashtags" },
     { routeKey: "fancyTextGenerator", label: "Generador de texto bonito" },
     { routeKey: "hashtagMentionExtractor", label: "Extractor de hashtags y menciones" },
+    { routeKey: "urlCleaner", label: "Limpiador de URLs" },
+    { routeKey: "utmLinkBuilder", label: "Generador de enlaces UTM" },
+    { routeKey: "threadSplitter", label: "Divisor de hilos" },
   ],
   en: [
     { routeKey: "tiktokHashtags", label: "TikTok Hashtag Generator" },
@@ -1033,6 +1039,9 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "hashtagFormatter", label: "Hashtag Formatter" },
     { routeKey: "fancyTextGenerator", label: "Fancy Text Generator" },
     { routeKey: "hashtagMentionExtractor", label: "Hashtag & Mention Extractor" },
+    { routeKey: "urlCleaner", label: "URL Cleaner" },
+    { routeKey: "utmLinkBuilder", label: "UTM Link Builder" },
+    { routeKey: "threadSplitter", label: "Thread Splitter" },
   ],
   pt: [
     { routeKey: "tiktokHashtags", label: "Gerador de hashtags para TikTok" },
@@ -1069,6 +1078,9 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "hashtagFormatter", label: "Formatador de hashtags" },
     { routeKey: "fancyTextGenerator", label: "Gerador de texto bonito" },
     { routeKey: "hashtagMentionExtractor", label: "Extrator de hashtags e menções" },
+    { routeKey: "urlCleaner", label: "Limpador de URLs" },
+    { routeKey: "utmLinkBuilder", label: "Gerador de links UTM" },
+    { routeKey: "threadSplitter", label: "Divisor de threads" },
   ],
 };
 

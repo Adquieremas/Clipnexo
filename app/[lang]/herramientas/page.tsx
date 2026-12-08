@@ -94,6 +94,9 @@ const pageContent = {
       hashtagFormatter: "Formateador de hashtags",
       fancyTextGenerator: "Generador de texto bonito",
       hashtagMentionExtractor: "Extractor de hashtags y menciones",
+      urlCleaner: "Limpiador de URLs",
+      utmLinkBuilder: "Generador de enlaces UTM",
+      threadSplitter: "Divisor de hilos",
     },
     faq: [
       { q: "¿Son gratuitas todas las herramientas?", a: "Sí, todas las herramientas de Clipnexo son completamente gratuitas, no requieren registro ni instalación." },
@@ -190,6 +193,9 @@ const pageContent = {
       hashtagFormatter: "Hashtag Formatter",
       fancyTextGenerator: "Fancy Text Generator",
       hashtagMentionExtractor: "Hashtag & Mention Extractor",
+      urlCleaner: "URL Cleaner",
+      utmLinkBuilder: "UTM Link Builder",
+      threadSplitter: "Thread Splitter",
     },
     faq: [
       { q: "Are all tools free?", a: "Yes, all Clipnexo tools are completely free, no registration or installation required." },
@@ -286,6 +292,9 @@ const pageContent = {
       hashtagFormatter: "Formatador de hashtags",
       fancyTextGenerator: "Gerador de texto bonito",
       hashtagMentionExtractor: "Extrator de hashtags e menções",
+      urlCleaner: "Limpador de URLs",
+      utmLinkBuilder: "Gerador de links UTM",
+      threadSplitter: "Divisor de threads",
     },
     faq: [
       { q: "Todas as ferramentas são gratuitas?", a: "Sim, todas as ferramentas do Clipnexo são completamente gratuitas, sem necessidade de registro ou instalação." },
@@ -406,6 +415,9 @@ export default async function ToolsPage({ params }: PageProps) {
         { key: "hashtagFormatter", name: t.tools.hashtagFormatter },
         { key: "fancyTextGenerator", name: t.tools.fancyTextGenerator },
         { key: "hashtagMentionExtractor", name: t.tools.hashtagMentionExtractor },
+        { key: "urlCleaner", name: t.tools.urlCleaner },
+        { key: "utmLinkBuilder", name: t.tools.utmLinkBuilder },
+        { key: "threadSplitter", name: t.tools.threadSplitter },
       ] as const
     },
     {

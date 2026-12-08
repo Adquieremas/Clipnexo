@@ -487,6 +487,7 @@ const clusterToolKeys: Record<ClusterKey, string[]> = {
     "engagementRateCalculator", "slugGenerator", "aspectRatioCalculator",
     "brandNameGenerator", "sponsoredRateCalculator", "sponsoredDisclosureGenerator",
     "hashtagFormatter", "fancyTextGenerator", "hashtagMentionExtractor",
+    "urlCleaner", "utmLinkBuilder", "threadSplitter",
   ],
   students: [
     "wordCounter", "caseConverter",

@@ -88,6 +88,9 @@ const INTERNAL_ROUTE_SEGMENTS: Partial<Record<RouteKey, string>> = {
   hashtagFormatter: "/formateador-hashtags",
   fancyTextGenerator: "/generador-texto-bonito",
   hashtagMentionExtractor: "/extractor-hashtags-menciones",
+  urlCleaner: "/limpiador-de-urls",
+  utmLinkBuilder: "/generador-enlaces-utm",
+  threadSplitter: "/divisor-de-hilos",
 };
 
 function buildInternalPath(routeKey: RouteKey, lang: string) {
