@@ -304,6 +304,18 @@ Clipnexo helps users:
 - [Sponsored disclosure generator](https://clipnexo.com/en/sponsored-disclosure-generator)
 - [Gerador de aviso de publicidade](https://clipnexo.com/pt/gerador-aviso-publicidade)
 
+- [Formateador de hashtags](https://clipnexo.com/es/formateador-hashtags)
+- [Hashtag Formatter](https://clipnexo.com/en/hashtag-formatter)
+- [Formatador de hashtags](https://clipnexo.com/pt/formatador-hashtags)
+
+- [Generador de texto bonito](https://clipnexo.com/es/generador-texto-bonito)
+- [Fancy Text Generator](https://clipnexo.com/en/fancy-text-generator)
+- [Gerador de texto bonito](https://clipnexo.com/pt/gerador-texto-bonito)
+
+- [Extractor de hashtags y menciones](https://clipnexo.com/es/extractor-hashtags-menciones)
+- [Hashtag & Mention Extractor](https://clipnexo.com/en/hashtag-mention-extractor)
+- [Extrator de hashtags e menções](https://clipnexo.com/pt/extrator-hashtags-mencoes)
+
 ## Free emojis
 
 - [Emojis gratis en PNG](https://clipnexo.com/es/emojis-gratis): Descarga emojis gratis en PNG de alta calidad para diseños, videos y redes sociales.

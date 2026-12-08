@@ -70,7 +70,10 @@ export type ToolKey =
   | "aspectRatioCalculator"
   | "brandNameGenerator"
   | "sponsoredRateCalculator"
-  | "sponsoredDisclosureGenerator";
+  | "sponsoredDisclosureGenerator"
+  | "hashtagFormatter"
+  | "fancyTextGenerator"
+  | "hashtagMentionExtractor";
 
 export type ToolPageContent = {
   metaTitle: string;
@@ -991,6 +994,9 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "brandNameGenerator", label: "Generador de nombres de marca" },
     { routeKey: "sponsoredRateCalculator", label: "Calculadora de tarifas para contenido patrocinado" },
     { routeKey: "sponsoredDisclosureGenerator", label: "Generador de disclaimer de publicidad" },
+    { routeKey: "hashtagFormatter", label: "Formateador de hashtags" },
+    { routeKey: "fancyTextGenerator", label: "Generador de texto bonito" },
+    { routeKey: "hashtagMentionExtractor", label: "Extractor de hashtags y menciones" },
   ],
   en: [
     { routeKey: "tiktokHashtags", label: "TikTok Hashtag Generator" },
@@ -1024,6 +1030,9 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "brandNameGenerator", label: "Brand Name Generator" },
     { routeKey: "sponsoredRateCalculator", label: "Sponsored Post Rate Calculator" },
     { routeKey: "sponsoredDisclosureGenerator", label: "Sponsored Disclosure Generator" },
+    { routeKey: "hashtagFormatter", label: "Hashtag Formatter" },
+    { routeKey: "fancyTextGenerator", label: "Fancy Text Generator" },
+    { routeKey: "hashtagMentionExtractor", label: "Hashtag & Mention Extractor" },
   ],
   pt: [
     { routeKey: "tiktokHashtags", label: "Gerador de hashtags para TikTok" },
@@ -1057,6 +1066,9 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "brandNameGenerator", label: "Gerador de nomes de marca" },
     { routeKey: "sponsoredRateCalculator", label: "Calculadora de tarifas para conteúdo patrocinado" },
     { routeKey: "sponsoredDisclosureGenerator", label: "Gerador de aviso de publicidade" },
+    { routeKey: "hashtagFormatter", label: "Formatador de hashtags" },
+    { routeKey: "fancyTextGenerator", label: "Gerador de texto bonito" },
+    { routeKey: "hashtagMentionExtractor", label: "Extrator de hashtags e menções" },
   ],
 };
 

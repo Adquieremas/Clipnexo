@@ -93,6 +93,9 @@ export const navigation: Record<string, NavLangContent> = {
             { label: "Generador de nombres de marca", routeKey: "brandNameGenerator" },
             { label: "Calculadora de tarifas para contenido patrocinado", routeKey: "sponsoredRateCalculator" },
             { label: "Generador de disclaimer de publicidad", routeKey: "sponsoredDisclosureGenerator" },
+            { label: "Formateador de hashtags", routeKey: "hashtagFormatter" },
+            { label: "Generador de texto bonito", routeKey: "fancyTextGenerator" },
+            { label: "Extractor de hashtags y menciones", routeKey: "hashtagMentionExtractor" },
           ],
         },
         {
@@ -202,6 +205,9 @@ export const navigation: Record<string, NavLangContent> = {
             { label: "Brand name generator", routeKey: "brandNameGenerator" },
             { label: "Sponsored post rate calculator", routeKey: "sponsoredRateCalculator" },
             { label: "Sponsored disclosure generator", routeKey: "sponsoredDisclosureGenerator" },
+            { label: "Hashtag formatter", routeKey: "hashtagFormatter" },
+            { label: "Fancy text generator", routeKey: "fancyTextGenerator" },
+            { label: "Hashtag & mention extractor", routeKey: "hashtagMentionExtractor" },
           ],
         },
         {
@@ -311,6 +317,9 @@ export const navigation: Record<string, NavLangContent> = {
             { label: "Gerador de nomes de marca", routeKey: "brandNameGenerator" },
             { label: "Calculadora de tarifas para conteúdo patrocinado", routeKey: "sponsoredRateCalculator" },
             { label: "Gerador de aviso de publicidade", routeKey: "sponsoredDisclosureGenerator" },
+            { label: "Formatador de hashtags", routeKey: "hashtagFormatter" },
+            { label: "Gerador de texto bonito", routeKey: "fancyTextGenerator" },
+            { label: "Extrator de hashtags e menções", routeKey: "hashtagMentionExtractor" },
           ],
         },
         {

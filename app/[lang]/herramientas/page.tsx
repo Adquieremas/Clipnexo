@@ -91,6 +91,9 @@ const pageContent = {
       brandNameGenerator: "Generador de nombres de marca",
       sponsoredRateCalculator: "Calculadora de tarifas para contenido patrocinado",
       sponsoredDisclosureGenerator: "Generador de disclaimer de publicidad",
+      hashtagFormatter: "Formateador de hashtags",
+      fancyTextGenerator: "Generador de texto bonito",
+      hashtagMentionExtractor: "Extractor de hashtags y menciones",
     },
     faq: [
       { q: "¿Son gratuitas todas las herramientas?", a: "Sí, todas las herramientas de Clipnexo son completamente gratuitas, no requieren registro ni instalación." },
@@ -184,6 +187,9 @@ const pageContent = {
       brandNameGenerator: "Brand Name Generator",
       sponsoredRateCalculator: "Sponsored Post Rate Calculator",
       sponsoredDisclosureGenerator: "Sponsored Disclosure Generator",
+      hashtagFormatter: "Hashtag Formatter",
+      fancyTextGenerator: "Fancy Text Generator",
+      hashtagMentionExtractor: "Hashtag & Mention Extractor",
     },
     faq: [
       { q: "Are all tools free?", a: "Yes, all Clipnexo tools are completely free, no registration or installation required." },
@@ -277,6 +283,9 @@ const pageContent = {
       brandNameGenerator: "Gerador de nomes de marca",
       sponsoredRateCalculator: "Calculadora de tarifas para conteúdo patrocinado",
       sponsoredDisclosureGenerator: "Gerador de aviso de publicidade",
+      hashtagFormatter: "Formatador de hashtags",
+      fancyTextGenerator: "Gerador de texto bonito",
+      hashtagMentionExtractor: "Extrator de hashtags e menções",
     },
     faq: [
       { q: "Todas as ferramentas são gratuitas?", a: "Sim, todas as ferramentas do Clipnexo são completamente gratuitas, sem necessidade de registro ou instalação." },
@@ -394,6 +403,9 @@ export default async function ToolsPage({ params }: PageProps) {
         { key: "brandNameGenerator", name: t.tools.brandNameGenerator },
         { key: "sponsoredRateCalculator", name: t.tools.sponsoredRateCalculator },
         { key: "sponsoredDisclosureGenerator", name: t.tools.sponsoredDisclosureGenerator },
+        { key: "hashtagFormatter", name: t.tools.hashtagFormatter },
+        { key: "fancyTextGenerator", name: t.tools.fancyTextGenerator },
+        { key: "hashtagMentionExtractor", name: t.tools.hashtagMentionExtractor },
       ] as const
     },
     {

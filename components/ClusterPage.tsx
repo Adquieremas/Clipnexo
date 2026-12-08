@@ -72,6 +72,9 @@ const toolLabelMap: Record<string, Record<SupportedLang, string>> = {
   brandNameGenerator: { es: "Generador de nombres de marca", en: "Brand name generator", pt: "Gerador de nomes de marca" },
   sponsoredRateCalculator: { es: "Calculadora de tarifas para contenido patrocinado", en: "Sponsored post rate calculator", pt: "Calculadora de tarifas para conteúdo patrocinado" },
   sponsoredDisclosureGenerator: { es: "Generador de disclaimer de publicidad", en: "Sponsored disclosure generator", pt: "Gerador de aviso de publicidade" },
+  hashtagFormatter: { es: "Formateador de hashtags", en: "Hashtag formatter", pt: "Formatador de hashtags" },
+  fancyTextGenerator: { es: "Generador de texto bonito", en: "Fancy text generator", pt: "Gerador de texto bonito" },
+  hashtagMentionExtractor: { es: "Extractor de hashtags y menciones", en: "Hashtag & mention extractor", pt: "Extrator de hashtags e menções" },
 };
 
 const clusterFaqMap: Record<string, Record<SupportedLang, string>> = {

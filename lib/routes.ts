@@ -83,7 +83,10 @@ export type RouteKey =
   | "aspectRatioCalculator"
   | "brandNameGenerator"
   | "sponsoredRateCalculator"
-  | "sponsoredDisclosureGenerator";
+  | "sponsoredDisclosureGenerator"
+  | "hashtagFormatter"
+  | "fancyTextGenerator"
+  | "hashtagMentionExtractor";
 
 const TRAILING_SLASH_REGEX = /\/$/;
 
@@ -505,6 +508,21 @@ export const localizedRoutes: Readonly<Record<RouteKey, Readonly<Record<Supporte
     en: "/en/sponsored-disclosure-generator",
     pt: "/pt/gerador-aviso-publicidade",
   },
+  hashtagFormatter: {
+    es: "/es/formateador-hashtags",
+    en: "/en/hashtag-formatter",
+    pt: "/pt/formatador-hashtags",
+  },
+  fancyTextGenerator: {
+    es: "/es/generador-texto-bonito",
+    en: "/en/fancy-text-generator",
+    pt: "/pt/gerador-texto-bonito",
+  },
+  hashtagMentionExtractor: {
+    es: "/es/extractor-hashtags-menciones",
+    en: "/en/hashtag-mention-extractor",
+    pt: "/pt/extrator-hashtags-mencoes",
+  },
 };
 
 export const seoRoutes = localizedRoutes;
@@ -587,6 +605,9 @@ export const indexableRouteKeys: readonly RouteKey[] = [
   "brandNameGenerator",
   "sponsoredRateCalculator",
   "sponsoredDisclosureGenerator",
+  "hashtagFormatter",
+  "fancyTextGenerator",
+  "hashtagMentionExtractor",
   "about",
   "blog",
 ];

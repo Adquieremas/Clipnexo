@@ -85,6 +85,9 @@ const INTERNAL_ROUTE_SEGMENTS: Partial<Record<RouteKey, string>> = {
   brandNameGenerator: "/generador-nombres-marca",
   sponsoredRateCalculator: "/calculadora-tarifas-contenido-patrocinado",
   sponsoredDisclosureGenerator: "/generador-disclaimer-publicidad",
+  hashtagFormatter: "/formateador-hashtags",
+  fancyTextGenerator: "/generador-texto-bonito",
+  hashtagMentionExtractor: "/extractor-hashtags-menciones",
 };
 
 function buildInternalPath(routeKey: RouteKey, lang: string) {
