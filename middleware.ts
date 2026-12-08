@@ -96,6 +96,11 @@ const INTERNAL_ROUTE_SEGMENTS: Partial<Record<RouteKey, string>> = {
   findReplace: "/buscar-reemplazar-texto",
   loremIpsumGenerator: "/generador-lorem-ipsum",
   passwordGenerator: "/generador-de-contrasenas",
+  randomPicker: "/selector-aleatorio",
+  randomNumberGenerator: "/generador-numeros-aleatorios",
+  ageCalculator: "/calculadora-edad",
+  dateDifferenceCalculator: "/calculadora-diferencia-fechas",
+  percentageCalculator: "/calculadora-porcentajes",
 };
 
 function buildInternalPath(routeKey: RouteKey, lang: string) {

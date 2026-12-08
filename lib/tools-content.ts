@@ -81,7 +81,12 @@ export type ToolKey =
   | "textCleaner"
   | "findReplace"
   | "loremIpsumGenerator"
-  | "passwordGenerator";
+  | "passwordGenerator"
+  | "randomPicker"
+  | "randomNumberGenerator"
+  | "ageCalculator"
+  | "dateDifferenceCalculator"
+  | "percentageCalculator";
 
 export type ToolPageContent = {
   metaTitle: string;
@@ -1013,6 +1018,11 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "findReplace", label: "Buscar y reemplazar texto" },
     { routeKey: "loremIpsumGenerator", label: "Generador de Lorem Ipsum" },
     { routeKey: "passwordGenerator", label: "Generador de contraseñas" },
+    { routeKey: "randomPicker", label: "Selector aleatorio para sorteos" },
+    { routeKey: "randomNumberGenerator", label: "Generador de números aleatorios" },
+    { routeKey: "ageCalculator", label: "Calculadora de edad" },
+    { routeKey: "dateDifferenceCalculator", label: "Calculadora de diferencia de fechas" },
+    { routeKey: "percentageCalculator", label: "Calculadora de porcentajes" },
   ],
   en: [
     { routeKey: "tiktokHashtags", label: "TikTok Hashtag Generator" },
@@ -1057,6 +1067,11 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "findReplace", label: "Find & Replace" },
     { routeKey: "loremIpsumGenerator", label: "Lorem Ipsum Generator" },
     { routeKey: "passwordGenerator", label: "Password Generator" },
+    { routeKey: "randomPicker", label: "Random Picker for Giveaways" },
+    { routeKey: "randomNumberGenerator", label: "Random Number Generator" },
+    { routeKey: "ageCalculator", label: "Age Calculator" },
+    { routeKey: "dateDifferenceCalculator", label: "Date Difference Calculator" },
+    { routeKey: "percentageCalculator", label: "Percentage Calculator" },
   ],
   pt: [
     { routeKey: "tiktokHashtags", label: "Gerador de hashtags para TikTok" },
@@ -1101,6 +1116,11 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "findReplace", label: "Localizar e substituir" },
     { routeKey: "loremIpsumGenerator", label: "Gerador de Lorem Ipsum" },
     { routeKey: "passwordGenerator", label: "Gerador de senhas" },
+    { routeKey: "randomPicker", label: "Seletor aleatório para sorteios" },
+    { routeKey: "randomNumberGenerator", label: "Gerador de números aleatórios" },
+    { routeKey: "ageCalculator", label: "Calculadora de idade" },
+    { routeKey: "dateDifferenceCalculator", label: "Calculadora de diferença de datas" },
+    { routeKey: "percentageCalculator", label: "Calculadora de porcentagem" },
   ],
 };
 

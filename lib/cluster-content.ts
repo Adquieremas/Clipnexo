@@ -489,6 +489,7 @@ const clusterToolKeys: Record<ClusterKey, string[]> = {
     "hashtagFormatter", "fancyTextGenerator", "hashtagMentionExtractor",
     "urlCleaner", "utmLinkBuilder", "threadSplitter",
     "lineBreakFormatter", "textCleaner", "findReplace", "loremIpsumGenerator", "passwordGenerator",
+    "randomPicker", "randomNumberGenerator", "ageCalculator",
   ],
   students: [
     "wordCounter", "caseConverter",
@@ -498,6 +499,7 @@ const clusterToolKeys: Record<ClusterKey, string[]> = {
     "textParaphraser", "apaCitationGenerator", "textCorrector",
     "pdfToText", "textToPdf", "pomodoroTimer",
     "gradeAverageCalculator", "studyScheduleGenerator",
+    "dateDifferenceCalculator", "percentageCalculator",
   ],
 };
 

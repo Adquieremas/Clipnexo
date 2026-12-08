@@ -94,7 +94,12 @@ export type RouteKey =
   | "textCleaner"
   | "findReplace"
   | "loremIpsumGenerator"
-  | "passwordGenerator";
+  | "passwordGenerator"
+  | "randomPicker"
+  | "randomNumberGenerator"
+  | "ageCalculator"
+  | "dateDifferenceCalculator"
+  | "percentageCalculator";
 
 const TRAILING_SLASH_REGEX = /\/$/;
 
@@ -571,6 +576,31 @@ export const localizedRoutes: Readonly<Record<RouteKey, Readonly<Record<Supporte
     en: "/en/password-generator",
     pt: "/pt/gerador-de-senhas",
   },
+  randomPicker: {
+    es: "/es/selector-aleatorio",
+    en: "/en/random-picker",
+    pt: "/pt/seletor-aleatorio",
+  },
+  randomNumberGenerator: {
+    es: "/es/generador-numeros-aleatorios",
+    en: "/en/random-number-generator",
+    pt: "/pt/gerador-numeros-aleatorios",
+  },
+  ageCalculator: {
+    es: "/es/calculadora-edad",
+    en: "/en/age-calculator",
+    pt: "/pt/calculadora-idade",
+  },
+  dateDifferenceCalculator: {
+    es: "/es/calculadora-diferencia-fechas",
+    en: "/en/date-difference-calculator",
+    pt: "/pt/calculadora-diferenca-datas",
+  },
+  percentageCalculator: {
+    es: "/es/calculadora-porcentajes",
+    en: "/en/percentage-calculator",
+    pt: "/pt/calculadora-porcentagem",
+  },
 };
 
 export const seoRoutes = localizedRoutes;
@@ -664,6 +694,11 @@ export const indexableRouteKeys: readonly RouteKey[] = [
   "findReplace",
   "loremIpsumGenerator",
   "passwordGenerator",
+  "randomPicker",
+  "randomNumberGenerator",
+  "ageCalculator",
+  "dateDifferenceCalculator",
+  "percentageCalculator",
   "about",
   "blog",
 ];

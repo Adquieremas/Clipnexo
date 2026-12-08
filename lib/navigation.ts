@@ -104,6 +104,9 @@ export const navigation: Record<string, NavLangContent> = {
             { label: "Buscar y reemplazar texto", routeKey: "findReplace" },
             { label: "Generador de Lorem Ipsum", routeKey: "loremIpsumGenerator" },
             { label: "Generador de contraseñas", routeKey: "passwordGenerator" },
+            { label: "Selector aleatorio para sorteos", routeKey: "randomPicker" },
+            { label: "Generador de números aleatorios", routeKey: "randomNumberGenerator" },
+            { label: "Calculadora de edad", routeKey: "ageCalculator" },
           ],
         },
         {
@@ -224,6 +227,9 @@ export const navigation: Record<string, NavLangContent> = {
             { label: "Find & replace", routeKey: "findReplace" },
             { label: "Lorem Ipsum generator", routeKey: "loremIpsumGenerator" },
             { label: "Password generator", routeKey: "passwordGenerator" },
+            { label: "Random picker for giveaways", routeKey: "randomPicker" },
+            { label: "Random number generator", routeKey: "randomNumberGenerator" },
+            { label: "Age calculator", routeKey: "ageCalculator" },
           ],
         },
         {
@@ -344,6 +350,9 @@ export const navigation: Record<string, NavLangContent> = {
             { label: "Localizar e substituir", routeKey: "findReplace" },
             { label: "Gerador de Lorem Ipsum", routeKey: "loremIpsumGenerator" },
             { label: "Gerador de senhas", routeKey: "passwordGenerator" },
+            { label: "Seletor aleatório para sorteios", routeKey: "randomPicker" },
+            { label: "Gerador de números aleatórios", routeKey: "randomNumberGenerator" },
+            { label: "Calculadora de idade", routeKey: "ageCalculator" },
           ],
         },
         {

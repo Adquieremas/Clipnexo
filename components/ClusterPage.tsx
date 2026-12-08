@@ -83,6 +83,11 @@ const toolLabelMap: Record<string, Record<SupportedLang, string>> = {
   findReplace: { es: "Buscar y reemplazar texto", en: "Find & replace", pt: "Localizar e substituir" },
   loremIpsumGenerator: { es: "Generador de Lorem Ipsum", en: "Lorem Ipsum generator", pt: "Gerador de Lorem Ipsum" },
   passwordGenerator: { es: "Generador de contraseñas", en: "Password generator", pt: "Gerador de senhas" },
+  randomPicker: { es: "Selector aleatorio para sorteos", en: "Random picker for giveaways", pt: "Seletor aleatório para sorteios" },
+  randomNumberGenerator: { es: "Generador de números aleatorios", en: "Random number generator", pt: "Gerador de números aleatórios" },
+  ageCalculator: { es: "Calculadora de edad", en: "Age calculator", pt: "Calculadora de idade" },
+  dateDifferenceCalculator: { es: "Calculadora de diferencia de fechas", en: "Date difference calculator", pt: "Calculadora de diferença de datas" },
+  percentageCalculator: { es: "Calculadora de porcentajes", en: "Percentage calculator", pt: "Calculadora de porcentagem" },
 };
 
 const clusterFaqMap: Record<string, Record<SupportedLang, string>> = {

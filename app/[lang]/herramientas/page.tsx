@@ -102,6 +102,11 @@ const pageContent = {
       findReplace: "Buscar y reemplazar texto",
       loremIpsumGenerator: "Generador de Lorem Ipsum",
       passwordGenerator: "Generador de contraseñas",
+      randomPicker: "Selector aleatorio para sorteos",
+      randomNumberGenerator: "Generador de números aleatorios",
+      ageCalculator: "Calculadora de edad",
+      dateDifferenceCalculator: "Calculadora de diferencia de fechas",
+      percentageCalculator: "Calculadora de porcentajes",
     },
     faq: [
       { q: "¿Son gratuitas todas las herramientas?", a: "Sí, todas las herramientas de Clipnexo son completamente gratuitas, no requieren registro ni instalación." },
@@ -206,6 +211,11 @@ const pageContent = {
       findReplace: "Find & Replace",
       loremIpsumGenerator: "Lorem Ipsum Generator",
       passwordGenerator: "Password Generator",
+      randomPicker: "Random Picker for Giveaways",
+      randomNumberGenerator: "Random Number Generator",
+      ageCalculator: "Age Calculator",
+      dateDifferenceCalculator: "Date Difference Calculator",
+      percentageCalculator: "Percentage Calculator",
     },
     faq: [
       { q: "Are all tools free?", a: "Yes, all Clipnexo tools are completely free, no registration or installation required." },
@@ -310,6 +320,11 @@ const pageContent = {
       findReplace: "Localizar e substituir",
       loremIpsumGenerator: "Gerador de Lorem Ipsum",
       passwordGenerator: "Gerador de senhas",
+      randomPicker: "Seletor aleatório para sorteios",
+      randomNumberGenerator: "Gerador de números aleatórios",
+      ageCalculator: "Calculadora de idade",
+      dateDifferenceCalculator: "Calculadora de diferença de datas",
+      percentageCalculator: "Calculadora de porcentagem",
     },
     faq: [
       { q: "Todas as ferramentas são gratuitas?", a: "Sim, todas as ferramentas do Clipnexo são completamente gratuitas, sem necessidade de registro ou instalação." },
@@ -438,6 +453,9 @@ export default async function ToolsPage({ params }: PageProps) {
         { key: "findReplace", name: t.tools.findReplace },
         { key: "loremIpsumGenerator", name: t.tools.loremIpsumGenerator },
         { key: "passwordGenerator", name: t.tools.passwordGenerator },
+        { key: "randomPicker", name: t.tools.randomPicker },
+        { key: "randomNumberGenerator", name: t.tools.randomNumberGenerator },
+        { key: "ageCalculator", name: t.tools.ageCalculator },
       ] as const
     },
     {
@@ -458,6 +476,8 @@ export default async function ToolsPage({ params }: PageProps) {
         { key: "pomodoroTimer", name: t.tools.pomodoroTimer },
         { key: "gradeAverageCalculator", name: t.tools.gradeAverageCalculator },
         { key: "studyScheduleGenerator", name: t.tools.studyScheduleGenerator },
+        { key: "dateDifferenceCalculator", name: t.tools.dateDifferenceCalculator },
+        { key: "percentageCalculator", name: t.tools.percentageCalculator },
       ] as const
     }
   ];

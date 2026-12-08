@@ -348,6 +348,26 @@ Clipnexo helps users:
 - [Password Generator](https://clipnexo.com/en/password-generator)
 - [Gerador de senhas](https://clipnexo.com/pt/gerador-de-senhas)
 
+- [Selector aleatorio para sorteos](https://clipnexo.com/es/selector-aleatorio)
+- [Random Picker for Giveaways](https://clipnexo.com/en/random-picker)
+- [Seletor aleatório para sorteios](https://clipnexo.com/pt/seletor-aleatorio)
+
+- [Generador de números aleatorios](https://clipnexo.com/es/generador-numeros-aleatorios)
+- [Random Number Generator](https://clipnexo.com/en/random-number-generator)
+- [Gerador de números aleatórios](https://clipnexo.com/pt/gerador-numeros-aleatorios)
+
+- [Calculadora de edad](https://clipnexo.com/es/calculadora-edad)
+- [Age Calculator](https://clipnexo.com/en/age-calculator)
+- [Calculadora de idade](https://clipnexo.com/pt/calculadora-idade)
+
+- [Calculadora de diferencia de fechas](https://clipnexo.com/es/calculadora-diferencia-fechas)
+- [Date Difference Calculator](https://clipnexo.com/en/date-difference-calculator)
+- [Calculadora de diferença de datas](https://clipnexo.com/pt/calculadora-diferenca-datas)
+
+- [Calculadora de porcentajes](https://clipnexo.com/es/calculadora-porcentajes)
+- [Percentage Calculator](https://clipnexo.com/en/percentage-calculator)
+- [Calculadora de porcentagem](https://clipnexo.com/pt/calculadora-porcentagem)
+
 ## Free emojis
 
 - [Emojis gratis en PNG](https://clipnexo.com/es/emojis-gratis): Descarga emojis gratis en PNG de alta calidad para diseños, videos y redes sociales.
