@@ -106,7 +106,17 @@ export type ToolKey =
   | "compoundInterestCalculator"
   | "scientificCalculator"
   | "statisticsCalculator"
-  | "salaryCalculator";
+  | "salaryCalculator"
+  | "readingTimeCalculator"
+  | "textAnalyzer"
+  | "duplicateWordFinder"
+  | "repeatedPhraseFinder"
+  | "textDiffChecker"
+  | "removeDuplicateLines"
+  | "sortLines"
+  | "stripHtmlTags"
+  | "textRedactor"
+  | "fancyTextToPlain";
 
 export type ToolPageContent = {
   metaTitle: string;
@@ -1063,6 +1073,16 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "scientificCalculator", label: "Calculadora científica" },
     { routeKey: "statisticsCalculator", label: "Calculadora de estadística" },
     { routeKey: "salaryCalculator", label: "Convertidor de salario por hora a anual" },
+    { routeKey: "readingTimeCalculator", label: "Calculadora de tiempo de lectura" },
+    { routeKey: "textAnalyzer", label: "Analizador de texto" },
+    { routeKey: "duplicateWordFinder", label: "Buscador de palabras repetidas" },
+    { routeKey: "repeatedPhraseFinder", label: "Buscador de frases repetidas" },
+    { routeKey: "textDiffChecker", label: "Comparador de texto" },
+    { routeKey: "removeDuplicateLines", label: "Eliminar líneas duplicadas" },
+    { routeKey: "sortLines", label: "Ordenar líneas" },
+    { routeKey: "stripHtmlTags", label: "Eliminar etiquetas HTML" },
+    { routeKey: "textRedactor", label: "Redactor de texto" },
+    { routeKey: "fancyTextToPlain", label: "Texto elegante a texto normal" },
   ],
   en: [
     { routeKey: "tiktokHashtags", label: "TikTok Hashtag Generator" },
@@ -1132,6 +1152,16 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "scientificCalculator", label: "Scientific Calculator" },
     { routeKey: "statisticsCalculator", label: "Statistics Calculator" },
     { routeKey: "salaryCalculator", label: "Hourly to Annual Salary Calculator" },
+    { routeKey: "readingTimeCalculator", label: "Reading Time Calculator" },
+    { routeKey: "textAnalyzer", label: "Text Analyzer" },
+    { routeKey: "duplicateWordFinder", label: "Duplicate Word Finder" },
+    { routeKey: "repeatedPhraseFinder", label: "Repeated Phrase Finder" },
+    { routeKey: "textDiffChecker", label: "Text Diff Checker" },
+    { routeKey: "removeDuplicateLines", label: "Remove Duplicate Lines" },
+    { routeKey: "sortLines", label: "Sort Lines" },
+    { routeKey: "stripHtmlTags", label: "Strip HTML Tags" },
+    { routeKey: "textRedactor", label: "Text Redactor" },
+    { routeKey: "fancyTextToPlain", label: "Fancy Text to Plain Text" },
   ],
   pt: [
     { routeKey: "tiktokHashtags", label: "Gerador de hashtags para TikTok" },
@@ -1201,6 +1231,16 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "scientificCalculator", label: "Calculadora científica" },
     { routeKey: "statisticsCalculator", label: "Calculadora de estatística" },
     { routeKey: "salaryCalculator", label: "Conversor de salário por hora a anual" },
+    { routeKey: "readingTimeCalculator", label: "Calculadora de tempo de leitura" },
+    { routeKey: "textAnalyzer", label: "Analisador de texto" },
+    { routeKey: "duplicateWordFinder", label: "Buscador de palavras repetidas" },
+    { routeKey: "repeatedPhraseFinder", label: "Buscador de frases repetidas" },
+    { routeKey: "textDiffChecker", label: "Comparador de texto" },
+    { routeKey: "removeDuplicateLines", label: "Remover linhas duplicadas" },
+    { routeKey: "sortLines", label: "Ordenar linhas" },
+    { routeKey: "stripHtmlTags", label: "Remover tags HTML" },
+    { routeKey: "textRedactor", label: "Redator de texto" },
+    { routeKey: "fancyTextToPlain", label: "Texto estiloso para texto normal" },
   ],
 };
 

@@ -448,6 +448,46 @@ Clipnexo helps users:
 - [Hourly to Annual Salary Calculator](https://clipnexo.com/en/hourly-to-annual-salary-calculator)
 - [Conversor de salário por hora a anual](https://clipnexo.com/pt/conversor-salario-hora-anual)
 
+- [Calculadora de tiempo de lectura](https://clipnexo.com/es/calculadora-tiempo-lectura)
+- [Reading Time Calculator](https://clipnexo.com/en/reading-time-calculator)
+- [Calculadora de tempo de leitura](https://clipnexo.com/pt/calculadora-tempo-leitura)
+
+- [Analizador de texto](https://clipnexo.com/es/analizador-de-texto)
+- [Text Analyzer](https://clipnexo.com/en/text-analyzer)
+- [Analisador de texto](https://clipnexo.com/pt/analisador-de-texto)
+
+- [Buscador de palabras repetidas](https://clipnexo.com/es/buscador-palabras-repetidas)
+- [Duplicate Word Finder](https://clipnexo.com/en/duplicate-word-finder)
+- [Buscador de palavras repetidas](https://clipnexo.com/pt/buscador-palavras-repetidas)
+
+- [Buscador de frases repetidas](https://clipnexo.com/es/buscador-frases-repetidas)
+- [Repeated Phrase Finder](https://clipnexo.com/en/repeated-phrase-finder)
+- [Buscador de frases repetidas](https://clipnexo.com/pt/buscador-de-frases-repetidas)
+
+- [Comparador de texto](https://clipnexo.com/es/comparador-de-texto)
+- [Text Diff Checker](https://clipnexo.com/en/text-diff-checker)
+- [Comparador de texto](https://clipnexo.com/pt/comparador-de-texto)
+
+- [Eliminar líneas duplicadas](https://clipnexo.com/es/eliminar-lineas-duplicadas)
+- [Remove Duplicate Lines](https://clipnexo.com/en/remove-duplicate-lines)
+- [Remover linhas duplicadas](https://clipnexo.com/pt/remover-linhas-duplicadas)
+
+- [Ordenar líneas](https://clipnexo.com/es/ordenar-lineas)
+- [Sort Lines](https://clipnexo.com/en/sort-lines)
+- [Ordenar linhas](https://clipnexo.com/pt/ordenar-linhas)
+
+- [Eliminar etiquetas HTML](https://clipnexo.com/es/eliminar-etiquetas-html)
+- [Strip HTML Tags](https://clipnexo.com/en/strip-html-tags)
+- [Remover tags HTML](https://clipnexo.com/pt/remover-tags-html)
+
+- [Redactor de texto](https://clipnexo.com/es/redactor-de-texto)
+- [Text Redactor](https://clipnexo.com/en/text-redactor)
+- [Redator de texto](https://clipnexo.com/pt/redator-de-texto)
+
+- [Texto elegante a texto normal](https://clipnexo.com/es/texto-elegante-a-normal)
+- [Fancy Text to Plain Text](https://clipnexo.com/en/fancy-text-to-plain-text)
+- [Texto estiloso para texto normal](https://clipnexo.com/pt/texto-elegante-para-normal)
+
 ## Free emojis
 
 - [Emojis gratis en PNG](https://clipnexo.com/es/emojis-gratis): Descarga emojis gratis en PNG de alta calidad para diseños, videos y redes sociales.

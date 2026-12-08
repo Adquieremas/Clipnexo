@@ -119,7 +119,17 @@ export type RouteKey =
   | "compoundInterestCalculator"
   | "scientificCalculator"
   | "statisticsCalculator"
-  | "salaryCalculator";
+  | "salaryCalculator"
+  | "readingTimeCalculator"
+  | "textAnalyzer"
+  | "duplicateWordFinder"
+  | "repeatedPhraseFinder"
+  | "textDiffChecker"
+  | "removeDuplicateLines"
+  | "sortLines"
+  | "stripHtmlTags"
+  | "textRedactor"
+  | "fancyTextToPlain";
 
 const TRAILING_SLASH_REGEX = /\/$/;
 
@@ -721,6 +731,56 @@ export const localizedRoutes: Readonly<Record<RouteKey, Readonly<Record<Supporte
     en: "/en/hourly-to-annual-salary-calculator",
     pt: "/pt/conversor-salario-hora-anual",
   },
+  readingTimeCalculator: {
+    es: "/es/calculadora-tiempo-lectura",
+    en: "/en/reading-time-calculator",
+    pt: "/pt/calculadora-tempo-leitura",
+  },
+  textAnalyzer: {
+    es: "/es/analizador-de-texto",
+    en: "/en/text-analyzer",
+    pt: "/pt/analisador-de-texto",
+  },
+  duplicateWordFinder: {
+    es: "/es/buscador-palabras-repetidas",
+    en: "/en/duplicate-word-finder",
+    pt: "/pt/buscador-palavras-repetidas",
+  },
+  repeatedPhraseFinder: {
+    es: "/es/buscador-frases-repetidas",
+    en: "/en/repeated-phrase-finder",
+    pt: "/pt/buscador-de-frases-repetidas",
+  },
+  textDiffChecker: {
+    es: "/es/comparador-de-texto",
+    en: "/en/text-diff-checker",
+    pt: "/pt/comparador-de-texto",
+  },
+  removeDuplicateLines: {
+    es: "/es/eliminar-lineas-duplicadas",
+    en: "/en/remove-duplicate-lines",
+    pt: "/pt/remover-linhas-duplicadas",
+  },
+  sortLines: {
+    es: "/es/ordenar-lineas",
+    en: "/en/sort-lines",
+    pt: "/pt/ordenar-linhas",
+  },
+  stripHtmlTags: {
+    es: "/es/eliminar-etiquetas-html",
+    en: "/en/strip-html-tags",
+    pt: "/pt/remover-tags-html",
+  },
+  textRedactor: {
+    es: "/es/redactor-de-texto",
+    en: "/en/text-redactor",
+    pt: "/pt/redator-de-texto",
+  },
+  fancyTextToPlain: {
+    es: "/es/texto-elegante-a-normal",
+    en: "/en/fancy-text-to-plain-text",
+    pt: "/pt/texto-elegante-para-normal",
+  },
 };
 
 export const seoRoutes = localizedRoutes;
@@ -839,6 +899,16 @@ export const indexableRouteKeys: readonly RouteKey[] = [
   "scientificCalculator",
   "statisticsCalculator",
   "salaryCalculator",
+  "readingTimeCalculator",
+  "textAnalyzer",
+  "duplicateWordFinder",
+  "repeatedPhraseFinder",
+  "textDiffChecker",
+  "removeDuplicateLines",
+  "sortLines",
+  "stripHtmlTags",
+  "textRedactor",
+  "fancyTextToPlain",
   "about",
   "blog",
 ];

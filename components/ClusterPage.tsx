@@ -108,6 +108,16 @@ const toolLabelMap: Record<string, Record<SupportedLang, string>> = {
   scientificCalculator: { es: "Calculadora científica", en: "Scientific calculator", pt: "Calculadora científica" },
   statisticsCalculator: { es: "Calculadora de estadística", en: "Statistics calculator", pt: "Calculadora de estatística" },
   salaryCalculator: { es: "Convertidor de salario por hora a anual", en: "Hourly to annual salary calculator", pt: "Conversor de salário por hora a anual" },
+  readingTimeCalculator: { es: "Calculadora de tiempo de lectura", en: "Reading time calculator", pt: "Calculadora de tempo de leitura" },
+  textAnalyzer: { es: "Analizador de texto", en: "Text analyzer", pt: "Analisador de texto" },
+  duplicateWordFinder: { es: "Buscador de palabras repetidas", en: "Duplicate word finder", pt: "Buscador de palavras repetidas" },
+  repeatedPhraseFinder: { es: "Buscador de frases repetidas", en: "Repeated phrase finder", pt: "Buscador de frases repetidas" },
+  textDiffChecker: { es: "Comparador de texto", en: "Text diff checker", pt: "Comparador de texto" },
+  removeDuplicateLines: { es: "Eliminar líneas duplicadas", en: "Remove duplicate lines", pt: "Remover linhas duplicadas" },
+  sortLines: { es: "Ordenar líneas", en: "Sort lines", pt: "Ordenar linhas" },
+  stripHtmlTags: { es: "Eliminar etiquetas HTML", en: "Strip HTML tags", pt: "Remover tags HTML" },
+  textRedactor: { es: "Redactor de texto", en: "Text redactor", pt: "Redator de texto" },
+  fancyTextToPlain: { es: "Texto elegante a texto normal", en: "Fancy text to plain text", pt: "Texto estiloso para texto normal" },
 };
 
 const clusterFaqMap: Record<string, Record<SupportedLang, string>> = {
