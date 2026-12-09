@@ -131,7 +131,17 @@ export type ToolKey =
   | "removeExtraSpaces"
   | "shuffleLines"
   | "smartQuotesConverter"
-  | "extractNumbers";
+  | "extractNumbers"
+  | "invoiceGenerator"
+  | "priceQuoteGenerator"
+  | "savingsGoalCalculator"
+  | "fractionCalculator"
+  | "quadraticEquationSolver"
+  | "gcdLcmCalculator"
+  | "countdownTimer"
+  | "stopwatch"
+  | "timeZoneConverter"
+  | "ean13BarcodeGenerator";
 
 export type ToolPageContent = {
   metaTitle: string;
@@ -1113,6 +1123,16 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "shuffleLines", label: "Mezclar líneas" },
     { routeKey: "smartQuotesConverter", label: "Comillas tipográficas a rectas" },
     { routeKey: "extractNumbers", label: "Extractor de números" },
+    { routeKey: "invoiceGenerator", label: "Generador de facturas" },
+    { routeKey: "priceQuoteGenerator", label: "Generador de cotizaciones" },
+    { routeKey: "savingsGoalCalculator", label: "Calculadora de meta de ahorro" },
+    { routeKey: "fractionCalculator", label: "Calculadora de fracciones" },
+    { routeKey: "quadraticEquationSolver", label: "Resolvedor de ecuaciones cuadráticas" },
+    { routeKey: "gcdLcmCalculator", label: "Calculadora de MCD y MCM" },
+    { routeKey: "countdownTimer", label: "Temporizador de cuenta regresiva" },
+    { routeKey: "stopwatch", label: "Cronómetro" },
+    { routeKey: "timeZoneConverter", label: "Convertidor de zonas horarias" },
+    { routeKey: "ean13BarcodeGenerator", label: "Generador de código de barras EAN-13" },
   ],
   en: [
     { routeKey: "tiktokHashtags", label: "TikTok Hashtag Generator" },
@@ -1207,6 +1227,16 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "shuffleLines", label: "Shuffle Lines" },
     { routeKey: "smartQuotesConverter", label: "Smart Quotes to Straight" },
     { routeKey: "extractNumbers", label: "Extract Numbers" },
+    { routeKey: "invoiceGenerator", label: "Invoice Generator" },
+    { routeKey: "priceQuoteGenerator", label: "Price Quote Generator" },
+    { routeKey: "savingsGoalCalculator", label: "Savings Goal Calculator" },
+    { routeKey: "fractionCalculator", label: "Fraction Calculator" },
+    { routeKey: "quadraticEquationSolver", label: "Quadratic Equation Solver" },
+    { routeKey: "gcdLcmCalculator", label: "GCD & LCM Calculator" },
+    { routeKey: "countdownTimer", label: "Countdown Timer" },
+    { routeKey: "stopwatch", label: "Stopwatch" },
+    { routeKey: "timeZoneConverter", label: "Time Zone Converter" },
+    { routeKey: "ean13BarcodeGenerator", label: "EAN-13 Barcode Generator" },
   ],
   pt: [
     { routeKey: "tiktokHashtags", label: "Gerador de hashtags para TikTok" },
@@ -1301,6 +1331,16 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "shuffleLines", label: "Misturar linhas" },
     { routeKey: "smartQuotesConverter", label: "Aspas tipográficas para retas" },
     { routeKey: "extractNumbers", label: "Extrator de números" },
+    { routeKey: "invoiceGenerator", label: "Gerador de faturas" },
+    { routeKey: "priceQuoteGenerator", label: "Gerador de orçamentos" },
+    { routeKey: "savingsGoalCalculator", label: "Calculadora de meta de poupança" },
+    { routeKey: "fractionCalculator", label: "Calculadora de frações" },
+    { routeKey: "quadraticEquationSolver", label: "Resolvedor de equações de 2º grau" },
+    { routeKey: "gcdLcmCalculator", label: "Calculadora de MDC e MMC" },
+    { routeKey: "countdownTimer", label: "Temporizador de contagem regressiva" },
+    { routeKey: "stopwatch", label: "Cronômetro" },
+    { routeKey: "timeZoneConverter", label: "Conversor de fusos horários" },
+    { routeKey: "ean13BarcodeGenerator", label: "Gerador de código de barras EAN-13" },
   ],
 };
 

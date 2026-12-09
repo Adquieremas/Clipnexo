@@ -548,6 +548,46 @@ Clipnexo helps users:
 - [Extract Numbers](https://clipnexo.com/en/extract-numbers)
 - [Extrator de números](https://clipnexo.com/pt/extrator-numeros)
 
+- [Generador de facturas](https://clipnexo.com/es/generador-facturas)
+- [Invoice Generator](https://clipnexo.com/en/invoice-generator)
+- [Gerador de faturas](https://clipnexo.com/pt/gerador-faturas)
+
+- [Generador de cotizaciones](https://clipnexo.com/es/generador-cotizaciones)
+- [Price Quote Generator](https://clipnexo.com/en/price-quote-generator)
+- [Gerador de orçamentos](https://clipnexo.com/pt/gerador-orcamentos)
+
+- [Calculadora de meta de ahorro](https://clipnexo.com/es/calculadora-meta-ahorro)
+- [Savings Goal Calculator](https://clipnexo.com/en/savings-goal-calculator)
+- [Calculadora de meta de poupança](https://clipnexo.com/pt/calculadora-meta-poupanca)
+
+- [Calculadora de fracciones](https://clipnexo.com/es/calculadora-fracciones)
+- [Fraction Calculator](https://clipnexo.com/en/fraction-calculator)
+- [Calculadora de frações](https://clipnexo.com/pt/calculadora-fracoes)
+
+- [Resolvedor de ecuaciones cuadráticas](https://clipnexo.com/es/resolvedor-ecuaciones-cuadraticas)
+- [Quadratic Equation Solver](https://clipnexo.com/en/quadratic-equation-solver)
+- [Resolvedor de equações de 2º grau](https://clipnexo.com/pt/resolvedor-equacoes-segundo-grau)
+
+- [Calculadora de MCD y MCM](https://clipnexo.com/es/calculadora-mcd-mcm)
+- [GCD & LCM Calculator](https://clipnexo.com/en/gcd-lcm-calculator)
+- [Calculadora de MDC e MMC](https://clipnexo.com/pt/calculadora-mdc-mmc)
+
+- [Temporizador de cuenta regresiva](https://clipnexo.com/es/temporizador-cuenta-regresiva)
+- [Countdown Timer](https://clipnexo.com/en/countdown-timer)
+- [Temporizador de contagem regressiva](https://clipnexo.com/pt/temporizador-contagem-regressiva)
+
+- [Cronómetro](https://clipnexo.com/es/cronometro)
+- [Stopwatch](https://clipnexo.com/en/stopwatch)
+- [Cronômetro](https://clipnexo.com/pt/cronometro)
+
+- [Convertidor de zonas horarias](https://clipnexo.com/es/convertidor-zonas-horarias)
+- [Time Zone Converter](https://clipnexo.com/en/time-zone-converter)
+- [Conversor de fusos horários](https://clipnexo.com/pt/conversor-fusos-horarios)
+
+- [Generador de código de barras EAN-13](https://clipnexo.com/es/generador-codigo-barras-ean13)
+- [EAN-13 Barcode Generator](https://clipnexo.com/en/ean-13-barcode-generator)
+- [Gerador de código de barras EAN-13](https://clipnexo.com/pt/gerador-codigo-barras-ean13)
+
 ## Free emojis
 
 - [Emojis gratis en PNG](https://clipnexo.com/es/emojis-gratis): Descarga emojis gratis en PNG de alta calidad para diseños, videos y redes sociales.

@@ -133,6 +133,16 @@ const toolLabelMap: Record<string, Record<SupportedLang, string>> = {
   shuffleLines: { es: "Mezclar líneas", en: "Shuffle lines", pt: "Misturar linhas" },
   smartQuotesConverter: { es: "Comillas tipográficas a rectas", en: "Smart quotes to straight", pt: "Aspas tipográficas para retas" },
   extractNumbers: { es: "Extractor de números", en: "Extract numbers", pt: "Extrator de números" },
+  invoiceGenerator: { es: "Generador de facturas", en: "Invoice generator", pt: "Gerador de faturas" },
+  priceQuoteGenerator: { es: "Generador de cotizaciones", en: "Price quote generator", pt: "Gerador de orçamentos" },
+  savingsGoalCalculator: { es: "Calculadora de meta de ahorro", en: "Savings goal calculator", pt: "Calculadora de meta de poupança" },
+  fractionCalculator: { es: "Calculadora de fracciones", en: "Fraction calculator", pt: "Calculadora de frações" },
+  quadraticEquationSolver: { es: "Resolvedor de ecuaciones cuadráticas", en: "Quadratic equation solver", pt: "Resolvedor de equações de 2º grau" },
+  gcdLcmCalculator: { es: "Calculadora de MCD y MCM", en: "GCD & LCM calculator", pt: "Calculadora de MDC e MMC" },
+  countdownTimer: { es: "Temporizador de cuenta regresiva", en: "Countdown timer", pt: "Temporizador de contagem regressiva" },
+  stopwatch: { es: "Cronómetro", en: "Stopwatch", pt: "Cronômetro" },
+  timeZoneConverter: { es: "Convertidor de zonas horarias", en: "Time zone converter", pt: "Conversor de fusos horários" },
+  ean13BarcodeGenerator: { es: "Generador de código de barras EAN-13", en: "EAN-13 barcode generator", pt: "Gerador de código de barras EAN-13" },
 };
 
 const clusterFaqMap: Record<string, Record<SupportedLang, string>> = {

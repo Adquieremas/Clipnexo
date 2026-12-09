@@ -499,6 +499,8 @@ const clusterToolKeys: Record<ClusterKey, string[]> = {
     "profitMarginCalculator", "markupCalculator", "breakEvenCalculator", "roiCalculator", "commissionCalculator",
     "salesTaxCalculator", "simpleInterestCalculator", "barcodeGenerator", "captionFormatter", "extractPhoneNumbers",
     "removeEmptyLines", "removeExtraSpaces", "shuffleLines", "smartQuotesConverter", "extractNumbers",
+    "invoiceGenerator", "priceQuoteGenerator", "savingsGoalCalculator",
+    "countdownTimer", "stopwatch", "timeZoneConverter", "ean13BarcodeGenerator",
   ],
   students: [
     "wordCounter", "caseConverter",
@@ -509,6 +511,7 @@ const clusterToolKeys: Record<ClusterKey, string[]> = {
     "pdfToText", "textToPdf", "pomodoroTimer",
     "gradeAverageCalculator", "studyScheduleGenerator",
     "dateDifferenceCalculator", "percentageCalculator",
+    "fractionCalculator", "quadraticEquationSolver", "gcdLcmCalculator",
   ],
 };
 

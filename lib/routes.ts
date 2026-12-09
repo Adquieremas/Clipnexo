@@ -144,7 +144,17 @@ export type RouteKey =
   | "removeExtraSpaces"
   | "shuffleLines"
   | "smartQuotesConverter"
-  | "extractNumbers";
+  | "extractNumbers"
+  | "invoiceGenerator"
+  | "priceQuoteGenerator"
+  | "savingsGoalCalculator"
+  | "fractionCalculator"
+  | "quadraticEquationSolver"
+  | "gcdLcmCalculator"
+  | "countdownTimer"
+  | "stopwatch"
+  | "timeZoneConverter"
+  | "ean13BarcodeGenerator";
 
 const TRAILING_SLASH_REGEX = /\/$/;
 
@@ -871,6 +881,56 @@ export const localizedRoutes: Readonly<Record<RouteKey, Readonly<Record<Supporte
     en: "/en/extract-numbers",
     pt: "/pt/extrator-numeros",
   },
+  invoiceGenerator: {
+    es: "/es/generador-facturas",
+    en: "/en/invoice-generator",
+    pt: "/pt/gerador-faturas",
+  },
+  priceQuoteGenerator: {
+    es: "/es/generador-cotizaciones",
+    en: "/en/price-quote-generator",
+    pt: "/pt/gerador-orcamentos",
+  },
+  savingsGoalCalculator: {
+    es: "/es/calculadora-meta-ahorro",
+    en: "/en/savings-goal-calculator",
+    pt: "/pt/calculadora-meta-poupanca",
+  },
+  fractionCalculator: {
+    es: "/es/calculadora-fracciones",
+    en: "/en/fraction-calculator",
+    pt: "/pt/calculadora-fracoes",
+  },
+  quadraticEquationSolver: {
+    es: "/es/resolvedor-ecuaciones-cuadraticas",
+    en: "/en/quadratic-equation-solver",
+    pt: "/pt/resolvedor-equacoes-segundo-grau",
+  },
+  gcdLcmCalculator: {
+    es: "/es/calculadora-mcd-mcm",
+    en: "/en/gcd-lcm-calculator",
+    pt: "/pt/calculadora-mdc-mmc",
+  },
+  countdownTimer: {
+    es: "/es/temporizador-cuenta-regresiva",
+    en: "/en/countdown-timer",
+    pt: "/pt/temporizador-contagem-regressiva",
+  },
+  stopwatch: {
+    es: "/es/cronometro",
+    en: "/en/stopwatch",
+    pt: "/pt/cronometro",
+  },
+  timeZoneConverter: {
+    es: "/es/convertidor-zonas-horarias",
+    en: "/en/time-zone-converter",
+    pt: "/pt/conversor-fusos-horarios",
+  },
+  ean13BarcodeGenerator: {
+    es: "/es/generador-codigo-barras-ean13",
+    en: "/en/ean-13-barcode-generator",
+    pt: "/pt/gerador-codigo-barras-ean13",
+  },
 };
 
 export const seoRoutes = localizedRoutes;
@@ -1014,6 +1074,16 @@ export const indexableRouteKeys: readonly RouteKey[] = [
   "shuffleLines",
   "smartQuotesConverter",
   "extractNumbers",
+  "invoiceGenerator",
+  "priceQuoteGenerator",
+  "savingsGoalCalculator",
+  "fractionCalculator",
+  "quadraticEquationSolver",
+  "gcdLcmCalculator",
+  "countdownTimer",
+  "stopwatch",
+  "timeZoneConverter",
+  "ean13BarcodeGenerator",
   "about",
   "blog",
 ];
