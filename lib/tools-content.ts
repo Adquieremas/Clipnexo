@@ -151,7 +151,17 @@ export type ToolKey =
   | "expenseReportGenerator"
   | "revenueCalculator"
   | "colorConverter"
-  | "dpiPrintSizeCalculator";
+  | "dpiPrintSizeCalculator"
+  | "receiptGenerator"
+  | "timesheetInvoiceGenerator"
+  | "creditNoteGenerator"
+  | "moduloCalculator"
+  | "cagrCalculator"
+  | "inflationCalculator"
+  | "purchaseOrderGenerator"
+  | "randomTeamGenerator"
+  | "sleepCycleCalculator"
+  | "macroCalculator";
 
 export type ToolPageContent = {
   metaTitle: string;
@@ -1153,6 +1163,16 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "revenueCalculator", label: "Calculadora de ingresos" },
     { routeKey: "colorConverter", label: "Convertidor de colores" },
     { routeKey: "dpiPrintSizeCalculator", label: "Calculadora de DPI y tamaño de impresión" },
+    { routeKey: "receiptGenerator", label: "Generador de recibos" },
+    { routeKey: "timesheetInvoiceGenerator", label: "Factura desde horas trabajadas" },
+    { routeKey: "creditNoteGenerator", label: "Generador de notas de crédito" },
+    { routeKey: "moduloCalculator", label: "Calculadora de módulo" },
+    { routeKey: "cagrCalculator", label: "Calculadora CAGR" },
+    { routeKey: "inflationCalculator", label: "Calculadora de inflación" },
+    { routeKey: "purchaseOrderGenerator", label: "Generador de órdenes de compra" },
+    { routeKey: "randomTeamGenerator", label: "Generador de equipos aleatorios" },
+    { routeKey: "sleepCycleCalculator", label: "Calculadora de ciclos de sueño" },
+    { routeKey: "macroCalculator", label: "Calculadora de macros" },
   ],
   en: [
     { routeKey: "tiktokHashtags", label: "TikTok Hashtag Generator" },
@@ -1267,6 +1287,16 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "revenueCalculator", label: "Revenue Calculator" },
     { routeKey: "colorConverter", label: "Color Converter" },
     { routeKey: "dpiPrintSizeCalculator", label: "DPI & Print Size Calculator" },
+    { routeKey: "receiptGenerator", label: "Receipt Generator" },
+    { routeKey: "timesheetInvoiceGenerator", label: "Timesheet to Invoice" },
+    { routeKey: "creditNoteGenerator", label: "Credit Note Generator" },
+    { routeKey: "moduloCalculator", label: "Modulo Calculator" },
+    { routeKey: "cagrCalculator", label: "CAGR Calculator" },
+    { routeKey: "inflationCalculator", label: "Inflation Calculator" },
+    { routeKey: "purchaseOrderGenerator", label: "Purchase Order Generator" },
+    { routeKey: "randomTeamGenerator", label: "Random Team Generator" },
+    { routeKey: "sleepCycleCalculator", label: "Sleep Cycle Calculator" },
+    { routeKey: "macroCalculator", label: "Macro Calculator" },
   ],
   pt: [
     { routeKey: "tiktokHashtags", label: "Gerador de hashtags para TikTok" },
@@ -1381,6 +1411,16 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "revenueCalculator", label: "Calculadora de receita" },
     { routeKey: "colorConverter", label: "Conversor de cores" },
     { routeKey: "dpiPrintSizeCalculator", label: "Calculadora de DPI e tamanho de impressão" },
+    { routeKey: "receiptGenerator", label: "Gerador de recibos" },
+    { routeKey: "timesheetInvoiceGenerator", label: "Fatura a partir de horas trabalhadas" },
+    { routeKey: "creditNoteGenerator", label: "Gerador de notas de crédito" },
+    { routeKey: "moduloCalculator", label: "Calculadora de módulo" },
+    { routeKey: "cagrCalculator", label: "Calculadora CAGR" },
+    { routeKey: "inflationCalculator", label: "Calculadora de inflação" },
+    { routeKey: "purchaseOrderGenerator", label: "Gerador de ordens de compra" },
+    { routeKey: "randomTeamGenerator", label: "Gerador de equipes aleatórias" },
+    { routeKey: "sleepCycleCalculator", label: "Calculadora de ciclos de sono" },
+    { routeKey: "macroCalculator", label: "Calculadora de macros" },
   ],
 };
 

@@ -153,6 +153,16 @@ const toolLabelMap: Record<string, Record<SupportedLang, string>> = {
   revenueCalculator: { es: "Calculadora de ingresos", en: "Revenue calculator", pt: "Calculadora de receita" },
   colorConverter: { es: "Convertidor de colores", en: "Color converter", pt: "Conversor de cores" },
   dpiPrintSizeCalculator: { es: "Calculadora de DPI y tamaño de impresión", en: "DPI & print size calculator", pt: "Calculadora de DPI e tamanho de impressão" },
+  receiptGenerator: { es: "Generador de recibos", en: "Receipt generator", pt: "Gerador de recibos" },
+  timesheetInvoiceGenerator: { es: "Factura desde horas trabajadas", en: "Timesheet to invoice", pt: "Fatura a partir de horas" },
+  creditNoteGenerator: { es: "Generador de notas de crédito", en: "Credit note generator", pt: "Gerador de notas de crédito" },
+  moduloCalculator: { es: "Calculadora de módulo", en: "Modulo calculator", pt: "Calculadora de módulo" },
+  cagrCalculator: { es: "Calculadora CAGR", en: "CAGR calculator", pt: "Calculadora CAGR" },
+  inflationCalculator: { es: "Calculadora de inflación", en: "Inflation calculator", pt: "Calculadora de inflação" },
+  purchaseOrderGenerator: { es: "Generador de órdenes de compra", en: "Purchase order generator", pt: "Gerador de ordens de compra" },
+  randomTeamGenerator: { es: "Generador de equipos aleatorios", en: "Random team generator", pt: "Gerador de equipes aleatórias" },
+  sleepCycleCalculator: { es: "Calculadora de ciclos de sueño", en: "Sleep cycle calculator", pt: "Calculadora de ciclos de sono" },
+  macroCalculator: { es: "Calculadora de macros", en: "Macro calculator", pt: "Calculadora de macros" },
 };
 
 const clusterFaqMap: Record<string, Record<SupportedLang, string>> = {

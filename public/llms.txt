@@ -628,6 +628,46 @@ Clipnexo helps users:
 - [DPI & Print Size Calculator](https://clipnexo.com/en/dpi-print-size-calculator)
 - [Calculadora de DPI e tamanho de impressão](https://clipnexo.com/pt/calculadora-dpi-tamanho-impressao)
 
+- [Generador de recibos](https://clipnexo.com/es/generador-recibos)
+- [Receipt Generator](https://clipnexo.com/en/receipt-generator)
+- [Gerador de recibos](https://clipnexo.com/pt/gerador-recibos)
+
+- [Factura desde horas trabajadas](https://clipnexo.com/es/factura-desde-horas-trabajadas)
+- [Timesheet to Invoice](https://clipnexo.com/en/timesheet-to-invoice)
+- [Fatura a partir de horas trabalhadas](https://clipnexo.com/pt/fatura-a-partir-de-horas)
+
+- [Generador de notas de crédito](https://clipnexo.com/es/generador-notas-credito)
+- [Credit Note Generator](https://clipnexo.com/en/credit-note-generator)
+- [Gerador de notas de crédito](https://clipnexo.com/pt/gerador-notas-credito)
+
+- [Calculadora de módulo](https://clipnexo.com/es/calculadora-de-modulo)
+- [Modulo Calculator](https://clipnexo.com/en/modulo-calculator)
+- [Calculadora de módulo](https://clipnexo.com/pt/calculadora-de-modulo)
+
+- [Calculadora CAGR](https://clipnexo.com/es/calculadora-cagr)
+- [CAGR Calculator](https://clipnexo.com/en/cagr-calculator)
+- [Calculadora CAGR](https://clipnexo.com/pt/calculadora-cagr)
+
+- [Calculadora de inflación](https://clipnexo.com/es/calculadora-de-inflacion)
+- [Inflation Calculator](https://clipnexo.com/en/inflation-calculator)
+- [Calculadora de inflação](https://clipnexo.com/pt/calculadora-de-inflacao)
+
+- [Generador de órdenes de compra](https://clipnexo.com/es/generador-ordenes-compra)
+- [Purchase Order Generator](https://clipnexo.com/en/purchase-order-generator)
+- [Gerador de ordens de compra](https://clipnexo.com/pt/gerador-ordens-compra)
+
+- [Generador de equipos aleatorios](https://clipnexo.com/es/generador-equipos-aleatorios)
+- [Random Team Generator](https://clipnexo.com/en/random-team-generator)
+- [Gerador de equipes aleatórias](https://clipnexo.com/pt/gerador-equipes-aleatorias)
+
+- [Calculadora de ciclos de sueño](https://clipnexo.com/es/calculadora-ciclos-sueno)
+- [Sleep Cycle Calculator](https://clipnexo.com/en/sleep-cycle-calculator)
+- [Calculadora de ciclos de sono](https://clipnexo.com/pt/calculadora-ciclos-sono)
+
+- [Calculadora de macros](https://clipnexo.com/es/calculadora-de-macros)
+- [Macro Calculator](https://clipnexo.com/en/macro-calculator)
+- [Calculadora de macros](https://clipnexo.com/pt/calculadora-de-macros)
+
 ## Free emojis
 
 - [Emojis gratis en PNG](https://clipnexo.com/es/emojis-gratis): Descarga emojis gratis en PNG de alta calidad para diseños, videos y redes sociales.

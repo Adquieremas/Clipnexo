@@ -164,7 +164,17 @@ export type RouteKey =
   | "expenseReportGenerator"
   | "revenueCalculator"
   | "colorConverter"
-  | "dpiPrintSizeCalculator";
+  | "dpiPrintSizeCalculator"
+  | "receiptGenerator"
+  | "timesheetInvoiceGenerator"
+  | "creditNoteGenerator"
+  | "moduloCalculator"
+  | "cagrCalculator"
+  | "inflationCalculator"
+  | "purchaseOrderGenerator"
+  | "randomTeamGenerator"
+  | "sleepCycleCalculator"
+  | "macroCalculator";
 
 const TRAILING_SLASH_REGEX = /\/$/;
 
@@ -991,6 +1001,56 @@ export const localizedRoutes: Readonly<Record<RouteKey, Readonly<Record<Supporte
     en: "/en/dpi-print-size-calculator",
     pt: "/pt/calculadora-dpi-tamanho-impressao",
   },
+  receiptGenerator: {
+    es: "/es/generador-recibos",
+    en: "/en/receipt-generator",
+    pt: "/pt/gerador-recibos",
+  },
+  timesheetInvoiceGenerator: {
+    es: "/es/factura-desde-horas-trabajadas",
+    en: "/en/timesheet-to-invoice",
+    pt: "/pt/fatura-a-partir-de-horas",
+  },
+  creditNoteGenerator: {
+    es: "/es/generador-notas-credito",
+    en: "/en/credit-note-generator",
+    pt: "/pt/gerador-notas-credito",
+  },
+  moduloCalculator: {
+    es: "/es/calculadora-de-modulo",
+    en: "/en/modulo-calculator",
+    pt: "/pt/calculadora-de-modulo",
+  },
+  cagrCalculator: {
+    es: "/es/calculadora-cagr",
+    en: "/en/cagr-calculator",
+    pt: "/pt/calculadora-cagr",
+  },
+  inflationCalculator: {
+    es: "/es/calculadora-de-inflacion",
+    en: "/en/inflation-calculator",
+    pt: "/pt/calculadora-de-inflacao",
+  },
+  purchaseOrderGenerator: {
+    es: "/es/generador-ordenes-compra",
+    en: "/en/purchase-order-generator",
+    pt: "/pt/gerador-ordens-compra",
+  },
+  randomTeamGenerator: {
+    es: "/es/generador-equipos-aleatorios",
+    en: "/en/random-team-generator",
+    pt: "/pt/gerador-equipes-aleatorias",
+  },
+  sleepCycleCalculator: {
+    es: "/es/calculadora-ciclos-sueno",
+    en: "/en/sleep-cycle-calculator",
+    pt: "/pt/calculadora-ciclos-sono",
+  },
+  macroCalculator: {
+    es: "/es/calculadora-de-macros",
+    en: "/en/macro-calculator",
+    pt: "/pt/calculadora-de-macros",
+  },
 };
 
 export const seoRoutes = localizedRoutes;
@@ -1154,6 +1214,16 @@ export const indexableRouteKeys: readonly RouteKey[] = [
   "revenueCalculator",
   "colorConverter",
   "dpiPrintSizeCalculator",
+  "receiptGenerator",
+  "timesheetInvoiceGenerator",
+  "creditNoteGenerator",
+  "moduloCalculator",
+  "cagrCalculator",
+  "inflationCalculator",
+  "purchaseOrderGenerator",
+  "randomTeamGenerator",
+  "sleepCycleCalculator",
+  "macroCalculator",
   "about",
   "blog",
 ];

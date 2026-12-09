@@ -166,6 +166,16 @@ const INTERNAL_ROUTE_SEGMENTS: Partial<Record<RouteKey, string>> = {
   revenueCalculator: "/calculadora-de-ingresos",
   colorConverter: "/convertidor-de-colores",
   dpiPrintSizeCalculator: "/calculadora-dpi-tamano-impresion",
+  receiptGenerator: "/generador-recibos",
+  timesheetInvoiceGenerator: "/factura-desde-horas-trabajadas",
+  creditNoteGenerator: "/generador-notas-credito",
+  moduloCalculator: "/calculadora-de-modulo",
+  cagrCalculator: "/calculadora-cagr",
+  inflationCalculator: "/calculadora-de-inflacion",
+  purchaseOrderGenerator: "/generador-ordenes-compra",
+  randomTeamGenerator: "/generador-equipos-aleatorios",
+  sleepCycleCalculator: "/calculadora-ciclos-sueno",
+  macroCalculator: "/calculadora-de-macros",
 };
 
 function buildInternalPath(routeKey: RouteKey, lang: string) {
