@@ -129,7 +129,22 @@ export type RouteKey =
   | "sortLines"
   | "stripHtmlTags"
   | "textRedactor"
-  | "fancyTextToPlain";
+  | "fancyTextToPlain"
+  | "profitMarginCalculator"
+  | "markupCalculator"
+  | "breakEvenCalculator"
+  | "roiCalculator"
+  | "commissionCalculator"
+  | "salesTaxCalculator"
+  | "simpleInterestCalculator"
+  | "barcodeGenerator"
+  | "captionFormatter"
+  | "extractPhoneNumbers"
+  | "removeEmptyLines"
+  | "removeExtraSpaces"
+  | "shuffleLines"
+  | "smartQuotesConverter"
+  | "extractNumbers";
 
 const TRAILING_SLASH_REGEX = /\/$/;
 
@@ -781,6 +796,81 @@ export const localizedRoutes: Readonly<Record<RouteKey, Readonly<Record<Supporte
     en: "/en/fancy-text-to-plain-text",
     pt: "/pt/texto-elegante-para-normal",
   },
+  profitMarginCalculator: {
+    es: "/es/calculadora-margen-beneficio",
+    en: "/en/profit-margin-calculator",
+    pt: "/pt/calculadora-margem-lucro",
+  },
+  markupCalculator: {
+    es: "/es/calculadora-markup",
+    en: "/en/markup-calculator",
+    pt: "/pt/calculadora-markup",
+  },
+  breakEvenCalculator: {
+    es: "/es/calculadora-punto-equilibrio",
+    en: "/en/break-even-calculator",
+    pt: "/pt/calculadora-ponto-equilibrio",
+  },
+  roiCalculator: {
+    es: "/es/calculadora-roi",
+    en: "/en/roi-calculator",
+    pt: "/pt/calculadora-roi",
+  },
+  commissionCalculator: {
+    es: "/es/calculadora-comision",
+    en: "/en/commission-calculator",
+    pt: "/pt/calculadora-comissao",
+  },
+  salesTaxCalculator: {
+    es: "/es/calculadora-iva-impuestos",
+    en: "/en/sales-tax-calculator",
+    pt: "/pt/calculadora-iva-impostos",
+  },
+  simpleInterestCalculator: {
+    es: "/es/calculadora-interes-simple",
+    en: "/en/simple-interest-calculator",
+    pt: "/pt/calculadora-juros-simples",
+  },
+  barcodeGenerator: {
+    es: "/es/generador-codigos-barras",
+    en: "/en/barcode-generator",
+    pt: "/pt/gerador-codigo-barras",
+  },
+  captionFormatter: {
+    es: "/es/formateador-de-captions",
+    en: "/en/caption-formatter",
+    pt: "/pt/formatador-de-legendas",
+  },
+  extractPhoneNumbers: {
+    es: "/es/extractor-numeros-telefono",
+    en: "/en/extract-phone-numbers",
+    pt: "/pt/extrator-numeros-telefone",
+  },
+  removeEmptyLines: {
+    es: "/es/eliminar-lineas-vacias",
+    en: "/en/remove-empty-lines",
+    pt: "/pt/remover-linhas-vazias",
+  },
+  removeExtraSpaces: {
+    es: "/es/eliminar-espacios-extra",
+    en: "/en/remove-extra-spaces",
+    pt: "/pt/remover-espacos-extras",
+  },
+  shuffleLines: {
+    es: "/es/mezclar-lineas",
+    en: "/en/shuffle-lines",
+    pt: "/pt/misturar-linhas",
+  },
+  smartQuotesConverter: {
+    es: "/es/comillas-tipograficas-a-rectas",
+    en: "/en/smart-quotes-to-straight",
+    pt: "/pt/aspas-tipograficas-para-retas",
+  },
+  extractNumbers: {
+    es: "/es/extractor-numeros",
+    en: "/en/extract-numbers",
+    pt: "/pt/extrator-numeros",
+  },
 };
 
 export const seoRoutes = localizedRoutes;
@@ -909,6 +999,21 @@ export const indexableRouteKeys: readonly RouteKey[] = [
   "stripHtmlTags",
   "textRedactor",
   "fancyTextToPlain",
+  "profitMarginCalculator",
+  "markupCalculator",
+  "breakEvenCalculator",
+  "roiCalculator",
+  "commissionCalculator",
+  "salesTaxCalculator",
+  "simpleInterestCalculator",
+  "barcodeGenerator",
+  "captionFormatter",
+  "extractPhoneNumbers",
+  "removeEmptyLines",
+  "removeExtraSpaces",
+  "shuffleLines",
+  "smartQuotesConverter",
+  "extractNumbers",
   "about",
   "blog",
 ];

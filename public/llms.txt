@@ -488,6 +488,66 @@ Clipnexo helps users:
 - [Fancy Text to Plain Text](https://clipnexo.com/en/fancy-text-to-plain-text)
 - [Texto estiloso para texto normal](https://clipnexo.com/pt/texto-elegante-para-normal)
 
+- [Calculadora de margen de beneficio](https://clipnexo.com/es/calculadora-margen-beneficio)
+- [Profit Margin Calculator](https://clipnexo.com/en/profit-margin-calculator)
+- [Calculadora de margem de lucro](https://clipnexo.com/pt/calculadora-margem-lucro)
+
+- [Calculadora de markup](https://clipnexo.com/es/calculadora-markup)
+- [Markup Calculator](https://clipnexo.com/en/markup-calculator)
+- [Calculadora de markup](https://clipnexo.com/pt/calculadora-markup)
+
+- [Calculadora de punto de equilibrio](https://clipnexo.com/es/calculadora-punto-equilibrio)
+- [Break-Even Calculator](https://clipnexo.com/en/break-even-calculator)
+- [Calculadora de ponto de equilíbrio](https://clipnexo.com/pt/calculadora-ponto-equilibrio)
+
+- [Calculadora de ROI](https://clipnexo.com/es/calculadora-roi)
+- [ROI Calculator](https://clipnexo.com/en/roi-calculator)
+- [Calculadora de ROI](https://clipnexo.com/pt/calculadora-roi)
+
+- [Calculadora de comisión](https://clipnexo.com/es/calculadora-comision)
+- [Commission Calculator](https://clipnexo.com/en/commission-calculator)
+- [Calculadora de comissão](https://clipnexo.com/pt/calculadora-comissao)
+
+- [Calculadora de IVA e impuestos](https://clipnexo.com/es/calculadora-iva-impuestos)
+- [Sales Tax Calculator](https://clipnexo.com/en/sales-tax-calculator)
+- [Calculadora de IVA e impostos](https://clipnexo.com/pt/calculadora-iva-impostos)
+
+- [Calculadora de interés simple](https://clipnexo.com/es/calculadora-interes-simple)
+- [Simple Interest Calculator](https://clipnexo.com/en/simple-interest-calculator)
+- [Calculadora de juros simples](https://clipnexo.com/pt/calculadora-juros-simples)
+
+- [Generador de códigos de barras](https://clipnexo.com/es/generador-codigos-barras)
+- [Barcode Generator](https://clipnexo.com/en/barcode-generator)
+- [Gerador de código de barras](https://clipnexo.com/pt/gerador-codigo-barras)
+
+- [Formateador de captions](https://clipnexo.com/es/formateador-de-captions)
+- [Caption Formatter](https://clipnexo.com/en/caption-formatter)
+- [Formatador de legendas](https://clipnexo.com/pt/formatador-de-legendas)
+
+- [Extractor de números de teléfono](https://clipnexo.com/es/extractor-numeros-telefono)
+- [Phone Number Extractor](https://clipnexo.com/en/extract-phone-numbers)
+- [Extrator de números de telefone](https://clipnexo.com/pt/extrator-numeros-telefone)
+
+- [Eliminar líneas vacías](https://clipnexo.com/es/eliminar-lineas-vacias)
+- [Remove Empty Lines](https://clipnexo.com/en/remove-empty-lines)
+- [Remover linhas vazias](https://clipnexo.com/pt/remover-linhas-vazias)
+
+- [Eliminar espacios extra](https://clipnexo.com/es/eliminar-espacios-extra)
+- [Remove Extra Spaces](https://clipnexo.com/en/remove-extra-spaces)
+- [Remover espaços extras](https://clipnexo.com/pt/remover-espacos-extras)
+
+- [Mezclar líneas](https://clipnexo.com/es/mezclar-lineas)
+- [Shuffle Lines](https://clipnexo.com/en/shuffle-lines)
+- [Misturar linhas](https://clipnexo.com/pt/misturar-linhas)
+
+- [Comillas tipográficas a rectas](https://clipnexo.com/es/comillas-tipograficas-a-rectas)
+- [Smart Quotes to Straight](https://clipnexo.com/en/smart-quotes-to-straight)
+- [Aspas tipográficas para retas](https://clipnexo.com/pt/aspas-tipograficas-para-retas)
+
+- [Extractor de números](https://clipnexo.com/es/extractor-numeros)
+- [Extract Numbers](https://clipnexo.com/en/extract-numbers)
+- [Extrator de números](https://clipnexo.com/pt/extrator-numeros)
+
 ## Free emojis
 
 - [Emojis gratis en PNG](https://clipnexo.com/es/emojis-gratis): Descarga emojis gratis en PNG de alta calidad para diseños, videos y redes sociales.

@@ -116,7 +116,22 @@ export type ToolKey =
   | "sortLines"
   | "stripHtmlTags"
   | "textRedactor"
-  | "fancyTextToPlain";
+  | "fancyTextToPlain"
+  | "profitMarginCalculator"
+  | "markupCalculator"
+  | "breakEvenCalculator"
+  | "roiCalculator"
+  | "commissionCalculator"
+  | "salesTaxCalculator"
+  | "simpleInterestCalculator"
+  | "barcodeGenerator"
+  | "captionFormatter"
+  | "extractPhoneNumbers"
+  | "removeEmptyLines"
+  | "removeExtraSpaces"
+  | "shuffleLines"
+  | "smartQuotesConverter"
+  | "extractNumbers";
 
 export type ToolPageContent = {
   metaTitle: string;
@@ -1083,6 +1098,21 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "stripHtmlTags", label: "Eliminar etiquetas HTML" },
     { routeKey: "textRedactor", label: "Redactor de texto" },
     { routeKey: "fancyTextToPlain", label: "Texto elegante a texto normal" },
+    { routeKey: "profitMarginCalculator", label: "Calculadora de margen de beneficio" },
+    { routeKey: "markupCalculator", label: "Calculadora de markup" },
+    { routeKey: "breakEvenCalculator", label: "Calculadora de punto de equilibrio" },
+    { routeKey: "roiCalculator", label: "Calculadora de ROI" },
+    { routeKey: "commissionCalculator", label: "Calculadora de comisión" },
+    { routeKey: "salesTaxCalculator", label: "Calculadora de IVA e impuestos" },
+    { routeKey: "simpleInterestCalculator", label: "Calculadora de interés simple" },
+    { routeKey: "barcodeGenerator", label: "Generador de códigos de barras" },
+    { routeKey: "captionFormatter", label: "Formateador de captions" },
+    { routeKey: "extractPhoneNumbers", label: "Extractor de números de teléfono" },
+    { routeKey: "removeEmptyLines", label: "Eliminar líneas vacías" },
+    { routeKey: "removeExtraSpaces", label: "Eliminar espacios extra" },
+    { routeKey: "shuffleLines", label: "Mezclar líneas" },
+    { routeKey: "smartQuotesConverter", label: "Comillas tipográficas a rectas" },
+    { routeKey: "extractNumbers", label: "Extractor de números" },
   ],
   en: [
     { routeKey: "tiktokHashtags", label: "TikTok Hashtag Generator" },
@@ -1162,6 +1192,21 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "stripHtmlTags", label: "Strip HTML Tags" },
     { routeKey: "textRedactor", label: "Text Redactor" },
     { routeKey: "fancyTextToPlain", label: "Fancy Text to Plain Text" },
+    { routeKey: "profitMarginCalculator", label: "Profit Margin Calculator" },
+    { routeKey: "markupCalculator", label: "Markup Calculator" },
+    { routeKey: "breakEvenCalculator", label: "Break-Even Calculator" },
+    { routeKey: "roiCalculator", label: "ROI Calculator" },
+    { routeKey: "commissionCalculator", label: "Commission Calculator" },
+    { routeKey: "salesTaxCalculator", label: "Sales Tax Calculator" },
+    { routeKey: "simpleInterestCalculator", label: "Simple Interest Calculator" },
+    { routeKey: "barcodeGenerator", label: "Barcode Generator" },
+    { routeKey: "captionFormatter", label: "Caption Formatter" },
+    { routeKey: "extractPhoneNumbers", label: "Phone Number Extractor" },
+    { routeKey: "removeEmptyLines", label: "Remove Empty Lines" },
+    { routeKey: "removeExtraSpaces", label: "Remove Extra Spaces" },
+    { routeKey: "shuffleLines", label: "Shuffle Lines" },
+    { routeKey: "smartQuotesConverter", label: "Smart Quotes to Straight" },
+    { routeKey: "extractNumbers", label: "Extract Numbers" },
   ],
   pt: [
     { routeKey: "tiktokHashtags", label: "Gerador de hashtags para TikTok" },
@@ -1241,6 +1286,21 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "stripHtmlTags", label: "Remover tags HTML" },
     { routeKey: "textRedactor", label: "Redator de texto" },
     { routeKey: "fancyTextToPlain", label: "Texto estiloso para texto normal" },
+    { routeKey: "profitMarginCalculator", label: "Calculadora de margem de lucro" },
+    { routeKey: "markupCalculator", label: "Calculadora de markup" },
+    { routeKey: "breakEvenCalculator", label: "Calculadora de ponto de equilíbrio" },
+    { routeKey: "roiCalculator", label: "Calculadora de ROI" },
+    { routeKey: "commissionCalculator", label: "Calculadora de comissão" },
+    { routeKey: "salesTaxCalculator", label: "Calculadora de IVA e impostos" },
+    { routeKey: "simpleInterestCalculator", label: "Calculadora de juros simples" },
+    { routeKey: "barcodeGenerator", label: "Gerador de código de barras" },
+    { routeKey: "captionFormatter", label: "Formatador de legendas" },
+    { routeKey: "extractPhoneNumbers", label: "Extrator de números de telefone" },
+    { routeKey: "removeEmptyLines", label: "Remover linhas vazias" },
+    { routeKey: "removeExtraSpaces", label: "Remover espaços extras" },
+    { routeKey: "shuffleLines", label: "Misturar linhas" },
+    { routeKey: "smartQuotesConverter", label: "Aspas tipográficas para retas" },
+    { routeKey: "extractNumbers", label: "Extrator de números" },
   ],
 };
 

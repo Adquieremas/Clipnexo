@@ -131,6 +131,21 @@ const INTERNAL_ROUTE_SEGMENTS: Partial<Record<RouteKey, string>> = {
   stripHtmlTags: "/eliminar-etiquetas-html",
   textRedactor: "/redactor-de-texto",
   fancyTextToPlain: "/texto-elegante-a-normal",
+  profitMarginCalculator: "/calculadora-margen-beneficio",
+  markupCalculator: "/calculadora-markup",
+  breakEvenCalculator: "/calculadora-punto-equilibrio",
+  roiCalculator: "/calculadora-roi",
+  commissionCalculator: "/calculadora-comision",
+  salesTaxCalculator: "/calculadora-iva-impuestos",
+  simpleInterestCalculator: "/calculadora-interes-simple",
+  barcodeGenerator: "/generador-codigos-barras",
+  captionFormatter: "/formateador-de-captions",
+  extractPhoneNumbers: "/extractor-numeros-telefono",
+  removeEmptyLines: "/eliminar-lineas-vacias",
+  removeExtraSpaces: "/eliminar-espacios-extra",
+  shuffleLines: "/mezclar-lineas",
+  smartQuotesConverter: "/comillas-tipograficas-a-rectas",
+  extractNumbers: "/extractor-numeros",
 };
 
 function buildInternalPath(routeKey: RouteKey, lang: string) {

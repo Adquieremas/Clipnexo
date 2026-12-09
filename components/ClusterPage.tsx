@@ -118,6 +118,21 @@ const toolLabelMap: Record<string, Record<SupportedLang, string>> = {
   stripHtmlTags: { es: "Eliminar etiquetas HTML", en: "Strip HTML tags", pt: "Remover tags HTML" },
   textRedactor: { es: "Redactor de texto", en: "Text redactor", pt: "Redator de texto" },
   fancyTextToPlain: { es: "Texto elegante a texto normal", en: "Fancy text to plain text", pt: "Texto estiloso para texto normal" },
+  profitMarginCalculator: { es: "Calculadora de margen de beneficio", en: "Profit margin calculator", pt: "Calculadora de margem de lucro" },
+  markupCalculator: { es: "Calculadora de markup", en: "Markup calculator", pt: "Calculadora de markup" },
+  breakEvenCalculator: { es: "Calculadora de punto de equilibrio", en: "Break-even calculator", pt: "Calculadora de ponto de equilíbrio" },
+  roiCalculator: { es: "Calculadora de ROI", en: "ROI calculator", pt: "Calculadora de ROI" },
+  commissionCalculator: { es: "Calculadora de comisión", en: "Commission calculator", pt: "Calculadora de comissão" },
+  salesTaxCalculator: { es: "Calculadora de IVA e impuestos", en: "Sales tax calculator", pt: "Calculadora de IVA e impostos" },
+  simpleInterestCalculator: { es: "Calculadora de interés simple", en: "Simple interest calculator", pt: "Calculadora de juros simples" },
+  barcodeGenerator: { es: "Generador de códigos de barras", en: "Barcode generator", pt: "Gerador de código de barras" },
+  captionFormatter: { es: "Formateador de captions", en: "Caption formatter", pt: "Formatador de legendas" },
+  extractPhoneNumbers: { es: "Extractor de números de teléfono", en: "Phone number extractor", pt: "Extrator de números de telefone" },
+  removeEmptyLines: { es: "Eliminar líneas vacías", en: "Remove empty lines", pt: "Remover linhas vazias" },
+  removeExtraSpaces: { es: "Eliminar espacios extra", en: "Remove extra spaces", pt: "Remover espaços extras" },
+  shuffleLines: { es: "Mezclar líneas", en: "Shuffle lines", pt: "Misturar linhas" },
+  smartQuotesConverter: { es: "Comillas tipográficas a rectas", en: "Smart quotes to straight", pt: "Aspas tipográficas para retas" },
+  extractNumbers: { es: "Extractor de números", en: "Extract numbers", pt: "Extrator de números" },
 };
 
 const clusterFaqMap: Record<string, Record<SupportedLang, string>> = {
