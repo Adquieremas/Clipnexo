@@ -143,6 +143,16 @@ const toolLabelMap: Record<string, Record<SupportedLang, string>> = {
   stopwatch: { es: "Cronómetro", en: "Stopwatch", pt: "Cronômetro" },
   timeZoneConverter: { es: "Convertidor de zonas horarias", en: "Time zone converter", pt: "Conversor de fusos horários" },
   ean13BarcodeGenerator: { es: "Generador de código de barras EAN-13", en: "EAN-13 barcode generator", pt: "Gerador de código de barras EAN-13" },
+  primeNumberChecker: { es: "Comprobador de números primos", en: "Prime number checker", pt: "Verificador de números primos" },
+  logarithmCalculator: { es: "Calculadora de logaritmos", en: "Logarithm calculator", pt: "Calculadora de logaritmos" },
+  exponentRootCalculator: { es: "Calculadora de potencias y raíces", en: "Exponent & root calculator", pt: "Calculadora de potências e raízes" },
+  romanNumeralConverter: { es: "Convertidor de números romanos", en: "Roman numeral converter", pt: "Conversor de números romanos" },
+  numberToWords: { es: "Número a letras", en: "Number to words", pt: "Número por extenso" },
+  timeCalculator: { es: "Calculadora de tiempo", en: "Time calculator", pt: "Calculadora de tempo" },
+  expenseReportGenerator: { es: "Generador de informe de gastos", en: "Expense report generator", pt: "Gerador de relatório de despesas" },
+  revenueCalculator: { es: "Calculadora de ingresos", en: "Revenue calculator", pt: "Calculadora de receita" },
+  colorConverter: { es: "Convertidor de colores", en: "Color converter", pt: "Conversor de cores" },
+  dpiPrintSizeCalculator: { es: "Calculadora de DPI y tamaño de impresión", en: "DPI & print size calculator", pt: "Calculadora de DPI e tamanho de impressão" },
 };
 
 const clusterFaqMap: Record<string, Record<SupportedLang, string>> = {

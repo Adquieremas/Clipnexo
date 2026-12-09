@@ -588,6 +588,46 @@ Clipnexo helps users:
 - [EAN-13 Barcode Generator](https://clipnexo.com/en/ean-13-barcode-generator)
 - [Gerador de código de barras EAN-13](https://clipnexo.com/pt/gerador-codigo-barras-ean13)
 
+- [Comprobador de números primos](https://clipnexo.com/es/comprobador-numeros-primos)
+- [Prime Number Checker](https://clipnexo.com/en/prime-number-checker)
+- [Verificador de números primos](https://clipnexo.com/pt/verificador-numeros-primos)
+
+- [Calculadora de logaritmos](https://clipnexo.com/es/calculadora-logaritmos)
+- [Logarithm Calculator](https://clipnexo.com/en/logarithm-calculator)
+- [Calculadora de logaritmos](https://clipnexo.com/pt/calculadora-logaritmos)
+
+- [Calculadora de potencias y raíces](https://clipnexo.com/es/calculadora-potencias-raices)
+- [Exponent & Root Calculator](https://clipnexo.com/en/exponent-root-calculator)
+- [Calculadora de potências e raízes](https://clipnexo.com/pt/calculadora-potencias-raizes)
+
+- [Convertidor de números romanos](https://clipnexo.com/es/convertidor-numeros-romanos)
+- [Roman Numeral Converter](https://clipnexo.com/en/roman-numeral-converter)
+- [Conversor de números romanos](https://clipnexo.com/pt/conversor-numeros-romanos)
+
+- [Número a letras](https://clipnexo.com/es/numero-a-letras)
+- [Number to Words](https://clipnexo.com/en/number-to-words)
+- [Número por extenso](https://clipnexo.com/pt/numero-por-extenso)
+
+- [Calculadora de tiempo](https://clipnexo.com/es/calculadora-de-tiempo)
+- [Time Calculator](https://clipnexo.com/en/time-calculator)
+- [Calculadora de tempo](https://clipnexo.com/pt/calculadora-de-tempo)
+
+- [Generador de informe de gastos](https://clipnexo.com/es/generador-informe-gastos)
+- [Expense Report Generator](https://clipnexo.com/en/expense-report-generator)
+- [Gerador de relatório de despesas](https://clipnexo.com/pt/gerador-relatorio-despesas)
+
+- [Calculadora de ingresos](https://clipnexo.com/es/calculadora-de-ingresos)
+- [Revenue Calculator](https://clipnexo.com/en/revenue-calculator)
+- [Calculadora de receita](https://clipnexo.com/pt/calculadora-de-receita)
+
+- [Convertidor de colores](https://clipnexo.com/es/convertidor-de-colores)
+- [Color Converter](https://clipnexo.com/en/color-converter)
+- [Conversor de cores](https://clipnexo.com/pt/conversor-de-cores)
+
+- [Calculadora de DPI y tamaño de impresión](https://clipnexo.com/es/calculadora-dpi-tamano-impresion)
+- [DPI & Print Size Calculator](https://clipnexo.com/en/dpi-print-size-calculator)
+- [Calculadora de DPI e tamanho de impressão](https://clipnexo.com/pt/calculadora-dpi-tamanho-impressao)
+
 ## Free emojis
 
 - [Emojis gratis en PNG](https://clipnexo.com/es/emojis-gratis): Descarga emojis gratis en PNG de alta calidad para diseños, videos y redes sociales.

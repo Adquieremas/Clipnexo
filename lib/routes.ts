@@ -154,7 +154,17 @@ export type RouteKey =
   | "countdownTimer"
   | "stopwatch"
   | "timeZoneConverter"
-  | "ean13BarcodeGenerator";
+  | "ean13BarcodeGenerator"
+  | "primeNumberChecker"
+  | "logarithmCalculator"
+  | "exponentRootCalculator"
+  | "romanNumeralConverter"
+  | "numberToWords"
+  | "timeCalculator"
+  | "expenseReportGenerator"
+  | "revenueCalculator"
+  | "colorConverter"
+  | "dpiPrintSizeCalculator";
 
 const TRAILING_SLASH_REGEX = /\/$/;
 
@@ -931,6 +941,56 @@ export const localizedRoutes: Readonly<Record<RouteKey, Readonly<Record<Supporte
     en: "/en/ean-13-barcode-generator",
     pt: "/pt/gerador-codigo-barras-ean13",
   },
+  primeNumberChecker: {
+    es: "/es/comprobador-numeros-primos",
+    en: "/en/prime-number-checker",
+    pt: "/pt/verificador-numeros-primos",
+  },
+  logarithmCalculator: {
+    es: "/es/calculadora-logaritmos",
+    en: "/en/logarithm-calculator",
+    pt: "/pt/calculadora-logaritmos",
+  },
+  exponentRootCalculator: {
+    es: "/es/calculadora-potencias-raices",
+    en: "/en/exponent-root-calculator",
+    pt: "/pt/calculadora-potencias-raizes",
+  },
+  romanNumeralConverter: {
+    es: "/es/convertidor-numeros-romanos",
+    en: "/en/roman-numeral-converter",
+    pt: "/pt/conversor-numeros-romanos",
+  },
+  numberToWords: {
+    es: "/es/numero-a-letras",
+    en: "/en/number-to-words",
+    pt: "/pt/numero-por-extenso",
+  },
+  timeCalculator: {
+    es: "/es/calculadora-de-tiempo",
+    en: "/en/time-calculator",
+    pt: "/pt/calculadora-de-tempo",
+  },
+  expenseReportGenerator: {
+    es: "/es/generador-informe-gastos",
+    en: "/en/expense-report-generator",
+    pt: "/pt/gerador-relatorio-despesas",
+  },
+  revenueCalculator: {
+    es: "/es/calculadora-de-ingresos",
+    en: "/en/revenue-calculator",
+    pt: "/pt/calculadora-de-receita",
+  },
+  colorConverter: {
+    es: "/es/convertidor-de-colores",
+    en: "/en/color-converter",
+    pt: "/pt/conversor-de-cores",
+  },
+  dpiPrintSizeCalculator: {
+    es: "/es/calculadora-dpi-tamano-impresion",
+    en: "/en/dpi-print-size-calculator",
+    pt: "/pt/calculadora-dpi-tamanho-impressao",
+  },
 };
 
 export const seoRoutes = localizedRoutes;
@@ -1084,6 +1144,16 @@ export const indexableRouteKeys: readonly RouteKey[] = [
   "stopwatch",
   "timeZoneConverter",
   "ean13BarcodeGenerator",
+  "primeNumberChecker",
+  "logarithmCalculator",
+  "exponentRootCalculator",
+  "romanNumeralConverter",
+  "numberToWords",
+  "timeCalculator",
+  "expenseReportGenerator",
+  "revenueCalculator",
+  "colorConverter",
+  "dpiPrintSizeCalculator",
   "about",
   "blog",
 ];

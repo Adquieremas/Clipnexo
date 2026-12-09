@@ -141,7 +141,17 @@ export type ToolKey =
   | "countdownTimer"
   | "stopwatch"
   | "timeZoneConverter"
-  | "ean13BarcodeGenerator";
+  | "ean13BarcodeGenerator"
+  | "primeNumberChecker"
+  | "logarithmCalculator"
+  | "exponentRootCalculator"
+  | "romanNumeralConverter"
+  | "numberToWords"
+  | "timeCalculator"
+  | "expenseReportGenerator"
+  | "revenueCalculator"
+  | "colorConverter"
+  | "dpiPrintSizeCalculator";
 
 export type ToolPageContent = {
   metaTitle: string;
@@ -1133,6 +1143,16 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "stopwatch", label: "Cronómetro" },
     { routeKey: "timeZoneConverter", label: "Convertidor de zonas horarias" },
     { routeKey: "ean13BarcodeGenerator", label: "Generador de código de barras EAN-13" },
+    { routeKey: "primeNumberChecker", label: "Comprobador de números primos" },
+    { routeKey: "logarithmCalculator", label: "Calculadora de logaritmos" },
+    { routeKey: "exponentRootCalculator", label: "Calculadora de potencias y raíces" },
+    { routeKey: "romanNumeralConverter", label: "Convertidor de números romanos" },
+    { routeKey: "numberToWords", label: "Número a letras" },
+    { routeKey: "timeCalculator", label: "Calculadora de tiempo" },
+    { routeKey: "expenseReportGenerator", label: "Generador de informe de gastos" },
+    { routeKey: "revenueCalculator", label: "Calculadora de ingresos" },
+    { routeKey: "colorConverter", label: "Convertidor de colores" },
+    { routeKey: "dpiPrintSizeCalculator", label: "Calculadora de DPI y tamaño de impresión" },
   ],
   en: [
     { routeKey: "tiktokHashtags", label: "TikTok Hashtag Generator" },
@@ -1237,6 +1257,16 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "stopwatch", label: "Stopwatch" },
     { routeKey: "timeZoneConverter", label: "Time Zone Converter" },
     { routeKey: "ean13BarcodeGenerator", label: "EAN-13 Barcode Generator" },
+    { routeKey: "primeNumberChecker", label: "Prime Number Checker" },
+    { routeKey: "logarithmCalculator", label: "Logarithm Calculator" },
+    { routeKey: "exponentRootCalculator", label: "Exponent & Root Calculator" },
+    { routeKey: "romanNumeralConverter", label: "Roman Numeral Converter" },
+    { routeKey: "numberToWords", label: "Number to Words" },
+    { routeKey: "timeCalculator", label: "Time Calculator" },
+    { routeKey: "expenseReportGenerator", label: "Expense Report Generator" },
+    { routeKey: "revenueCalculator", label: "Revenue Calculator" },
+    { routeKey: "colorConverter", label: "Color Converter" },
+    { routeKey: "dpiPrintSizeCalculator", label: "DPI & Print Size Calculator" },
   ],
   pt: [
     { routeKey: "tiktokHashtags", label: "Gerador de hashtags para TikTok" },
@@ -1341,6 +1371,16 @@ const primaryLinks: Record<SupportedLang, Array<{ routeKey: RouteKey; label: str
     { routeKey: "stopwatch", label: "Cronômetro" },
     { routeKey: "timeZoneConverter", label: "Conversor de fusos horários" },
     { routeKey: "ean13BarcodeGenerator", label: "Gerador de código de barras EAN-13" },
+    { routeKey: "primeNumberChecker", label: "Verificador de números primos" },
+    { routeKey: "logarithmCalculator", label: "Calculadora de logaritmos" },
+    { routeKey: "exponentRootCalculator", label: "Calculadora de potências e raízes" },
+    { routeKey: "romanNumeralConverter", label: "Conversor de números romanos" },
+    { routeKey: "numberToWords", label: "Número por extenso" },
+    { routeKey: "timeCalculator", label: "Calculadora de tempo" },
+    { routeKey: "expenseReportGenerator", label: "Gerador de relatório de despesas" },
+    { routeKey: "revenueCalculator", label: "Calculadora de receita" },
+    { routeKey: "colorConverter", label: "Conversor de cores" },
+    { routeKey: "dpiPrintSizeCalculator", label: "Calculadora de DPI e tamanho de impressão" },
   ],
 };
 
