@@ -543,27 +543,4 @@ export function getClusterToolKeys(clusterKey: ClusterKey): string[] {
   return clusterToolKeys[clusterKey];
 }
 
-const CLUSTER_KEYS = Object.keys(clusterToolKeys) as ClusterKey[];
-
-export function getRelatedToolKeys(toolKey: string, limit = 6): string[] {
-  const matchingClusters = CLUSTER_KEYS.filter((c) => clusterToolKeys[c].includes(toolKey));
-  if (matchingClusters.length === 0) return [];
-
-  const specific = matchingClusters.filter((c) => c !== "socialMedia");
-  const ordered = specific.length > 0 ? specific : matchingClusters;
-
-  const seen = new Set<string>([toolKey]);
-  const result: string[] = [];
-  for (const cluster of ordered) {
-    for (const key of clusterToolKeys[cluster]) {
-      if (!seen.has(key)) {
-        seen.add(key);
-        result.push(key);
-        if (result.length >= limit) return result;
-      }
-    }
-  }
-  return result;
-}
-
 export const clusterKeys: ClusterKey[] = ["tiktok", "youtube", "instagram", "facebook", "shortVideo", "socialMedia", "students"];
