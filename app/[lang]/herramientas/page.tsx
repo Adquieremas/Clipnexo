@@ -1,9 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getLocalizedRoute, normalizeLang, type RouteKey } from "@/lib/routes";
+import { getLocalizedRoute, normalizeLang, type RouteKey, type SupportedLang } from "@/lib/routes";
 import { buildSeoMetadata } from "@/lib/seo";
-import ToolIconBadge from "@/components/ToolIconBadge";
+import ToolIconBadge, { type ToolIconColor } from "@/components/ToolIconBadge";
 import { TOOL_ICON_MAP } from "@/lib/tool-icon-map";
+import { getToolPageContent, type ToolKey } from "@/lib/tools-content";
+
+const TAG_LABELS: Record<ToolIconColor, Record<SupportedLang, string>> = {
+  tiktok: { es: "TikTok", en: "TikTok", pt: "TikTok" },
+  youtube: { es: "YouTube", en: "YouTube", pt: "YouTube" },
+  instagram: { es: "Instagram", en: "Instagram", pt: "Instagram" },
+  facebook: { es: "Facebook", en: "Facebook", pt: "Facebook" },
+  shortVideo: { es: "Videos cortos", en: "Short videos", pt: "Vídeos curtos" },
+  social: { es: "General", en: "General", pt: "Geral" },
+  students: { es: "Estudiantes", en: "Students", pt: "Estudantes" },
+  resources: { es: "Recursos", en: "Resources", pt: "Recursos" },
+};
 
 type PageProps = {
   params: Promise<{
@@ -836,10 +848,15 @@ export default async function ToolsPage({ params }: PageProps) {
         <div className="tool-card-grid">
           {popularTools.map((item) => {
             const meta = TOOL_ICON_MAP[item.key as RouteKey];
+            const description = getToolPageContent(item.key as ToolKey, currentLang).lead;
             return (
               <Link key={item.key} href={getLocalizedRoute(item.key, currentLang)} className="tool-card-rich">
-                {meta && <ToolIconBadge icon={meta.icon} color={meta.color} size={48} />}
+                <div className="tool-card-rich-top">
+                  {meta && <ToolIconBadge icon={meta.icon} color={meta.color} size={56} />}
+                  {meta && <span className="tool-card-rich-tag">{TAG_LABELS[meta.color][currentLang]}</span>}
+                </div>
                 <span className="tool-card-rich-title">{item.name}</span>
+                <span className="tool-card-rich-desc">{description}</span>
                 <span className="tool-card-rich-cta">
                   {t.openTool}
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -869,10 +886,15 @@ export default async function ToolsPage({ params }: PageProps) {
             <div className="tool-card-grid">
               {cluster.items.map((item) => {
                 const meta = TOOL_ICON_MAP[item.key as RouteKey];
+                const description = getToolPageContent(item.key as ToolKey, currentLang).lead;
                 return (
                   <Link key={item.key} href={getLocalizedRoute(item.key, currentLang)} className="tool-card-rich">
-                    {meta && <ToolIconBadge icon={meta.icon} color={meta.color} size={48} />}
+                    <div className="tool-card-rich-top">
+                      {meta && <ToolIconBadge icon={meta.icon} color={meta.color} size={56} />}
+                      {meta && <span className="tool-card-rich-tag">{TAG_LABELS[meta.color][currentLang]}</span>}
+                    </div>
                     <span className="tool-card-rich-title">{item.name}</span>
+                    <span className="tool-card-rich-desc">{description}</span>
                     <span className="tool-card-rich-cta">
                       {t.openTool}
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

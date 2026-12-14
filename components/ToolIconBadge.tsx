@@ -216,9 +216,8 @@ const COLOR_HEX: Record<ToolIconColor, string> = {
 export function toolIconBadgeStyle(color: ToolIconColor): CSSProperties {
   const hex = COLOR_HEX[color];
   return {
-    background: `linear-gradient(135deg, ${hex}, ${hex}cc)`,
-    color: "#fff",
-    boxShadow: `0 6px 16px -6px ${hex}99`,
+    background: `${hex}26`,
+    color: hex,
   };
 }
 
