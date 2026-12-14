@@ -25,7 +25,6 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Tus ganchos aparecerán aquí",
     emptyText: "Escribe el tema de tu Reel para generar 15 ganchos que capten la atención.",
-    previewLabel: "Vista previa",
     fallback: "este tema",
     hooks: [
       "Lo que nadie te dice sobre {topic}...",
@@ -55,7 +54,6 @@ const copy = {
     copied: "Copied",
     emptyTitle: "Your hooks will appear here",
     emptyText: "Enter your Reel topic to generate 15 attention-grabbing hooks.",
-    previewLabel: "Preview",
     fallback: "this topic",
     hooks: [
       "What no one tells you about {topic}...",
@@ -85,7 +83,6 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Seus ganchos aparecerão aqui",
     emptyText: "Digite o tema do seu Reel para gerar 15 ganchos que chamam a atenção.",
-    previewLabel: "Visualização",
     fallback: "este tema",
     hooks: [
       "O que ninguém te conta sobre {topic}...",
@@ -125,57 +122,50 @@ export default function ReelsHookGenerator({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field" style={{ gridColumn: "span 2" }}>
-            <span>{t.topic}</span>
-            <input
-              value={topic}
-              onChange={(event) => setTopic(event.target.value)}
-              placeholder={t.topicPlaceholder}
-            />
-          </label>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field" style={{ gridColumn: "span 2" }}>
+          <span>{t.topic}</span>
+          <input
+            value={topic}
+            onChange={(event) => setTopic(event.target.value)}
+            placeholder={t.topicPlaceholder}
+          />
+        </label>
 
-          <label className="tool-field" style={{ gridColumn: "span 2" }}>
-            <span>{t.style}</span>
-            <select value={style} onChange={(event) => setStyle(event.target.value)}>
-              {styles[lang].map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-
-        <div className="tool-actions">
-          <button type="button" className="tool-button" onClick={generate}>
-            {t.generate}
-          </button>
-          <button type="button" className="tool-button-secondary" onClick={clear}>
-            {t.clear}
-          </button>
-        </div>
-      </div>
-
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
-        {results.length ? (
-          <div className="tool-results">
-            {results.map((hook, index) => (
-              <ResultCard key={index} text={hook} copyLabel={t.copy} copiedLabel={t.copied} />
+        <label className="tool-field" style={{ gridColumn: "span 2" }}>
+          <span>{t.style}</span>
+          <select value={style} onChange={(event) => setStyle(event.target.value)}>
+            {styles[lang].map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
             ))}
-          </div>
-        ) : (
-          <div className="tool-empty">
-            <strong>{t.emptyTitle}</strong>
-            <p>{t.emptyText}</p>
-          </div>
-        )}
+          </select>
+        </label>
       </div>
+
+      <div className="tool-actions">
+        <button type="button" className="tool-button" onClick={generate}>
+          {t.generate}
+        </button>
+        <button type="button" className="tool-button-secondary" onClick={clear}>
+          {t.clear}
+        </button>
+      </div>
+
+      {results.length ? (
+        <div className="tool-results">
+          {results.map((hook, index) => (
+            <ResultCard key={index} text={hook} copyLabel={t.copy} copiedLabel={t.copied} />
+          ))}
+        </div>
+      ) : (
+        <div className="tool-empty">
+          <strong>{t.emptyTitle}</strong>
+          <p>{t.emptyText}</p>
+        </div>
+      )}
     </div>
   );
 }

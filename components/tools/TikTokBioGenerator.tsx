@@ -68,7 +68,6 @@ const copy = {
     copyAll: "Copiar todo",
     emptyTitle: "Tus bios aparecerán aquí",
     emptyText: "Completa los campos y genera opciones cortas para tu perfil.",
-    previewLabel: "Vista previa",
     fallback: "tu contenido",
     connector: "en",
     bios: [
@@ -98,7 +97,6 @@ const copy = {
     copyAll: "Copy all",
     emptyTitle: "Your bios will appear here",
     emptyText: "Fill in the fields and generate short options for your profile.",
-    previewLabel: "Preview",
     fallback: "your content",
     connector: "in",
     bios: [
@@ -128,7 +126,6 @@ const copy = {
     copyAll: "Copiar tudo",
     emptyTitle: "Suas bios aparecerão aqui",
     emptyText: "Preencha os campos e gere opções curtas para seu perfil.",
-    previewLabel: "Visualização",
     fallback: "seu conteúdo",
     connector: "em",
     bios: [
@@ -177,8 +174,7 @@ export default function TikTokBioGenerator({ lang }: Props) {
   const allText = results.join("\n");
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
+    <div className="tool-card">
       <div className="tool-grid">
         <label className="tool-field">
           <span>{t.keyword}</span>
@@ -221,12 +217,7 @@ export default function TikTokBioGenerator({ lang }: Props) {
         </button>
         <CopyButton text={allText} label={t.copyAll} copiedLabel={t.copied} disabled={!results.length} />
       </div>
-      </div>
 
-      <div className="tool-preview-col">
-      <div className="tool-preview-label">
-        <span>{t.previewLabel}</span>
-      </div>
       {results.length ? (
         <div className="tool-results">
           {results.map((bio) => (
@@ -239,7 +230,6 @@ export default function TikTokBioGenerator({ lang }: Props) {
           <p>{t.emptyText}</p>
         </div>
       )}
-      </div>
     </div>
   );
 }

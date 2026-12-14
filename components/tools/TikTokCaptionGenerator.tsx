@@ -27,7 +27,6 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Tus captions aparecerán aquí",
     emptyText: "Escribe el tema del video y elige el tono para generar opciones.",
-    previewLabel: "Vista previa",
     fallback: "este video",
     yes: "Sí",
     no: "No",
@@ -54,7 +53,6 @@ const copy = {
     copied: "Copied",
     emptyTitle: "Your captions will appear here",
     emptyText: "Enter the video topic and choose a tone to generate options.",
-    previewLabel: "Preview",
     fallback: "this video",
     yes: "Yes",
     no: "No",
@@ -81,7 +79,6 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Suas legendas aparecerão aqui",
     emptyText: "Digite o tema do vídeo e escolha o tom para gerar opções.",
-    previewLabel: "Visualização",
     fallback: "este vídeo",
     yes: "Sim",
     no: "Não",
@@ -125,8 +122,7 @@ export default function TikTokCaptionGenerator({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
+    <div className="tool-card">
       <div className="tool-grid">
         <label className="tool-field">
           <span>{t.topic}</span>
@@ -168,12 +164,7 @@ export default function TikTokCaptionGenerator({ lang }: Props) {
           {t.clear}
         </button>
       </div>
-      </div>
 
-      <div className="tool-preview-col">
-      <div className="tool-preview-label">
-        <span>{t.previewLabel}</span>
-      </div>
       {results.length ? (
         <div className="tool-results">
           {results.map((caption) => (
@@ -186,7 +177,6 @@ export default function TikTokCaptionGenerator({ lang }: Props) {
           <p>{t.emptyText}</p>
         </div>
       )}
-      </div>
     </div>
   );
 }

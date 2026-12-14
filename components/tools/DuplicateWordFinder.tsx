@@ -49,7 +49,6 @@ const COPY = {
       `${phrases} ${phrases === 1 ? "frase repetida" : "frases repetidas"} · ${doubled} ${doubled === 1 ? "doblada" : "dobladas"}`,
     emptyTitle: "Tus resultados aparecerán aquí",
     emptyText: "Pega un texto para encontrar palabras o frases repetidas y dobles accidentales.",
-    previewLabel: "Vista previa",
   },
   en: {
     modeWords: "Words",
@@ -72,7 +71,6 @@ const COPY = {
       `${phrases} repeated ${phrases === 1 ? "phrase" : "phrases"} · ${doubled} doubled ${doubled === 1 ? "word" : "words"}`,
     emptyTitle: "Your results will appear here",
     emptyText: "Paste a text to find overused words or phrases and accidental doubles.",
-    previewLabel: "Preview",
   },
   pt: {
     modeWords: "Palavras",
@@ -95,7 +93,6 @@ const COPY = {
       `${phrases} ${phrases === 1 ? "frase repetida" : "frases repetidas"} · ${doubled} ${doubled === 1 ? "dobrada" : "dobradas"}`,
     emptyTitle: "Seus resultados aparecerão aqui",
     emptyText: "Cole um texto para encontrar palavras ou frases repetidas e duplicações acidentais.",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -162,108 +159,101 @@ export default function DuplicateWordFinder({ lang }: Props) {
   }, [input, mode, ignoreCommon, minLength, minWords, lang]);
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field">
-            <select value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
-              <option value="words">{t.modeWords}</option>
-              <option value="phrases">{t.modePhrases}</option>
-            </select>
-          </label>
-          <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-            <span>{t.inputLabel}</span>
-            <textarea
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder={t.inputPlaceholder}
-              className="w-full h-48 p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none resize-none"
-            />
-          </label>
-          {mode === "words" ? (
-            <>
-              <label className="tool-field tool-checkbox-field">
-                <input type="checkbox" checked={ignoreCommon} onChange={(e) => setIgnoreCommon(e.target.checked)} />
-                <span>{t.ignoreCommon}</span>
-              </label>
-              <label className="tool-field">
-                <span>{t.minLength}</span>
-                <input
-                  type="number"
-                  min={1}
-                  value={minLength}
-                  onChange={(e) => setMinLength(Math.max(1, Number(e.target.value) || 1))}
-                />
-              </label>
-            </>
-          ) : (
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field">
+          <select value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
+            <option value="words">{t.modeWords}</option>
+            <option value="phrases">{t.modePhrases}</option>
+          </select>
+        </label>
+        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+          <span>{t.inputLabel}</span>
+          <textarea
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder={t.inputPlaceholder}
+            className="w-full h-48 p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none resize-none"
+          />
+        </label>
+        {mode === "words" ? (
+          <>
+            <label className="tool-field tool-checkbox-field">
+              <input type="checkbox" checked={ignoreCommon} onChange={(e) => setIgnoreCommon(e.target.checked)} />
+              <span>{t.ignoreCommon}</span>
+            </label>
             <label className="tool-field">
-              <span>{t.minWords}</span>
+              <span>{t.minLength}</span>
               <input
                 type="number"
-                min={2}
-                value={minWords}
-                onChange={(e) => setMinWords(Math.max(2, Number(e.target.value) || 2))}
+                min={1}
+                value={minLength}
+                onChange={(e) => setMinLength(Math.max(1, Number(e.target.value) || 1))}
               />
             </label>
-          )}
-        </div>
-      </div>
-
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
-        {result ? (
-          <div className="tool-combined-results">
-            <section style={{ gridColumn: "1 / -1" }}>
-              <h3 className="m-0 mb-2 text-base font-bold text-gray-800">{t.doubledTitle}</h3>
-              {result.doubled.length > 0 ? (
-                <p style={{ margin: 0, fontSize: "14px" }}>
-                  {result.doubled.map((d) => `"${d}"`).join(", ")}
-                </p>
-              ) : (
-                <p style={{ margin: 0, fontSize: "14px", color: "var(--text-secondary)" }}>{t.doubledNone}</p>
-              )}
-            </section>
-            <section style={{ gridColumn: "1 / -1" }}>
-              <h3 className="m-0 mb-2 text-base font-bold text-gray-800">
-                {mode === "words" ? t.wordsTableTitle : t.phrasesTableTitle}
-              </h3>
-              {result.items.length > 0 ? (
-                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "14px" }}>
-                  <thead>
-                    <tr style={{ borderBottom: "1px solid var(--border)", textAlign: "left" }}>
-                      <th style={{ padding: "6px 8px" }}>{t.count}</th>
-                      <th style={{ padding: "6px 8px" }}>{mode === "words" ? t.word : t.phrase}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {result.items.map(([key, count]) => (
-                      <tr key={key} style={{ borderBottom: "1px solid var(--border)" }}>
-                        <td style={{ padding: "6px 8px" }}>{count}</td>
-                        <td style={{ padding: "6px 8px" }}>{key}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              ) : (
-                <p style={{ margin: 0, fontSize: "14px", color: "var(--text-secondary)" }}>-</p>
-              )}
-              <p style={{ margin: "10px 0 0", fontSize: "13px", color: "var(--text-secondary)" }}>
-                {mode === "words"
-                  ? t.summaryWords(result.items.length, result.doubled.length)
-                  : t.summaryPhrases(result.items.length, result.doubled.length)}
-              </p>
-            </section>
-          </div>
+          </>
         ) : (
-          <div className="tool-empty">
-            <strong>{t.emptyTitle}</strong>
-            <p>{t.emptyText}</p>
-          </div>
+          <label className="tool-field">
+            <span>{t.minWords}</span>
+            <input
+              type="number"
+              min={2}
+              value={minWords}
+              onChange={(e) => setMinWords(Math.max(2, Number(e.target.value) || 2))}
+            />
+          </label>
         )}
       </div>
+
+      {result ? (
+        <div className="tool-combined-results">
+          <section style={{ gridColumn: "1 / -1" }}>
+            <h3 className="m-0 mb-2 text-base font-bold text-gray-800">{t.doubledTitle}</h3>
+            {result.doubled.length > 0 ? (
+              <p style={{ margin: 0, fontSize: "14px" }}>
+                {result.doubled.map((d) => `"${d}"`).join(", ")}
+              </p>
+            ) : (
+              <p style={{ margin: 0, fontSize: "14px", color: "var(--text-secondary)" }}>{t.doubledNone}</p>
+            )}
+          </section>
+          <section style={{ gridColumn: "1 / -1" }}>
+            <h3 className="m-0 mb-2 text-base font-bold text-gray-800">
+              {mode === "words" ? t.wordsTableTitle : t.phrasesTableTitle}
+            </h3>
+            {result.items.length > 0 ? (
+              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "14px" }}>
+                <thead>
+                  <tr style={{ borderBottom: "1px solid var(--border)", textAlign: "left" }}>
+                    <th style={{ padding: "6px 8px" }}>{t.count}</th>
+                    <th style={{ padding: "6px 8px" }}>{mode === "words" ? t.word : t.phrase}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {result.items.map(([key, count]) => (
+                    <tr key={key} style={{ borderBottom: "1px solid var(--border)" }}>
+                      <td style={{ padding: "6px 8px" }}>{count}</td>
+                      <td style={{ padding: "6px 8px" }}>{key}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <p style={{ margin: 0, fontSize: "14px", color: "var(--text-secondary)" }}>-</p>
+            )}
+            <p style={{ margin: "10px 0 0", fontSize: "13px", color: "var(--text-secondary)" }}>
+              {mode === "words"
+                ? t.summaryWords(result.items.length, result.doubled.length)
+                : t.summaryPhrases(result.items.length, result.doubled.length)}
+            </p>
+          </section>
+        </div>
+      ) : (
+        <div className="tool-empty">
+          <strong>{t.emptyTitle}</strong>
+          <p>{t.emptyText}</p>
+        </div>
+      )}
     </div>
   );
 }

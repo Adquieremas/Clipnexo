@@ -20,7 +20,6 @@ const strings = {
     reset: "Reiniciar",
     min: "min",
     privacy: "El temporizador funciona en tu navegador. No se guardan datos.",
-    previewLabel: "Vista previa",
   },
   en: {
     work: "Work",
@@ -32,7 +31,6 @@ const strings = {
     reset: "Reset",
     min: "min",
     privacy: "The timer runs in your browser. No data is stored.",
-    previewLabel: "Preview",
   },
   pt: {
     work: "Trabalho",
@@ -44,7 +42,6 @@ const strings = {
     reset: "Reiniciar",
     min: "min",
     privacy: "O temporizador funciona no seu navegador. Nenhum dado é armazenado.",
-    previewLabel: "Visualização",
   },
 };
 
@@ -175,8 +172,7 @@ export default function PomodoroTimer({ lang }: Props) {
   const ringOffset = ringCircumference - (progress / 100) * ringCircumference;
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
+    <div className="tool-card">
       <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
         {/* Mode selector */}
         <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
@@ -233,13 +229,7 @@ export default function PomodoroTimer({ lang }: Props) {
             </div>
           ))}
         </div>
-      </div>
-      </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
         {/* Timer display */}
         <div
           style={{
@@ -418,4 +408,3 @@ export default function PomodoroTimer({ lang }: Props) {
     </div>
   );
 }
-

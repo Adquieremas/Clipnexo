@@ -35,7 +35,6 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Tus captions aparecerán aquí",
     emptyText: "Escribe el tema del post y elige las opciones para generar.",
-    previewLabel: "Vista previa",
     fallback: "este post",
     yes: "Sí",
     no: "No",
@@ -64,7 +63,6 @@ const copy = {
     copied: "Copied",
     emptyTitle: "Your captions will appear here",
     emptyText: "Enter the post topic and choose options to generate.",
-    previewLabel: "Preview",
     fallback: "this post",
     yes: "Yes",
     no: "No",
@@ -93,7 +91,6 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Suas legendas aparecerão aqui",
     emptyText: "Digite o tema do post e escolha as opções para gerar.",
-    previewLabel: "Visualização",
     fallback: "este post",
     yes: "Sim",
     no: "Não",
@@ -142,90 +139,83 @@ export default function InstagramCaptionGenerator({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field" style={{ gridColumn: "span 2" }}>
-            <span>{t.topic}</span>
-            <input
-              value={topic}
-              onChange={(event) => setTopic(event.target.value)}
-              placeholder={t.topicPlaceholder}
-            />
-          </label>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field" style={{ gridColumn: "span 2" }}>
+          <span>{t.topic}</span>
+          <input
+            value={topic}
+            onChange={(event) => setTopic(event.target.value)}
+            placeholder={t.topicPlaceholder}
+          />
+        </label>
 
-          <label className="tool-field">
-            <span>{t.tone}</span>
-            <select value={tone} onChange={(event) => setTone(event.target.value)}>
-              {tones[lang].map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="tool-field">
-            <span>{t.objective}</span>
-            <select value={objective} onChange={(event) => setObjective(event.target.value)}>
-              {objectives[lang].map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="tool-field">
-            <span>{t.includeEmojis}</span>
-            <select
-              value={includeEmojis ? "yes" : "no"}
-              onChange={(event) => setIncludeEmojis(event.target.value === "yes")}
-            >
-              <option value="yes">{t.yes}</option>
-              <option value="no">{t.no}</option>
-            </select>
-          </label>
-
-          <label className="tool-field">
-            <span>{t.includeHashtags}</span>
-            <select
-              value={includeHashtags ? "yes" : "no"}
-              onChange={(event) => setIncludeHashtags(event.target.value === "yes")}
-            >
-              <option value="yes">{t.yes}</option>
-              <option value="no">{t.no}</option>
-            </select>
-          </label>
-        </div>
-
-        <div className="tool-actions">
-          <button type="button" className="tool-button" onClick={generate}>
-            {t.generate}
-          </button>
-          <button type="button" className="tool-button-secondary" onClick={clear}>
-            {t.clear}
-          </button>
-        </div>
-      </div>
-
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
-        {results.length ? (
-          <div className="tool-results">
-            {results.map((caption, index) => (
-              <ResultCard key={index} text={caption} copyLabel={t.copy} copiedLabel={t.copied} />
+        <label className="tool-field">
+          <span>{t.tone}</span>
+          <select value={tone} onChange={(event) => setTone(event.target.value)}>
+            {tones[lang].map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
             ))}
-          </div>
-        ) : (
-          <div className="tool-empty">
-            <strong>{t.emptyTitle}</strong>
-            <p>{t.emptyText}</p>
-          </div>
-        )}
+          </select>
+        </label>
+
+        <label className="tool-field">
+          <span>{t.objective}</span>
+          <select value={objective} onChange={(event) => setObjective(event.target.value)}>
+            {objectives[lang].map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="tool-field">
+          <span>{t.includeEmojis}</span>
+          <select
+            value={includeEmojis ? "yes" : "no"}
+            onChange={(event) => setIncludeEmojis(event.target.value === "yes")}
+          >
+            <option value="yes">{t.yes}</option>
+            <option value="no">{t.no}</option>
+          </select>
+        </label>
+
+        <label className="tool-field">
+          <span>{t.includeHashtags}</span>
+          <select
+            value={includeHashtags ? "yes" : "no"}
+            onChange={(event) => setIncludeHashtags(event.target.value === "yes")}
+          >
+            <option value="yes">{t.yes}</option>
+            <option value="no">{t.no}</option>
+          </select>
+        </label>
       </div>
+
+      <div className="tool-actions">
+        <button type="button" className="tool-button" onClick={generate}>
+          {t.generate}
+        </button>
+        <button type="button" className="tool-button-secondary" onClick={clear}>
+          {t.clear}
+        </button>
+      </div>
+
+      {results.length ? (
+        <div className="tool-results">
+          {results.map((caption, index) => (
+            <ResultCard key={index} text={caption} copyLabel={t.copy} copiedLabel={t.copied} />
+          ))}
+        </div>
+      ) : (
+        <div className="tool-empty">
+          <strong>{t.emptyTitle}</strong>
+          <p>{t.emptyText}</p>
+        </div>
+      )}
     </div>
   );
 }

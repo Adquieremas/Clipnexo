@@ -16,7 +16,6 @@ const COPY = {
     copy: "Copiar",
     copied: "Copiado",
     invalid: "Escribe un número entero entre 1 y 3999, o un número romano válido.",
-    previewLabel: "Vista previa",
   },
   en: {
     inputLabel: "Arabic number or Roman numeral",
@@ -25,7 +24,6 @@ const COPY = {
     copy: "Copy",
     copied: "Copied",
     invalid: "Type a whole number between 1 and 3999, or a valid Roman numeral.",
-    previewLabel: "Preview",
   },
   pt: {
     inputLabel: "Número arábico ou número romano",
@@ -34,7 +32,6 @@ const COPY = {
     copy: "Copiar",
     copied: "Copiado",
     invalid: "Digite um número inteiro entre 1 e 3999, ou um número romano válido.",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -93,34 +90,27 @@ export default function RomanNumeralConverter({ lang }: Props) {
   }, [input]);
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-            <span>{t.inputLabel}</span>
-            <input type="text" value={input} onChange={(e) => setInput(e.target.value)} placeholder={t.placeholder} />
-          </label>
-        </div>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+          <span>{t.inputLabel}</span>
+          <input type="text" value={input} onChange={(e) => setInput(e.target.value)} placeholder={t.placeholder} />
+        </label>
       </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
+      {result ? (
+        <div className="tool-combined-results">
+          <section>
+            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{result}</h3>
+            <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.resultLabel}</p>
+            <CopyButton text={result} label={t.copy} copiedLabel={t.copied} />
+          </section>
         </div>
-        {result ? (
-          <div className="tool-combined-results">
-            <section>
-              <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{result}</h3>
-              <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.resultLabel}</p>
-              <CopyButton text={result} label={t.copy} copiedLabel={t.copied} />
-            </section>
-          </div>
-        ) : (
-          <div className="tool-empty">
-            <strong>{t.invalid}</strong>
-          </div>
-        )}
-      </div>
+      ) : (
+        <div className="tool-empty">
+          <strong>{t.invalid}</strong>
+        </div>
+      )}
     </div>
   );
 }

@@ -56,7 +56,6 @@ const COPY = {
     emptyText: "Escribe o pega un texto para ver el conteo de palabras, tiempo de lectura y más.",
     sec: "seg",
     min: "min",
-    previewLabel: "Vista previa",
   },
   en: {
     inputLabel: "Your text",
@@ -86,7 +85,6 @@ const COPY = {
     emptyText: "Type or paste a text to see word count, reading time and more.",
     sec: "sec",
     min: "min",
-    previewLabel: "Preview",
   },
   pt: {
     inputLabel: "Seu texto",
@@ -116,7 +114,6 @@ const COPY = {
     emptyText: "Digite ou cole um texto para ver a contagem de palavras, tempo de leitura e mais.",
     sec: "seg",
     min: "min",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -200,34 +197,28 @@ export default function TextAnalyzer({ lang }: Props) {
   }, [input, wpm, lang]);
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-            <span>{t.inputLabel}</span>
-            <textarea
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder={t.inputPlaceholder}
-              className="w-full h-48 p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none resize-none"
-            />
-          </label>
-          <label className="tool-field">
-            <span>{t.speedLabel}</span>
-            <input
-              type="number"
-              min={1}
-              value={wpm}
-              onChange={(e) => setWpm(Math.max(1, Number(e.target.value) || 1))}
-            />
-          </label>
-        </div>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+          <span>{t.inputLabel}</span>
+          <textarea
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder={t.inputPlaceholder}
+            className="w-full h-48 p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none resize-none"
+          />
+        </label>
+        <label className="tool-field">
+          <span>{t.speedLabel}</span>
+          <input
+            type="number"
+            min={1}
+            value={wpm}
+            onChange={(e) => setWpm(Math.max(1, Number(e.target.value) || 1))}
+          />
+        </label>
       </div>
 
-      <div className="tool-preview-col">
-      <div className="tool-preview-label">
-        <span>{t.previewLabel}</span>
-      </div>
       {stats ? (
         <div className="tool-combined-results">
           <section>
@@ -301,7 +292,6 @@ export default function TextAnalyzer({ lang }: Props) {
           <p>{t.emptyText}</p>
         </div>
       )}
-      </div>
     </div>
   );
 }

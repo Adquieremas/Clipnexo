@@ -16,7 +16,6 @@ const COPY = {
     seconds: "Segundos",
     started: "¡El evento ya comenzó!",
     invalid: "Elige una fecha y hora para iniciar la cuenta regresiva.",
-    previewLabel: "Vista previa",
   },
   en: {
     targetLabel: "Event date and time",
@@ -26,7 +25,6 @@ const COPY = {
     seconds: "Seconds",
     started: "The event has started!",
     invalid: "Pick a date and time to start the countdown.",
-    previewLabel: "Preview",
   },
   pt: {
     targetLabel: "Data e hora do evento",
@@ -36,7 +34,6 @@ const COPY = {
     seconds: "Segundos",
     started: "O evento já começou!",
     invalid: "Escolha uma data e hora para iniciar a contagem regressiva.",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -70,50 +67,43 @@ export default function CountdownTimer({ lang }: Props) {
   }, [target, now]);
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-            <span>{t.targetLabel}</span>
-            <input type="datetime-local" value={target} onChange={(e) => setTarget(e.target.value)} />
-          </label>
-        </div>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+          <span>{t.targetLabel}</span>
+          <input type="datetime-local" value={target} onChange={(e) => setTarget(e.target.value)} />
+        </label>
       </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
+      {remaining && !remaining.finished ? (
+        <div className="tool-combined-results">
+          <section style={{ textAlign: "center" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "12px" }}>
+              {[
+                { value: remaining.days, label: t.days },
+                { value: remaining.hours, label: t.hours },
+                { value: remaining.minutes, label: t.minutes },
+                { value: remaining.seconds, label: t.seconds },
+              ].map((item) => (
+                <div key={item.label} style={{ padding: "14px", backgroundColor: "var(--surface)", borderRadius: "10px", border: "1px solid var(--border)" }}>
+                  <strong style={{ fontSize: "28px", display: "block" }}>{pad(item.value)}</strong>
+                  <span style={{ fontSize: "12px", color: "var(--text-secondary)" }}>{item.label}</span>
+                </div>
+              ))}
+            </div>
+          </section>
         </div>
-        {remaining && !remaining.finished ? (
-          <div className="tool-combined-results">
-            <section style={{ textAlign: "center" }}>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "12px" }}>
-                {[
-                  { value: remaining.days, label: t.days },
-                  { value: remaining.hours, label: t.hours },
-                  { value: remaining.minutes, label: t.minutes },
-                  { value: remaining.seconds, label: t.seconds },
-                ].map((item) => (
-                  <div key={item.label} style={{ padding: "14px", backgroundColor: "var(--surface)", borderRadius: "10px", border: "1px solid var(--border)" }}>
-                    <strong style={{ fontSize: "28px", display: "block" }}>{pad(item.value)}</strong>
-                    <span style={{ fontSize: "12px", color: "var(--text-secondary)" }}>{item.label}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
-          </div>
-        ) : remaining && remaining.finished ? (
-          <div className="tool-combined-results">
-            <section style={{ textAlign: "center" }}>
-              <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">🎉 {t.started}</h3>
-            </section>
-          </div>
-        ) : (
-          <div className="tool-empty">
-            <strong>{t.invalid}</strong>
-          </div>
-        )}
-      </div>
+      ) : remaining && remaining.finished ? (
+        <div className="tool-combined-results">
+          <section style={{ textAlign: "center" }}>
+            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">🎉 {t.started}</h3>
+          </section>
+        </div>
+      ) : (
+        <div className="tool-empty">
+          <strong>{t.invalid}</strong>
+        </div>
+      )}
     </div>
   );
 }

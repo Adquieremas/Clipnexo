@@ -17,7 +17,6 @@ const COPY = {
     nextPrimeLabel: "Primo siguiente",
     none: "No hay",
     invalid: "Escribe un número entero mayor que 1.",
-    previewLabel: "Vista previa",
   },
   en: {
     numberLabel: "Number",
@@ -28,7 +27,6 @@ const COPY = {
     nextPrimeLabel: "Next prime",
     none: "None",
     invalid: "Type a whole number greater than 1.",
-    previewLabel: "Preview",
   },
   pt: {
     numberLabel: "Número",
@@ -39,7 +37,6 @@ const COPY = {
     nextPrimeLabel: "Primo seguinte",
     none: "Nenhum",
     invalid: "Digite um número inteiro maior que 1.",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -100,43 +97,36 @@ export default function PrimeNumberChecker({ lang }: Props) {
   }, [input]);
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field">
-            <span>{t.numberLabel}</span>
-            <input type="number" value={input} onChange={(e) => setInput(e.target.value)} min={2} />
-          </label>
-        </div>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field">
+          <span>{t.numberLabel}</span>
+          <input type="number" value={input} onChange={(e) => setInput(e.target.value)} min={2} />
+        </label>
       </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
+      {result ? (
+        <div className="tool-combined-results">
+          <section>
+            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">
+              {result.prime ? t.isPrime : t.isComposite}
+            </h3>
+            <p style={{ margin: "8px 0 0" }}>
+              <strong>{t.factorsLabel}:</strong> {result.factors.join(" × ")}
+            </p>
+            <p style={{ margin: "4px 0 0" }}>
+              <strong>{t.prevPrimeLabel}:</strong> {result.prev ?? t.none}
+            </p>
+            <p style={{ margin: "4px 0 0" }}>
+              <strong>{t.nextPrimeLabel}:</strong> {result.next}
+            </p>
+          </section>
         </div>
-        {result ? (
-          <div className="tool-combined-results">
-            <section>
-              <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">
-                {result.prime ? t.isPrime : t.isComposite}
-              </h3>
-              <p style={{ margin: "8px 0 0" }}>
-                <strong>{t.factorsLabel}:</strong> {result.factors.join(" × ")}
-              </p>
-              <p style={{ margin: "4px 0 0" }}>
-                <strong>{t.prevPrimeLabel}:</strong> {result.prev ?? t.none}
-              </p>
-              <p style={{ margin: "4px 0 0" }}>
-                <strong>{t.nextPrimeLabel}:</strong> {result.next}
-              </p>
-            </section>
-          </div>
-        ) : (
-          <div className="tool-empty">
-            <strong>{t.invalid}</strong>
-          </div>
-        )}
-      </div>
+      ) : (
+        <div className="tool-empty">
+          <strong>{t.invalid}</strong>
+        </div>
+      )}
     </div>
   );
 }

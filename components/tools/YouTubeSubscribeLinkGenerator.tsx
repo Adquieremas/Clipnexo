@@ -19,7 +19,6 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Tu enlace aparecerá aquí",
     emptyText: "Pega la URL de tu canal para generar un enlace que solicite suscripción automática.",
-    previewLabel: "Vista previa",
   },
   en: {
     url: "YouTube Channel URL",
@@ -31,7 +30,6 @@ const copy = {
     copied: "Copied",
     emptyTitle: "Your link will appear here",
     emptyText: "Paste your channel URL to generate a link that prompts for automatic subscription.",
-    previewLabel: "Preview",
   },
   pt: {
     url: "URL do canal do YouTube",
@@ -43,7 +41,6 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Seu link aparecerá aqui",
     emptyText: "Cole a URL do seu canal para gerar um link que solicita inscrição automática.",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -64,53 +61,46 @@ export default function YouTubeSubscribeLinkGenerator({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field">
-            <span>{t.url}</span>
-            <input
-              type="text"
-              value={url}
-              onChange={(e) => setUrl(e.target.value)}
-              placeholder={t.urlPlaceholder}
-            />
-          </label>
-        </div>
-
-        <div className="tool-actions">
-          <button type="button" className="tool-button" onClick={handleGenerate}>
-            {t.generate}
-          </button>
-          <button type="button" className="tool-button-secondary" onClick={handleClear}>
-            {t.clear}
-          </button>
-        </div>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field">
+          <span>{t.url}</span>
+          <input
+            type="text"
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            placeholder={t.urlPlaceholder}
+          />
+        </label>
       </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
-        {link ? (
-          <div className="tool-combined-results">
-            <section>
-              <div className="flex justify-between items-center mb-2">
-                <h3 className="m-0 text-xl font-bold text-gray-800">{t.resultsHeading}</h3>
-                <CopyButton text={link} label={t.copy} copiedLabel={t.copied} />
-              </div>
-              <div className="truncate font-mono text-sm bg-gray-50 p-4 rounded-xl border border-gray-200 text-gray-700">
-                {link}
-              </div>
-            </section>
-          </div>
-        ) : (
-          <div className="tool-empty">
-            <strong>{t.emptyTitle}</strong>
-            <p>{t.emptyText}</p>
-          </div>
-        )}
+      <div className="tool-actions">
+        <button type="button" className="tool-button" onClick={handleGenerate}>
+          {t.generate}
+        </button>
+        <button type="button" className="tool-button-secondary" onClick={handleClear}>
+          {t.clear}
+        </button>
       </div>
+
+      {link ? (
+        <div className="tool-combined-results">
+          <section>
+            <div className="flex justify-between items-center mb-2">
+              <h3 className="m-0 text-xl font-bold text-gray-800">{t.resultsHeading}</h3>
+              <CopyButton text={link} label={t.copy} copiedLabel={t.copied} />
+            </div>
+            <div className="truncate font-mono text-sm bg-gray-50 p-4 rounded-xl border border-gray-200 text-gray-700">
+              {link}
+            </div>
+          </section>
+        </div>
+      ) : (
+        <div className="tool-empty">
+          <strong>{t.emptyTitle}</strong>
+          <p>{t.emptyText}</p>
+        </div>
+      )}
     </div>
   );
 }

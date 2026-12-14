@@ -21,7 +21,6 @@ const copy = {
     },
     emptyTitle: "Tus miniaturas aparecerán aquí",
     emptyText: "Pega la URL del video para extraer las miniaturas en diferentes calidades.",
-    previewLabel: "Vista previa",
   },
   en: {
     url: "YouTube Video URL",
@@ -36,7 +35,6 @@ const copy = {
     },
     emptyTitle: "Your thumbnails will appear here",
     emptyText: "Paste the video URL to extract thumbnails in different qualities.",
-    previewLabel: "Preview",
   },
   pt: {
     url: "URL do vídeo do YouTube",
@@ -51,7 +49,6 @@ const copy = {
     },
     emptyTitle: "Suas miniaturas aparecerão aqui",
     emptyText: "Cole a URL do vídeo para extrair as miniaturas em diferentes qualidades.",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -72,38 +69,32 @@ export default function YouTubeThumbnailDownloader({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field">
-            <span>{t.url}</span>
-            <input
-              type="text"
-              value={url}
-              onChange={(e) => setUrl(e.target.value)}
-              placeholder={t.urlPlaceholder}
-            />
-          </label>
-        </div>
-
-        <div className="tool-actions">
-          <button type="button" className="tool-button" onClick={handleExtract}>
-            {t.generate}
-          </button>
-          <button type="button" className="tool-button-secondary" onClick={handleClear}>
-            {t.clear}
-          </button>
-        </div>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field">
+          <span>{t.url}</span>
+          <input
+            type="text"
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            placeholder={t.urlPlaceholder}
+          />
+        </label>
       </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
+      <div className="tool-actions">
+        <button type="button" className="tool-button" onClick={handleExtract}>
+          {t.generate}
+        </button>
+        <button type="button" className="tool-button-secondary" onClick={handleClear}>
+          {t.clear}
+        </button>
+      </div>
+
       {videoId ? (
         <div className="tool-combined-results">
           <h3 className="mb-4 text-xl font-bold text-gray-800">{t.resultsHeading}</h3>
-          <div className="grid grid-cols-1 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="tool-result-card text-center flex flex-col items-center">
               <span className="font-bold text-gray-700 mb-2 uppercase tracking-wide">
                 {t.quality.max}
@@ -150,7 +141,6 @@ export default function YouTubeThumbnailDownloader({ lang }: Props) {
           <p>{t.emptyText}</p>
         </div>
       )}
-      </div>
     </div>
   );
 }

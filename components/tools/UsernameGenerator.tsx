@@ -28,8 +28,6 @@ const strings = {
     allCopied: "Todos copiados",
     noKeyword: "Ingresa una palabra clave para generar nombres de usuario.",
     privacy: "La generación se realiza en tu navegador. No se guardan datos.",
-    previewLabel: "Vista previa",
-    emptyTitle: "Tus nombres de usuario aparecerán aquí",
   },
   en: {
     keywordLabel: "Keyword or name",
@@ -49,8 +47,6 @@ const strings = {
     allCopied: "All copied",
     noKeyword: "Enter a keyword to generate usernames.",
     privacy: "Generation is done in your browser. No data is stored.",
-    previewLabel: "Preview",
-    emptyTitle: "Your usernames will appear here",
   },
   pt: {
     keywordLabel: "Palavra-chave ou nome",
@@ -70,8 +66,6 @@ const strings = {
     allCopied: "Todos copiados",
     noKeyword: "Insira uma palavra-chave para gerar nomes de usuário.",
     privacy: "A geração é feita no seu navegador. Nenhum dado é armazenado.",
-    previewLabel: "Visualização",
-    emptyTitle: "Seus nomes de usuário aparecerão aqui",
   },
 };
 
@@ -264,8 +258,8 @@ export default function UsernameGenerator({ lang }: Props) {
   ];
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
+    <div className="tool-card">
+      <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
         {/* Keyword input */}
         <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
           <label
@@ -400,27 +394,8 @@ export default function UsernameGenerator({ lang }: Props) {
           </div>
         )}
 
-        {/* Privacy notice */}
-        <div
-          style={{
-            padding: "12px 16px",
-            borderRadius: "8px",
-            backgroundColor: "var(--surface)",
-            border: "1px solid var(--border)",
-            fontSize: "13px",
-            color: "var(--text-secondary)",
-            lineHeight: "1.5",
-          }}
-        >
-          {t.privacy}
-        </div>
-      </div>
-
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
-        {usernames.length > 0 ? (
+        {/* Username grid */}
+        {usernames.length > 0 && (
           <div
             style={{
               display: "grid",
@@ -476,11 +451,22 @@ export default function UsernameGenerator({ lang }: Props) {
               </div>
             ))}
           </div>
-        ) : (
-          <div className="tool-empty">
-            <strong>{t.emptyTitle}</strong>
-          </div>
         )}
+
+        {/* Privacy notice */}
+        <div
+          style={{
+            padding: "12px 16px",
+            borderRadius: "8px",
+            backgroundColor: "var(--surface)",
+            border: "1px solid var(--border)",
+            fontSize: "13px",
+            color: "var(--text-secondary)",
+            lineHeight: "1.5",
+          }}
+        >
+          {t.privacy}
+        </div>
       </div>
     </div>
   );

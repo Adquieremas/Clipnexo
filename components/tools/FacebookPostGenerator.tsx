@@ -33,7 +33,6 @@ const copy = {
     emptyTitle: "Tus posts aparecerán aquí",
     emptyText: "Escribe el tema de tu publicación para generar 8 opciones ideales para Facebook.",
     fallback: "este tema",
-    previewLabel: "Vista previa",
     posts: [
       "¿Sabías que {topic} puede cambiar tu forma de ver las cosas? Aquí te cuento por qué. 👇",
       "Si estás buscando mejorar en {topic}, este post es para ti. No te pierdas estos consejos.",
@@ -57,7 +56,6 @@ const copy = {
     emptyTitle: "Your posts will appear here",
     emptyText: "Enter your post topic to generate 8 ideal options for Facebook.",
     fallback: "this topic",
-    previewLabel: "Preview",
     posts: [
       "Did you know that {topic} can change the way you see things? Here is why. 👇",
       "If you're looking to improve in {topic}, this post is for you. Don't miss these tips.",
@@ -81,7 +79,6 @@ const copy = {
     emptyTitle: "Seus posts aparecerão aqui",
     emptyText: "Digite o tema da sua publicação para gerar 8 opções ideais para o Facebook.",
     fallback: "este tema",
-    previewLabel: "Visualização",
     posts: [
       "Você sabia que {topic} pode mudar sua forma de ver as coisas? Aqui eu te conto o porquê. 👇",
       "Se você está buscando melhorar em {topic}, este post é para você. Não perca estas dicas.",
@@ -115,68 +112,61 @@ export default function FacebookPostGenerator({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field" style={{ gridColumn: "span 2" }}>
-            <span>{t.topic}</span>
-            <input
-              value={topic}
-              onChange={(event) => setTopic(event.target.value)}
-              placeholder={t.topicPlaceholder}
-            />
-          </label>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field" style={{ gridColumn: "span 2" }}>
+          <span>{t.topic}</span>
+          <input
+            value={topic}
+            onChange={(event) => setTopic(event.target.value)}
+            placeholder={t.topicPlaceholder}
+          />
+        </label>
 
-          <label className="tool-field">
-            <span>{t.tone}</span>
-            <select value={tone} onChange={(event) => setTone(event.target.value)}>
-              {tones[lang].map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="tool-field">
-            <span>{t.objective}</span>
-            <select value={objective} onChange={(event) => setObjective(event.target.value)}>
-              {objectives[lang].map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-
-        <div className="tool-actions">
-          <button type="button" className="tool-button" onClick={generate}>
-            {t.generate}
-          </button>
-          <button type="button" className="tool-button-secondary" onClick={clear}>
-            {t.clear}
-          </button>
-        </div>
-      </div>
-
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
-        {results.length ? (
-          <div className="tool-results">
-            {results.map((post, index) => (
-              <ResultCard key={index} text={post} copyLabel={t.copy} copiedLabel={t.copied} />
+        <label className="tool-field">
+          <span>{t.tone}</span>
+          <select value={tone} onChange={(event) => setTone(event.target.value)}>
+            {tones[lang].map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
             ))}
-          </div>
-        ) : (
-          <div className="tool-empty">
-            <strong>{t.emptyTitle}</strong>
-            <p>{t.emptyText}</p>
-          </div>
-        )}
+          </select>
+        </label>
+
+        <label className="tool-field">
+          <span>{t.objective}</span>
+          <select value={objective} onChange={(event) => setObjective(event.target.value)}>
+            {objectives[lang].map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
+
+      <div className="tool-actions">
+        <button type="button" className="tool-button" onClick={generate}>
+          {t.generate}
+        </button>
+        <button type="button" className="tool-button-secondary" onClick={clear}>
+          {t.clear}
+        </button>
+      </div>
+
+      {results.length ? (
+        <div className="tool-results">
+          {results.map((post, index) => (
+            <ResultCard key={index} text={post} copyLabel={t.copy} copiedLabel={t.copied} />
+          ))}
+        </div>
+      ) : (
+        <div className="tool-empty">
+          <strong>{t.emptyTitle}</strong>
+          <p>{t.emptyText}</p>
+        </div>
+      )}
     </div>
   );
 }

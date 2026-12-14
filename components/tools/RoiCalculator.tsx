@@ -16,7 +16,6 @@ const COPY = {
     profitResult: "Ganancia neta",
     annualizedResult: "ROI anualizado",
     invalid: "Introduce un monto invertido y un valor final válidos.",
-    previewLabel: "Vista previa",
   },
   en: {
     investmentLabel: "Amount invested",
@@ -26,7 +25,6 @@ const COPY = {
     profitResult: "Net profit",
     annualizedResult: "Annualized ROI",
     invalid: "Enter a valid invested amount and final value.",
-    previewLabel: "Preview",
   },
   pt: {
     investmentLabel: "Valor investido",
@@ -36,7 +34,6 @@ const COPY = {
     profitResult: "Lucro líquido",
     annualizedResult: "ROI anualizado",
     invalid: "Informe um valor investido e um valor final válidos.",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -66,49 +63,42 @@ export default function RoiCalculator({ lang }: Props) {
   }, [investment, finalValue, years]);
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field">
-            <span>{t.investmentLabel}</span>
-            <input type="number" value={investment} onChange={(e) => setInvestment(e.target.value)} />
-          </label>
-          <label className="tool-field">
-            <span>{t.finalValueLabel}</span>
-            <input type="number" value={finalValue} onChange={(e) => setFinalValue(e.target.value)} />
-          </label>
-          <label className="tool-field">
-            <span>{t.yearsLabel}</span>
-            <input type="number" value={years} onChange={(e) => setYears(e.target.value)} />
-          </label>
-        </div>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field">
+          <span>{t.investmentLabel}</span>
+          <input type="number" value={investment} onChange={(e) => setInvestment(e.target.value)} />
+        </label>
+        <label className="tool-field">
+          <span>{t.finalValueLabel}</span>
+          <input type="number" value={finalValue} onChange={(e) => setFinalValue(e.target.value)} />
+        </label>
+        <label className="tool-field">
+          <span>{t.yearsLabel}</span>
+          <input type="number" value={years} onChange={(e) => setYears(e.target.value)} />
+        </label>
       </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
-        {result ? (
-          <div className="tool-combined-results">
-            <section>
-              <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmt(result.roi)}%</h3>
-              <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.roiResult}</p>
-              <p style={{ margin: 0 }}>
-                <strong>{t.profitResult}:</strong> {fmt(result.profit)}
+      {result ? (
+        <div className="tool-combined-results">
+          <section>
+            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmt(result.roi)}%</h3>
+            <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.roiResult}</p>
+            <p style={{ margin: 0 }}>
+              <strong>{t.profitResult}:</strong> {fmt(result.profit)}
+            </p>
+            {result.annualized !== null && (
+              <p style={{ margin: "4px 0 0" }}>
+                <strong>{t.annualizedResult}:</strong> {fmt(result.annualized)}%
               </p>
-              {result.annualized !== null && (
-                <p style={{ margin: "4px 0 0" }}>
-                  <strong>{t.annualizedResult}:</strong> {fmt(result.annualized)}%
-                </p>
-              )}
-            </section>
-          </div>
-        ) : (
-          <div className="tool-empty">
-            <strong>{t.invalid}</strong>
-          </div>
-        )}
-      </div>
+            )}
+          </section>
+        </div>
+      ) : (
+        <div className="tool-empty">
+          <strong>{t.invalid}</strong>
+        </div>
+      )}
     </div>
   );
 }

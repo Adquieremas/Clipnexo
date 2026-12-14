@@ -34,8 +34,7 @@ const copy = {
       Facebook: "Límite: 63,206 caracteres.",
       "Twitter/X": "Límite: 280 caracteres (Gratis).",
       LinkedIn: "Límite: 3,000 caracteres.",
-    },
-    previewLabel: "Vista previa",
+    }
   },
   en: {
     title: "Character Counter",
@@ -59,8 +58,7 @@ const copy = {
       Facebook: "Limit: 63,206 characters.",
       "Twitter/X": "Limit: 280 characters (Free).",
       LinkedIn: "Limit: 3,000 characters.",
-    },
-    previewLabel: "Preview",
+    }
   },
   pt: {
     title: "Contador de caracteres",
@@ -84,8 +82,7 @@ const copy = {
       Facebook: "Limite: 63.206 caracteres.",
       "Twitter/X": "Limite: 280 caracteres (Grátis).",
       LinkedIn: "Limite: 3.000 caracteres.",
-    },
-    previewLabel: "Visualização",
+    }
   },
 } as const;
 
@@ -106,8 +103,8 @@ export default function SocialCharacterCounter({ lang }: Props) {
   }, [text]);
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
+    <div className="tool-card">
+      <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
         <div className="tool-grid">
            <label className="tool-field" style={{ gridColumn: "span 2" }}>
              <span>{t.platform}</span>
@@ -136,18 +133,6 @@ export default function SocialCharacterCounter({ lang }: Props) {
           onChange={(e) => setText(e.target.value)}
         />
 
-        <div className="tool-actions">
-           <CopyButton text={text} label={t.copy} copiedLabel={t.copied} />
-           <button type="button" className="tool-button-secondary" onClick={() => setText("")}>
-             {t.clear}
-           </button>
-        </div>
-      </div>
-
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))", gap: "12px" }}>
            {[
              { label: t.characters, value: stats.characters },
@@ -168,6 +153,13 @@ export default function SocialCharacterCounter({ lang }: Props) {
         <div style={{ padding: "16px", backgroundColor: "var(--surface)", borderRadius: "12px", border: "1px solid var(--border)" }}>
            <strong style={{ color: "var(--text-primary)", fontSize: "14px" }}>{t.recommendation.replace("{platform}", platform)}</strong>
            <p style={{ margin: "4px 0 0", color: "var(--text-secondary)", fontSize: "15px" }}>{t.limits[platform]}</p>
+        </div>
+
+        <div className="tool-actions">
+           <CopyButton text={text} label={t.copy} copiedLabel={t.copied} />
+           <button type="button" className="tool-button-secondary" onClick={() => setText("")}>
+             {t.clear}
+           </button>
         </div>
       </div>
     </div>

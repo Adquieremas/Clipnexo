@@ -18,7 +18,6 @@ const COPY = {
     centavo: "centavo",
     centavos: "centavos",
     con: "con",
-    previewLabel: "Vista previa",
   },
   en: {
     numberLabel: "Amount",
@@ -29,7 +28,6 @@ const COPY = {
     centavo: "cent",
     centavos: "cents",
     con: "and",
-    previewLabel: "Preview",
   },
   pt: {
     numberLabel: "Quantia",
@@ -40,7 +38,6 @@ const COPY = {
     centavo: "centavo",
     centavos: "centavos",
     con: "e",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -206,36 +203,29 @@ export default function NumberToWords({ lang }: Props) {
   }, [input, lang, t.centavo, t.centavos, t.con]);
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-            <span>{t.numberLabel}</span>
-            <input type="text" value={input} onChange={(e) => setInput(e.target.value)} inputMode="decimal" />
-          </label>
-        </div>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+          <span>{t.numberLabel}</span>
+          <input type="text" value={input} onChange={(e) => setInput(e.target.value)} inputMode="decimal" />
+        </label>
       </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
+      {result ? (
+        <div className="tool-combined-results">
+          <section>
+            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800" style={{ fontSize: "22px", lineHeight: 1.4 }}>
+              {result}
+            </h3>
+            <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.resultLabel}</p>
+            <CopyButton text={result} label={t.copy} copiedLabel={t.copied} />
+          </section>
         </div>
-        {result ? (
-          <div className="tool-combined-results">
-            <section>
-              <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800" style={{ fontSize: "22px", lineHeight: 1.4 }}>
-                {result}
-              </h3>
-              <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.resultLabel}</p>
-              <CopyButton text={result} label={t.copy} copiedLabel={t.copied} />
-            </section>
-          </div>
-        ) : (
-          <div className="tool-empty">
-            <strong>{t.invalid}</strong>
-          </div>
-        )}
-      </div>
+      ) : (
+        <div className="tool-empty">
+          <strong>{t.invalid}</strong>
+        </div>
+      )}
     </div>
   );
 }

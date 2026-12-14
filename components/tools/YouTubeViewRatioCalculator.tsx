@@ -16,7 +16,6 @@ const copy: Record<string, {
   status: { low: string; neutral: string; good: string; high: string };
   description: string;
   goodRange: string;
-  previewLabel: string;
 }> = {
   es: {
     views: "Vistas promedio por video",
@@ -27,7 +26,6 @@ const copy: Record<string, {
     status: { low: "Bajo", neutral: "Aceptable", good: "Bueno", high: "Excelente" },
     description: "Una proporción alta indica que tu audiencia es leal y tus videos llegan bien.",
     goodRange: "> 15% es bueno, > 30% es excelente",
-    previewLabel: "Vista previa",
   },
   en: {
     views: "Average views per video",
@@ -38,7 +36,6 @@ const copy: Record<string, {
     status: { low: "Low", neutral: "Fair", good: "Good", high: "Excellent" },
     description: "A high ratio means your audience is loyal and your videos reach well.",
     goodRange: "> 15% is good, > 30% is excellent",
-    previewLabel: "Preview",
   },
   pt: {
     views: "Visualizações médias por vídeo",
@@ -49,7 +46,6 @@ const copy: Record<string, {
     status: { low: "Baixo", neutral: "Aceitável", good: "Bom", high: "Excelente" },
     description: "Uma proporção alta indica que sua audiência é leal e seus vídeos alcançam bem.",
     goodRange: "> 15% é bom, > 30% é excelente",
-    previewLabel: "Visualização",
   },
 };
 
@@ -76,38 +72,33 @@ export default function YouTubeViewRatioCalculator({ lang }: Props) {
   const fillPercent = Math.min((ratio / 50) * 100, 100);
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid two">
-          <label className="tool-field">
-            <span>{t.views}</span>
-            <input
-              type="text"
-              inputMode="numeric"
-              value={views}
-              onChange={(e) => setViews(e.target.value)}
-              placeholder="5,000"
-            />
-          </label>
-          <label className="tool-field">
-            <span>{t.subs}</span>
-            <input
-              type="text"
-              inputMode="numeric"
-              value={subs}
-              onChange={(e) => setSubs(e.target.value)}
-              placeholder="50,000"
-            />
-          </label>
-        </div>
+    <div className="tool-card">
+      <div className="tool-grid two">
+        <label className="tool-field">
+          <span>{t.views}</span>
+          <input
+            type="text"
+            inputMode="numeric"
+            value={views}
+            onChange={(e) => setViews(e.target.value)}
+            placeholder="5,000"
+          />
+        </label>
+        <label className="tool-field">
+          <span>{t.subs}</span>
+          <input
+            type="text"
+            inputMode="numeric"
+            value={subs}
+            onChange={(e) => setSubs(e.target.value)}
+            placeholder="50,000"
+          />
+        </label>
       </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
-        <div
+      <div
         style={{
+          marginTop: 24,
           background: "var(--accent)",
           borderRadius: 18,
           padding: 32,
@@ -255,7 +246,6 @@ export default function YouTubeViewRatioCalculator({ lang }: Props) {
         >
           {t.footer}
         </p>
-        </div>
       </div>
     </div>
   );

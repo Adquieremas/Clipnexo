@@ -152,7 +152,6 @@ const COPY = {
     copied: "Copiado",
     refTitle: (unitLabel: string) => `1 ${unitLabel} equivale a`,
     footer: "Todo se calcula en tu navegador. Nada se sube a ningún servidor.",
-    previewLabel: "Vista previa",
   },
   en: {
     categoryLabel: "Category",
@@ -166,7 +165,6 @@ const COPY = {
     copied: "Copied",
     refTitle: (unitLabel: string) => `1 ${unitLabel} equals`,
     footer: "Everything is calculated in your browser. Nothing is ever uploaded to any server.",
-    previewLabel: "Preview",
   },
   pt: {
     categoryLabel: "Categoria",
@@ -180,7 +178,6 @@ const COPY = {
     copied: "Copiado",
     refTitle: (unitLabel: string) => `1 ${unitLabel} equivale a`,
     footer: "Tudo é calculado no seu navegador. Nada é enviado a nenhum servidor.",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -215,87 +212,80 @@ export default function UnitConverter({ lang }: Props) {
   const resultText = result !== null ? formatNumber(result) : "";
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field">
-            <span>{t.categoryLabel}</span>
-            <select value={category} onChange={(e) => handleCategoryChange(e.target.value as Category)}>
-              {(Object.keys(t.categories) as Category[]).map((key) => (
-                <option key={key} value={key}>
-                  {t.categories[key]}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="tool-field">
-            <span>{t.valueLabel}</span>
-            <input type="number" value={value} onChange={(e) => setValue(e.target.value)} />
-          </label>
-        </div>
-
-        <div className="tool-grid" style={{ marginTop: "16px", alignItems: "end" }}>
-          <label className="tool-field">
-            <span>{t.fromLabel}</span>
-            <select value={fromUnit} onChange={(e) => setFromUnit(e.target.value)}>
-              {units.map((u) => (
-                <option key={u.key} value={u.key}>
-                  {u.name[lang]} ({u.symbol})
-                </option>
-              ))}
-            </select>
-          </label>
-          <button type="button" className="tool-button-secondary" onClick={handleSwap}>
-            ⇄ {t.swap}
-          </button>
-          <label className="tool-field">
-            <span>{t.toLabel}</span>
-            <select value={toUnit} onChange={(e) => setToUnit(e.target.value)}>
-              {units.map((u) => (
-                <option key={u.key} value={u.key}>
-                  {u.name[lang]} ({u.symbol})
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field">
+          <span>{t.categoryLabel}</span>
+          <select value={category} onChange={(e) => handleCategoryChange(e.target.value as Category)}>
+            {(Object.keys(t.categories) as Category[]).map((key) => (
+              <option key={key} value={key}>
+                {t.categories[key]}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="tool-field">
+          <span>{t.valueLabel}</span>
+          <input type="number" value={value} onChange={(e) => setValue(e.target.value)} />
+        </label>
       </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
-        <div className="tool-combined-results">
-          <section>
-            <div className="flex justify-between items-center mb-2">
-              <h3 className="m-0 text-xl font-bold text-gray-800" style={{ fontFamily: "monospace", wordBreak: "break-word" }}>
-                {resultText || "—"} {toUnit && result !== null ? units.find((u) => u.key === toUnit)?.symbol : ""}
-              </h3>
-              <CopyButton text={resultText} label={t.copy} copiedLabel={t.copied} />
-            </div>
-            <p style={{ margin: 0, fontSize: "14px", color: "var(--text-secondary)" }}>
-              {value || "0"} {units.find((u) => u.key === fromUnit)?.symbol} = {resultText} {units.find((u) => u.key === toUnit)?.symbol}
-            </p>
+      <div className="tool-grid" style={{ marginTop: "16px", alignItems: "end" }}>
+        <label className="tool-field">
+          <span>{t.fromLabel}</span>
+          <select value={fromUnit} onChange={(e) => setFromUnit(e.target.value)}>
+            {units.map((u) => (
+              <option key={u.key} value={u.key}>
+                {u.name[lang]} ({u.symbol})
+              </option>
+            ))}
+          </select>
+        </label>
+        <button type="button" className="tool-button-secondary" onClick={handleSwap}>
+          ⇄ {t.swap}
+        </button>
+        <label className="tool-field">
+          <span>{t.toLabel}</span>
+          <select value={toUnit} onChange={(e) => setToUnit(e.target.value)}>
+            {units.map((u) => (
+              <option key={u.key} value={u.key}>
+                {u.name[lang]} ({u.symbol})
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      <div className="tool-combined-results">
+        <section>
+          <div className="flex justify-between items-center mb-2">
+            <h3 className="m-0 text-xl font-bold text-gray-800" style={{ fontFamily: "monospace", wordBreak: "break-word" }}>
+              {resultText || "—"} {toUnit && result !== null ? units.find((u) => u.key === toUnit)?.symbol : ""}
+            </h3>
+            <CopyButton text={resultText} label={t.copy} copiedLabel={t.copied} />
+          </div>
+          <p style={{ margin: 0, fontSize: "14px", color: "var(--text-secondary)" }}>
+            {value || "0"} {units.find((u) => u.key === fromUnit)?.symbol} = {resultText} {units.find((u) => u.key === toUnit)?.symbol}
+          </p>
+        </section>
+
+        {category !== "temperature" && (
+          <section style={{ marginTop: "8px" }}>
+            <h3 className="m-0 mb-2 text-base font-bold text-gray-800">{t.refTitle(unitSymbol(fromUnit))}</h3>
+            <ul style={{ margin: 0, paddingLeft: "18px", display: "grid", gap: "4px" }}>
+              {units
+                .filter((u) => u.key !== fromUnit)
+                .map((u) => (
+                  <li key={u.key} style={{ fontSize: "14px", color: "var(--text-primary)" }}>
+                    {formatNumber(convert(1, fromUnit, u.key, category))} {u.symbol}
+                    <span style={{ color: "var(--text-secondary)" }}> — {u.name[lang]}</span>
+                  </li>
+                ))}
+            </ul>
           </section>
+        )}
 
-          {category !== "temperature" && (
-            <section style={{ marginTop: "8px" }}>
-              <h3 className="m-0 mb-2 text-base font-bold text-gray-800">{t.refTitle(unitSymbol(fromUnit))}</h3>
-              <ul style={{ margin: 0, paddingLeft: "18px", display: "grid", gap: "4px" }}>
-                {units
-                  .filter((u) => u.key !== fromUnit)
-                  .map((u) => (
-                    <li key={u.key} style={{ fontSize: "14px", color: "var(--text-primary)" }}>
-                      {formatNumber(convert(1, fromUnit, u.key, category))} {u.symbol}
-                      <span style={{ color: "var(--text-secondary)" }}> — {u.name[lang]}</span>
-                    </li>
-                  ))}
-              </ul>
-            </section>
-          )}
-
-          <p style={{ margin: "16px 0 0", fontSize: "12px", color: "var(--text-secondary)" }}>{t.footer}</p>
-        </div>
+        <p style={{ margin: "16px 0 0", fontSize: "12px", color: "var(--text-secondary)" }}>{t.footer}</p>
       </div>
     </div>
   );

@@ -23,7 +23,6 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Tu descripción aparecerá aquí",
     emptyText: "Completa los campos para generar una descripción profesional para tu video.",
-    previewLabel: "Vista previa",
   },
   en: {
     topic: "Video topic or title",
@@ -39,7 +38,6 @@ const copy = {
     copied: "Copied",
     emptyTitle: "Your description will appear here",
     emptyText: "Fill in the fields to generate a professional description for your video.",
-    previewLabel: "Preview",
   },
   pt: {
     topic: "Tema ou título do vídeo",
@@ -55,7 +53,6 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Sua descrição aparecerá aqui",
     emptyText: "Preencha os campos para gerar uma descrição profissional para seu vídeo.",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -88,73 +85,66 @@ export default function YouTubeDescriptionGenerator({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field">
-            <span>{t.topic}</span>
-            <input
-              type="text"
-              value={topic}
-              onChange={(e) => setTopic(e.target.value)}
-              placeholder={t.topicPlaceholder}
-            />
-          </label>
-          <label className="tool-field">
-            <span>{t.link}</span>
-            <input
-              type="text"
-              value={link}
-              onChange={(e) => setLink(e.target.value)}
-              placeholder={t.linkPlaceholder}
-            />
-          </label>
-          <label className="tool-field">
-            <span>{t.social}</span>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field">
+          <span>{t.topic}</span>
+          <input
+            type="text"
+            value={topic}
+            onChange={(e) => setTopic(e.target.value)}
+            placeholder={t.topicPlaceholder}
+          />
+        </label>
+        <label className="tool-field">
+          <span>{t.link}</span>
+          <input
+            type="text"
+            value={link}
+            onChange={(e) => setLink(e.target.value)}
+            placeholder={t.linkPlaceholder}
+          />
+        </label>
+        <label className="tool-field">
+          <span>{t.social}</span>
+          <textarea
+            value={social}
+            onChange={(e) => setSocial(e.target.value)}
+            placeholder={t.socialPlaceholder}
+            className="w-full h-24 p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none resize-none"
+          />
+        </label>
+      </div>
+
+      <div className="tool-actions">
+        <button type="button" className="tool-button" onClick={handleGenerate}>
+          {t.generate}
+        </button>
+        <button type="button" className="tool-button-secondary" onClick={handleClear}>
+          {t.clear}
+        </button>
+      </div>
+
+      {result ? (
+        <div className="tool-combined-results">
+          <section>
+            <div className="flex justify-between items-center mb-2">
+              <h3 className="m-0 text-xl font-bold text-gray-800">{t.resultsHeading}</h3>
+              <CopyButton text={result} label={t.copy} copiedLabel={t.copied} />
+            </div>
             <textarea
-              value={social}
-              onChange={(e) => setSocial(e.target.value)}
-              placeholder={t.socialPlaceholder}
-              className="w-full h-24 p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none resize-none"
+              readOnly
+              value={result}
+              className="w-full h-48 p-4 bg-gray-50 border border-gray-200 rounded-xl outline-none resize-none font-medium text-gray-700"
             />
-          </label>
+          </section>
         </div>
-
-        <div className="tool-actions">
-          <button type="button" className="tool-button" onClick={handleGenerate}>
-            {t.generate}
-          </button>
-          <button type="button" className="tool-button-secondary" onClick={handleClear}>
-            {t.clear}
-          </button>
+      ) : (
+        <div className="tool-empty">
+          <strong>{t.emptyTitle}</strong>
+          <p>{t.emptyText}</p>
         </div>
-      </div>
-
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
-        {result ? (
-          <div className="tool-combined-results">
-            <section>
-              <div className="flex justify-between items-center mb-2">
-                <h3 className="m-0 text-xl font-bold text-gray-800">{t.resultsHeading}</h3>
-                <CopyButton text={result} label={t.copy} copiedLabel={t.copied} />
-              </div>
-              <textarea
-                readOnly
-                value={result}
-                className="w-full h-48 p-4 bg-gray-50 border border-gray-200 rounded-xl outline-none resize-none font-medium text-gray-700"
-              />
-            </section>
-          </div>
-        ) : (
-          <div className="tool-empty">
-            <strong>{t.emptyTitle}</strong>
-            <p>{t.emptyText}</p>
-          </div>
-        )}
-      </div>
+      )}
     </div>
   );
 }

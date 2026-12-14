@@ -27,7 +27,6 @@ const strings = {
     missingData: "Ingresa los datos para calcular la tasa de interacción.",
     zeroBase: "El valor base no puede ser cero.",
     formula: "Fórmula usada",
-    previewLabel: "Vista previa",
   },
   en: {
     basisLabel: "Calculate based on",
@@ -46,7 +45,6 @@ const strings = {
     missingData: "Enter the data to calculate the engagement rate.",
     zeroBase: "The base value can't be zero.",
     formula: "Formula used",
-    previewLabel: "Preview",
   },
   pt: {
     basisLabel: "Calcular com base em",
@@ -65,7 +63,6 @@ const strings = {
     missingData: "Insira os dados para calcular a taxa de engajamento.",
     zeroBase: "O valor base não pode ser zero.",
     formula: "Fórmula usada",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -117,74 +114,67 @@ export default function EngagementRateCalculator({ lang }: Props) {
   } as const;
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field">
-            <span>{t.basisLabel}</span>
-            <select value={basis} onChange={(e) => { setBasis(e.target.value as Basis); setBase(""); }}>
-              <option value="followers">{t.basisFollowers}</option>
-              <option value="views">{t.basisViews}</option>
-            </select>
-          </label>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field">
+          <span>{t.basisLabel}</span>
+          <select value={basis} onChange={(e) => { setBasis(e.target.value as Basis); setBase(""); }}>
+            <option value="followers">{t.basisFollowers}</option>
+            <option value="views">{t.basisViews}</option>
+          </select>
+        </label>
 
-          <label className="tool-field">
-            <span>{basis === "followers" ? t.followersLabel : t.viewsLabel}</span>
-            <input type="number" min={0} inputMode="numeric" value={base} onChange={(e) => setBase(e.target.value)} />
-          </label>
+        <label className="tool-field">
+          <span>{basis === "followers" ? t.followersLabel : t.viewsLabel}</span>
+          <input type="number" min={0} inputMode="numeric" value={base} onChange={(e) => setBase(e.target.value)} />
+        </label>
 
-          <label className="tool-field">
-            <span>{t.likesLabel}</span>
-            <input type="number" min={0} inputMode="numeric" value={likes} onChange={(e) => setLikes(e.target.value)} />
-          </label>
+        <label className="tool-field">
+          <span>{t.likesLabel}</span>
+          <input type="number" min={0} inputMode="numeric" value={likes} onChange={(e) => setLikes(e.target.value)} />
+        </label>
 
-          <label className="tool-field">
-            <span>{t.commentsLabel}</span>
-            <input type="number" min={0} inputMode="numeric" value={comments} onChange={(e) => setComments(e.target.value)} />
-          </label>
+        <label className="tool-field">
+          <span>{t.commentsLabel}</span>
+          <input type="number" min={0} inputMode="numeric" value={comments} onChange={(e) => setComments(e.target.value)} />
+        </label>
 
-          <label className="tool-field">
-            <span>{t.sharesLabel}</span>
-            <input type="number" min={0} inputMode="numeric" value={shares} onChange={(e) => setShares(e.target.value)} />
-          </label>
-        </div>
+        <label className="tool-field">
+          <span>{t.sharesLabel}</span>
+          <input type="number" min={0} inputMode="numeric" value={shares} onChange={(e) => setShares(e.target.value)} />
+        </label>
       </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
+      {result.state === "ok" ? (
+        <div className="tool-combined-results">
+          <section style={{ textAlign: "center" }}>
+            <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>{t.resultLabel}</p>
+            <p style={{ margin: "4px 0", fontSize: "40px", fontWeight: 800, color: "var(--accent-text)" }}>
+              {result.rate.toFixed(2)}%
+            </p>
+            <span
+              style={{
+                display: "inline-block",
+                padding: "4px 14px",
+                borderRadius: "999px",
+                fontSize: "13px",
+                fontWeight: 700,
+                color: "#0a0a0a",
+                background: ratingColor[result.rating],
+              }}
+            >
+              {ratingLabel[result.rating]}
+            </span>
+            <p style={{ marginTop: "14px", fontSize: "12px", color: "var(--text-tertiary)" }}>
+              {t.formula}: ({t.likesLabel} + {t.commentsLabel} + {t.sharesLabel}) / {basis === "followers" ? t.followersLabel : t.viewsLabel} × 100
+            </p>
+          </section>
         </div>
-        {result.state === "ok" ? (
-          <div className="tool-combined-results">
-            <section style={{ textAlign: "center" }}>
-              <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>{t.resultLabel}</p>
-              <p style={{ margin: "4px 0", fontSize: "40px", fontWeight: 800, color: "var(--accent-text)" }}>
-                {result.rate.toFixed(2)}%
-              </p>
-              <span
-                style={{
-                  display: "inline-block",
-                  padding: "4px 14px",
-                  borderRadius: "999px",
-                  fontSize: "13px",
-                  fontWeight: 700,
-                  color: "#0a0a0a",
-                  background: ratingColor[result.rating],
-                }}
-              >
-                {ratingLabel[result.rating]}
-              </span>
-              <p style={{ marginTop: "14px", fontSize: "12px", color: "var(--text-tertiary)" }}>
-                {t.formula}: ({t.likesLabel} + {t.commentsLabel} + {t.sharesLabel}) / {basis === "followers" ? t.followersLabel : t.viewsLabel} × 100
-              </p>
-            </section>
-          </div>
-        ) : (
-          <div className="tool-empty">
-            <p>{result.state === "zero" ? t.zeroBase : t.missingData}</p>
-          </div>
-        )}
-      </div>
+      ) : (
+        <div className="tool-empty">
+          <p>{result.state === "zero" ? t.zeroBase : t.missingData}</p>
+        </div>
+      )}
     </div>
   );
 }

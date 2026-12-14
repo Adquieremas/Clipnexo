@@ -21,7 +21,6 @@ const COPY = {
     footer: "Generado con crypto.getRandomValues en este dispositivo. Nada se guarda ni se transmite.",
     emptyTitle: "Pulsa Generar",
     emptyText: "Elige cuántos colores aleatorios quieres, con HEX, RGB y HSL.",
-    previewLabel: "Vista previa",
   },
   en: {
     howManyLabel: "How many",
@@ -33,7 +32,6 @@ const COPY = {
     footer: "Generated with the Web Crypto CSPRNG on this device. Nothing is stored or transmitted.",
     emptyTitle: "Press Generate",
     emptyText: "Choose how many random colors you want, with HEX, RGB and HSL.",
-    previewLabel: "Preview",
   },
   pt: {
     howManyLabel: "Quantas",
@@ -45,7 +43,6 @@ const COPY = {
     footer: "Gerado com o CSPRNG do Web Crypto neste dispositivo. Nada é armazenado ou transmitido.",
     emptyTitle: "Clique em Gerar",
     emptyText: "Escolha quantas cores aleatórias deseja, com HEX, RGB e HSL.",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -107,8 +104,7 @@ export default function RandomColorGenerator({ lang }: Props) {
   const copyAllText = result ? result.map((c) => `${c.hex} / ${c.rgb} / ${c.hsl}`).join("\n") : "";
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
+    <div className="tool-card">
       <div className="tool-grid">
         <label className="tool-field">
           <span>{t.howManyLabel}</span>
@@ -124,12 +120,7 @@ export default function RandomColorGenerator({ lang }: Props) {
           {t.generate}
         </button>
       </div>
-      </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
       {result && result.length > 0 ? (
         <div className="tool-combined-results">
           <section>
@@ -168,7 +159,6 @@ export default function RandomColorGenerator({ lang }: Props) {
           <p>{t.emptyText}</p>
         </div>
       )}
-      </div>
     </div>
   );
 }

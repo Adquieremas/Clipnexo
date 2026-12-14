@@ -33,7 +33,6 @@ const strings = {
     customMax: "Máx. personalizado",
     privacy: "Los cálculos se realizan en tu navegador. No se guardan datos.",
     noGrades: "Agrega al menos una nota para calcular.",
-    previewLabel: "Vista previa",
   },
   en: {
     evaluationName: "Evaluation name",
@@ -51,7 +50,6 @@ const strings = {
     customMax: "Custom max",
     privacy: "Calculations are done in your browser. No data is stored.",
     noGrades: "Add at least one grade to calculate.",
-    previewLabel: "Preview",
   },
   pt: {
     evaluationName: "Nome da avaliação",
@@ -69,7 +67,6 @@ const strings = {
     customMax: "Máx. personalizado",
     privacy: "Os cálculos são feitos no seu navegador. Nenhum dado é armazenado.",
     noGrades: "Adicione pelo menos uma nota para calcular.",
-    previewLabel: "Visualização",
   },
 };
 
@@ -149,8 +146,8 @@ export default function GradeAverageCalculator({ lang }: Props) {
   );
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col" style={{ gap: "24px" }}>
+    <div className="tool-card">
+      <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
         {/* Scale selector */}
         <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "flex-end" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: "4px", flex: "1 1 160px", minWidth: "160px" }}>
@@ -330,24 +327,7 @@ export default function GradeAverageCalculator({ lang }: Props) {
           </button>
         </div>
 
-        {/* Privacy notice */}
-        <div style={{
-          padding: "12px 16px",
-          borderRadius: "8px",
-          backgroundColor: "var(--surface)",
-          border: "1px solid var(--border)",
-          fontSize: "13px",
-          color: "var(--text-secondary)",
-          lineHeight: "1.5",
-        }}>
-          {t.privacy}
-        </div>
-      </div>
-
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
+        {/* Results */}
         {hasGrades && (
           <div style={{
             display: "grid",
@@ -420,6 +400,19 @@ export default function GradeAverageCalculator({ lang }: Props) {
             {t.noGrades}
           </div>
         )}
+
+        {/* Privacy notice */}
+        <div style={{
+          padding: "12px 16px",
+          borderRadius: "8px",
+          backgroundColor: "var(--surface)",
+          border: "1px solid var(--border)",
+          fontSize: "13px",
+          color: "var(--text-secondary)",
+          lineHeight: "1.5",
+        }}>
+          {t.privacy}
+        </div>
       </div>
     </div>
   );

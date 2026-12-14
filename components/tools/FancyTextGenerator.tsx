@@ -17,7 +17,6 @@ const strings = {
     note: "Son caracteres Unicode reales, funcionan en bios, publicaciones y nombres. Algunos lectores de pantalla o apps pueden no mostrarlos igual: para texto importante usa texto normal.",
     emptyTitle: "Tus estilos aparecerán aquí",
     emptyText: "Escribe un texto para ver al instante 28 variantes listas para copiar.",
-    previewLabel: "Vista previa",
   },
   en: {
     label: "Type your text",
@@ -27,7 +26,6 @@ const strings = {
     note: "These are real Unicode characters, they work in bios, posts and names. Some screen readers or apps may not display them the same: use plain text for important text.",
     emptyTitle: "Your styles will appear here",
     emptyText: "Type a text to instantly see 28 variants ready to copy.",
-    previewLabel: "Preview",
   },
   pt: {
     label: "Digite seu texto",
@@ -37,7 +35,6 @@ const strings = {
     note: "São caracteres Unicode reais, funcionam em bios, publicações e nomes. Alguns leitores de tela ou apps podem não exibi-los da mesma forma: use texto simples para texto importante.",
     emptyTitle: "Seus estilos aparecerão aqui",
     emptyText: "Digite um texto para ver instantaneamente 28 variantes prontas para copiar.",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -317,52 +314,45 @@ export default function FancyTextGenerator({ lang }: Props) {
   const styles = useMemo(() => buildStyles(text), [text]);
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-            <span>{t.label}</span>
-            <input type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder={t.placeholder} />
-          </label>
-        </div>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+          <span>{t.label}</span>
+          <input type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder={t.placeholder} />
+        </label>
       </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
+      {text.trim() ? (
+        <div className="tool-combined-results">
+          {STYLE_ORDER.map((id) => (
+            <section key={id}>
+              <div className="flex justify-between items-center mb-2">
+                <h3 className="m-0 text-base font-bold text-gray-800">{styleLabels[id][lang]}</h3>
+                <CopyButton text={styles[id]} label={t.copy} copiedLabel={t.copied} />
+              </div>
+              <p
+                style={{
+                  margin: 0,
+                  padding: "12px 16px",
+                  borderRadius: "8px",
+                  background: "var(--surface)",
+                  border: "1px solid var(--border)",
+                  fontSize: "16px",
+                  wordBreak: "break-word",
+                }}
+              >
+                {styles[id]}
+              </p>
+            </section>
+          ))}
+          <p style={{ color: "var(--text-secondary)", fontSize: "13px", marginTop: "8px" }}>{t.note}</p>
         </div>
-        {text.trim() ? (
-          <div className="tool-combined-results">
-            {STYLE_ORDER.map((id) => (
-              <section key={id}>
-                <div className="flex justify-between items-center mb-2">
-                  <h3 className="m-0 text-base font-bold text-gray-800">{styleLabels[id][lang]}</h3>
-                  <CopyButton text={styles[id]} label={t.copy} copiedLabel={t.copied} />
-                </div>
-                <p
-                  style={{
-                    margin: 0,
-                    padding: "12px 16px",
-                    borderRadius: "8px",
-                    background: "var(--surface)",
-                    border: "1px solid var(--border)",
-                    fontSize: "16px",
-                    wordBreak: "break-word",
-                  }}
-                >
-                  {styles[id]}
-                </p>
-              </section>
-            ))}
-            <p style={{ color: "var(--text-secondary)", fontSize: "13px", marginTop: "8px" }}>{t.note}</p>
-          </div>
-        ) : (
-          <div className="tool-empty">
-            <strong>{t.emptyTitle}</strong>
-            <p>{t.emptyText}</p>
-          </div>
-        )}
-      </div>
+      ) : (
+        <div className="tool-empty">
+          <strong>{t.emptyTitle}</strong>
+          <p>{t.emptyText}</p>
+        </div>
+      )}
     </div>
   );
 }

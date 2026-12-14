@@ -41,7 +41,6 @@ const COPY = {
     none: "Ninguna",
     wep: "WEP",
     wpa: "WPA/WPA2",
-    previewLabel: "Vista previa",
   },
   en: {
     typeLabel: "Content type",
@@ -72,7 +71,6 @@ const COPY = {
     none: "None",
     wep: "WEP",
     wpa: "WPA/WPA2",
-    previewLabel: "Preview",
   },
   pt: {
     typeLabel: "Tipo de conteúdo",
@@ -103,7 +101,6 @@ const COPY = {
     none: "Nenhuma",
     wep: "WEP",
     wpa: "WPA/WPA2",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -230,8 +227,7 @@ export default function QrCodeGenerator({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
+    <div className="tool-card">
       <div className="tool-grid">
         <label className="tool-field">
           <span>{t.typeLabel}</span>
@@ -374,12 +370,7 @@ export default function QrCodeGenerator({ lang }: Props) {
           />
         </label>
       </div>
-      </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
       {qr ? (
         <div className="tool-combined-results">
           <section style={{ textAlign: "center" }}>
@@ -402,7 +393,6 @@ export default function QrCodeGenerator({ lang }: Props) {
           <strong>{t.typeLabel}</strong>
         </div>
       )}
-      </div>
     </div>
   );
 }

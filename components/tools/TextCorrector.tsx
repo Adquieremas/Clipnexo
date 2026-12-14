@@ -40,7 +40,6 @@ const strings = {
     privacy: "Tu texto se analiza en tu navegador. No se guarda ni se envía a servidores.",
     atPosition: "en posición",
     fixApplied: "Correcciones aplicadas",
-    previewLabel: "Vista previa",
   },
   en: {
     placeholder: "Type or paste the text you want to check...",
@@ -68,7 +67,6 @@ const strings = {
     privacy: "Your text is analyzed in your browser. It is not saved or sent to servers.",
     atPosition: "at position",
     fixApplied: "Fixes applied",
-    previewLabel: "Preview",
   },
   pt: {
     placeholder: "Digite ou cole o texto que deseja revisar...",
@@ -96,7 +94,6 @@ const strings = {
     privacy: "Seu texto é analisado no navegador. Não é salvo nem enviado a servidores.",
     atPosition: "na posição",
     fixApplied: "Correções aplicadas",
-    previewLabel: "Visualização",
   },
 };
 
@@ -328,8 +325,8 @@ export default function TextCorrector({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col" style={{ gap: "24px" }}>
+    <div className="tool-card">
+      <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
         {/* Textarea */}
         <textarea
           ref={textareaRef}
@@ -376,38 +373,6 @@ export default function TextCorrector({ lang }: Props) {
             {t.review}
           </button>
           <button type="button" className="tool-button-secondary" onClick={handleClear} style={{ minHeight: "44px", flex: "1 0 auto", maxWidth: "160px" }}>{t.clear}</button>
-        </div>
-
-        {/* Disclaimer */}
-        <div style={{
-          padding: "12px 16px",
-          borderRadius: "8px",
-          backgroundColor: "var(--surface)",
-          border: "1px solid var(--border)",
-          fontSize: "13px",
-          color: "var(--text-secondary)",
-          lineHeight: "1.5",
-        }}>
-          {t.disclaimer}
-        </div>
-
-        {/* Privacy notice */}
-        <div style={{
-          padding: "12px 16px",
-          borderRadius: "8px",
-          backgroundColor: "var(--surface)",
-          border: "1px solid var(--border)",
-          fontSize: "13px",
-          color: "var(--text-secondary)",
-          lineHeight: "1.5",
-        }}>
-          {t.privacy}
-        </div>
-      </div>
-
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
         </div>
 
         {/* Feedback */}
@@ -579,6 +544,32 @@ export default function TextCorrector({ lang }: Props) {
             )}
           </div>
         )}
+
+        {/* Disclaimer */}
+        <div style={{
+          padding: "12px 16px",
+          borderRadius: "8px",
+          backgroundColor: "var(--surface)",
+          border: "1px solid var(--border)",
+          fontSize: "13px",
+          color: "var(--text-secondary)",
+          lineHeight: "1.5",
+        }}>
+          {t.disclaimer}
+        </div>
+
+        {/* Privacy notice */}
+        <div style={{
+          padding: "12px 16px",
+          borderRadius: "8px",
+          backgroundColor: "var(--surface)",
+          border: "1px solid var(--border)",
+          fontSize: "13px",
+          color: "var(--text-secondary)",
+          lineHeight: "1.5",
+        }}>
+          {t.privacy}
+        </div>
       </div>
     </div>
   );

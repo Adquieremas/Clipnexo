@@ -18,7 +18,6 @@ const COPY = {
     charCount: (n: number) => (n === 1 ? "1 carácter" : `${n} caracteres`),
     emptyTitle: "Tu texto limpio aparecerá aquí",
     emptyText: "Pega un texto para convertir los espacios dobles o extra en un solo espacio.",
-    previewLabel: "Vista previa",
   },
   en: {
     inputLabel: "Input",
@@ -29,7 +28,6 @@ const COPY = {
     charCount: (n: number) => (n === 1 ? "1 character" : `${n} characters`),
     emptyTitle: "Your clean text will appear here",
     emptyText: "Paste a text to collapse double or extra spaces into a single space.",
-    previewLabel: "Preview",
   },
   pt: {
     inputLabel: "Entrada",
@@ -40,7 +38,6 @@ const COPY = {
     charCount: (n: number) => (n === 1 ? "1 caractere" : `${n} caracteres`),
     emptyTitle: "Seu texto limpo aparecerá aqui",
     emptyText: "Cole um texto para transformar espaços duplos ou extras em um único espaço.",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -58,55 +55,48 @@ export default function RemoveExtraSpaces({ lang }: Props) {
   }, [input, trimLines]);
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-            <span>{t.inputLabel}</span>
-            <textarea
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder={t.inputPlaceholder}
-              className="w-full h-48 p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none resize-none"
-            />
-          </label>
-          <label className="tool-field tool-checkbox-field">
-            <input type="checkbox" checked={trimLines} onChange={(e) => setTrimLines(e.target.checked)} />
-            <span>{t.trimLabel}</span>
-          </label>
-        </div>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+          <span>{t.inputLabel}</span>
+          <textarea
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder={t.inputPlaceholder}
+            className="w-full h-48 p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none resize-none"
+          />
+        </label>
+        <label className="tool-field tool-checkbox-field">
+          <input type="checkbox" checked={trimLines} onChange={(e) => setTrimLines(e.target.checked)} />
+          <span>{t.trimLabel}</span>
+        </label>
       </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
+      {result ? (
+        <div className="tool-combined-results">
+          <section style={{ gridColumn: "1 / -1" }}>
+            <div className="flex justify-between items-center mb-2">
+              <h3 className="m-0 text-base font-bold text-gray-800">{t.charCount(result.count)}</h3>
+              <CopyButton text={result.text} label={t.copy} copiedLabel={t.copied} />
+            </div>
+            <div
+              style={{
+                padding: "16px",
+                borderRadius: "12px",
+                background: "var(--surface)",
+                border: "1px solid var(--border)",
+              }}
+            >
+              <p style={{ margin: 0, fontSize: "15px", whiteSpace: "pre-wrap" }}>{result.text}</p>
+            </div>
+          </section>
         </div>
-        {result ? (
-          <div className="tool-combined-results">
-            <section style={{ gridColumn: "1 / -1" }}>
-              <div className="flex justify-between items-center mb-2">
-                <h3 className="m-0 text-base font-bold text-gray-800">{t.charCount(result.count)}</h3>
-                <CopyButton text={result.text} label={t.copy} copiedLabel={t.copied} />
-              </div>
-              <div
-                style={{
-                  padding: "16px",
-                  borderRadius: "12px",
-                  background: "var(--surface)",
-                  border: "1px solid var(--border)",
-                }}
-              >
-                <p style={{ margin: 0, fontSize: "15px", whiteSpace: "pre-wrap" }}>{result.text}</p>
-              </div>
-            </section>
-          </div>
-        ) : (
-          <div className="tool-empty">
-            <strong>{t.emptyTitle}</strong>
-            <p>{t.emptyText}</p>
-          </div>
-        )}
-      </div>
+      ) : (
+        <div className="tool-empty">
+          <strong>{t.emptyTitle}</strong>
+          <p>{t.emptyText}</p>
+        </div>
+      )}
     </div>
   );
 }

@@ -39,7 +39,6 @@ const copy = {
     hashtagsHeading: "Hashtags",
     emptyTitle: "Tus títulos y hashtags aparecerán aquí",
     emptyText: "Escribe un tema, elige plataforma y genera ideas listas para copiar.",
-    previewLabel: "Vista previa",
     fallback: "tu video",
     hashtagExtras: [
       "tiktok",
@@ -92,7 +91,6 @@ const copy = {
     hashtagsHeading: "Hashtags",
     emptyTitle: "Your titles and hashtags will appear here",
     emptyText: "Enter a topic, choose a platform and generate ideas ready to copy.",
-    previewLabel: "Preview",
     fallback: "your video",
     hashtagExtras: [
       "tiktok",
@@ -145,7 +143,6 @@ const copy = {
     hashtagsHeading: "Hashtags",
     emptyTitle: "Seus títulos e hashtags aparecerão aqui",
     emptyText: "Digite um tema, escolha a plataforma e gere ideias prontas para copiar.",
-    previewLabel: "Visualização",
     fallback: "seu vídeo",
     hashtagExtras: [
       "tiktok",
@@ -211,85 +208,78 @@ export default function ShortVideoTitleHashtagGenerator({ lang }: Props) {
   const allText = `${t.titlesHeading}\n${titleText}\n\n${t.hashtagsHeading}\n${hashtagText}`;
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field">
-            <span>{t.topic}</span>
-            <input
-              value={topic}
-              onChange={(event) => setTopic(event.target.value)}
-              placeholder={t.topicPlaceholder}
-            />
-          </label>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field">
+          <span>{t.topic}</span>
+          <input
+            value={topic}
+            onChange={(event) => setTopic(event.target.value)}
+            placeholder={t.topicPlaceholder}
+          />
+        </label>
 
-          <label className="tool-field">
-            <span>{t.platform}</span>
-            <select value={platform} onChange={(event) => setPlatform(event.target.value)}>
-              {platforms[lang].map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-          </label>
+        <label className="tool-field">
+          <span>{t.platform}</span>
+          <select value={platform} onChange={(event) => setPlatform(event.target.value)}>
+            {platforms[lang].map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+        </label>
 
-          <label className="tool-field">
-            <span>{t.tone}</span>
-            <select value={tone} onChange={(event) => setTone(event.target.value)}>
-              {tones[lang].map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-
-        <div className="tool-actions">
-          <button type="button" className="tool-button" onClick={generate}>
-            {t.generate}
-          </button>
-          <CopyButton text={titleText} label={t.copyTitles} copiedLabel={t.copied} disabled={!titles.length} />
-          <CopyButton text={hashtagText} label={t.copyHashtags} copiedLabel={t.copied} disabled={!hashtags.length} />
-          <CopyButton text={allText} label={t.copyAll} copiedLabel={t.copied} disabled={!titles.length} />
-          <button type="button" className="tool-button-secondary" onClick={clear}>
-            {t.clear}
-          </button>
-        </div>
+        <label className="tool-field">
+          <span>{t.tone}</span>
+          <select value={tone} onChange={(event) => setTone(event.target.value)}>
+            {tones[lang].map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
-        {titles.length ? (
-          <div className="tool-combined-results">
-            <section>
-              <h3>{t.titlesHeading}</h3>
-              <div className="tool-results">
-                {titles.map((title) => (
-                  <ResultCard key={title} text={title} copyLabel={t.copy} copiedLabel={t.copied} />
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h3>{t.hashtagsHeading}</h3>
-              <div className="hashtag-list">
-                {hashtags.map((hashtag) => (
-                  <span key={hashtag}>{hashtag}</span>
-                ))}
-              </div>
-            </section>
-          </div>
-        ) : (
-          <div className="tool-empty">
-            <strong>{t.emptyTitle}</strong>
-            <p>{t.emptyText}</p>
-          </div>
-        )}
+      <div className="tool-actions">
+        <button type="button" className="tool-button" onClick={generate}>
+          {t.generate}
+        </button>
+        <CopyButton text={titleText} label={t.copyTitles} copiedLabel={t.copied} disabled={!titles.length} />
+        <CopyButton text={hashtagText} label={t.copyHashtags} copiedLabel={t.copied} disabled={!hashtags.length} />
+        <CopyButton text={allText} label={t.copyAll} copiedLabel={t.copied} disabled={!titles.length} />
+        <button type="button" className="tool-button-secondary" onClick={clear}>
+          {t.clear}
+        </button>
       </div>
+
+      {titles.length ? (
+        <div className="tool-combined-results">
+          <section>
+            <h3>{t.titlesHeading}</h3>
+            <div className="tool-results">
+              {titles.map((title) => (
+                <ResultCard key={title} text={title} copyLabel={t.copy} copiedLabel={t.copied} />
+              ))}
+            </div>
+          </section>
+
+          <section>
+            <h3>{t.hashtagsHeading}</h3>
+            <div className="hashtag-list">
+              {hashtags.map((hashtag) => (
+                <span key={hashtag}>{hashtag}</span>
+              ))}
+            </div>
+          </section>
+        </div>
+      ) : (
+        <div className="tool-empty">
+          <strong>{t.emptyTitle}</strong>
+          <p>{t.emptyText}</p>
+        </div>
+      )}
     </div>
   );
 }

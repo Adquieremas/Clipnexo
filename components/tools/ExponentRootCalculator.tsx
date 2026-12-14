@@ -21,7 +21,6 @@ const COPY = {
     resultLabel: "Resultado",
     invalidPower: "La base y el exponente deben ser números válidos.",
     invalidRoot: "El índice de la raíz no puede ser 0, y las raíces de índice par solo existen para números no negativos.",
-    previewLabel: "Vista previa",
   },
   en: {
     modeLabel: "Mode",
@@ -34,7 +33,6 @@ const COPY = {
     resultLabel: "Result",
     invalidPower: "The base and exponent must be valid numbers.",
     invalidRoot: "The root index can't be 0, and even-indexed roots only exist for non-negative numbers.",
-    previewLabel: "Preview",
   },
   pt: {
     modeLabel: "Modo",
@@ -47,7 +45,6 @@ const COPY = {
     resultLabel: "Resultado",
     invalidPower: "A base e o expoente devem ser números válidos.",
     invalidRoot: "O índice da raiz não pode ser 0, e raízes de índice par só existem para números não negativos.",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -85,60 +82,53 @@ export default function ExponentRootCalculator({ lang }: Props) {
   }, [mode, base, exponent, number, rootIndex]);
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-            <span>{t.modeLabel}</span>
-            <select value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
-              <option value="power">{t.modePower}</option>
-              <option value="root">{t.modeRoot}</option>
-            </select>
-          </label>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+          <span>{t.modeLabel}</span>
+          <select value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
+            <option value="power">{t.modePower}</option>
+            <option value="root">{t.modeRoot}</option>
+          </select>
+        </label>
 
-          {mode === "power" ? (
-            <>
-              <label className="tool-field">
-                <span>{t.baseLabel}</span>
-                <input type="number" value={base} onChange={(e) => setBase(e.target.value)} />
-              </label>
-              <label className="tool-field">
-                <span>{t.exponentLabel}</span>
-                <input type="number" value={exponent} onChange={(e) => setExponent(e.target.value)} />
-              </label>
-            </>
-          ) : (
-            <>
-              <label className="tool-field">
-                <span>{t.numberLabel}</span>
-                <input type="number" value={number} onChange={(e) => setNumber(e.target.value)} />
-              </label>
-              <label className="tool-field">
-                <span>{t.rootIndexLabel}</span>
-                <input type="number" value={rootIndex} onChange={(e) => setRootIndex(e.target.value)} />
-              </label>
-            </>
-          )}
-        </div>
-      </div>
-
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
-        {result !== null ? (
-          <div className="tool-combined-results">
-            <section>
-              <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmt(result)}</h3>
-              <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>{t.resultLabel}</p>
-            </section>
-          </div>
+        {mode === "power" ? (
+          <>
+            <label className="tool-field">
+              <span>{t.baseLabel}</span>
+              <input type="number" value={base} onChange={(e) => setBase(e.target.value)} />
+            </label>
+            <label className="tool-field">
+              <span>{t.exponentLabel}</span>
+              <input type="number" value={exponent} onChange={(e) => setExponent(e.target.value)} />
+            </label>
+          </>
         ) : (
-          <div className="tool-empty">
-            <strong>{mode === "power" ? t.invalidPower : t.invalidRoot}</strong>
-          </div>
+          <>
+            <label className="tool-field">
+              <span>{t.numberLabel}</span>
+              <input type="number" value={number} onChange={(e) => setNumber(e.target.value)} />
+            </label>
+            <label className="tool-field">
+              <span>{t.rootIndexLabel}</span>
+              <input type="number" value={rootIndex} onChange={(e) => setRootIndex(e.target.value)} />
+            </label>
+          </>
         )}
       </div>
+
+      {result !== null ? (
+        <div className="tool-combined-results">
+          <section>
+            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmt(result)}</h3>
+            <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>{t.resultLabel}</p>
+          </section>
+        </div>
+      ) : (
+        <div className="tool-empty">
+          <strong>{mode === "power" ? t.invalidPower : t.invalidRoot}</strong>
+        </div>
+      )}
     </div>
   );
 }

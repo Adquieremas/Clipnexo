@@ -13,7 +13,6 @@ const copy: Record<string, {
   statusLabels: { short: string; good: string; long: string; veryLong: string };
   chars: string;
   idealRange: string;
-  previewLabel: string;
 }> = {
   es: {
     label: "Título de YouTube",
@@ -21,7 +20,6 @@ const copy: Record<string, {
     statusLabels: { short: "Corto", good: "Excelente", long: "Largo", veryLong: "Demasiado largo" },
     chars: "caracteres",
     idealRange: "El rango ideal es de 40 a 60 caracteres",
-    previewLabel: "Vista previa",
   },
   en: {
     label: "YouTube Title",
@@ -29,7 +27,6 @@ const copy: Record<string, {
     statusLabels: { short: "Short", good: "Excellent", long: "Long", veryLong: "Too long" },
     chars: "characters",
     idealRange: "The ideal range is 40 to 60 characters",
-    previewLabel: "Preview",
   },
   pt: {
     label: "Título do YouTube",
@@ -37,7 +34,6 @@ const copy: Record<string, {
     statusLabels: { short: "Curto", good: "Excelente", long: "Longo", veryLong: "Muito longo" },
     chars: "caracteres",
     idealRange: "O intervalo ideal é de 40 a 60 caracteres",
-    previewLabel: "Visualização",
   },
 };
 
@@ -79,27 +75,22 @@ export default function YouTubeTitleLengthChecker({ lang }: Props) {
   }
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field" style={{ gridColumn: "span 2" }}>
-            <span>{t.label}</span>
-            <input
-              type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder={t.placeholder}
-            />
-          </label>
-        </div>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field" style={{ gridColumn: "span 2" }}>
+          <span>{t.label}</span>
+          <input
+            type="text"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder={t.placeholder}
+          />
+        </label>
       </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
-        <div
+      <div
         style={{
+          marginTop: 24,
           background: "#222930",
           border: "1px solid #474e5c",
           borderRadius: 16,
@@ -235,7 +226,6 @@ export default function YouTubeTitleLengthChecker({ lang }: Props) {
                 : ""}
           </p>
         )}
-        </div>
       </div>
     </div>
   );

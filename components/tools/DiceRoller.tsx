@@ -22,7 +22,6 @@ const COPY = {
     tails: "Cruz",
     footer: "Todo se genera en tu navegador con crypto.getRandomValues. Nada se sube a ningún servidor.",
     empty: "Lanza los dados o la moneda para ver el resultado.",
-    previewLabel: "Vista previa",
   },
   en: {
     diceLabel: "Dice",
@@ -36,7 +35,6 @@ const COPY = {
     tails: "Tails",
     footer: "Everything is generated in your browser with crypto.getRandomValues. Nothing is ever uploaded to any server.",
     empty: "Roll the dice or flip a coin to see the result.",
-    previewLabel: "Preview",
   },
   pt: {
     diceLabel: "Dados",
@@ -50,7 +48,6 @@ const COPY = {
     tails: "Coroa",
     footer: "Tudo é gerado no seu navegador com crypto.getRandomValues. Nada é enviado a nenhum servidor.",
     empty: "Lance os dados ou a moeda para ver o resultado.",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -92,94 +89,87 @@ export default function DiceRoller({ lang }: Props) {
   const total = diceResult ? diceResult.reduce((a, b) => a + b, 0) : 0;
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field">
-            <span>{t.diceLabel}</span>
-            <input
-              type="number"
-              min={1}
-              max={20}
-              value={diceCount}
-              onChange={(e) => setDiceCount(Math.max(1, Math.min(20, Number(e.target.value) || 1)))}
-            />
-          </label>
-          <label className="tool-field">
-            <span>{t.sidesLabel}</span>
-            <select value={sides} onChange={(e) => setSides(Number(e.target.value))}>
-              {SIDES_OPTIONS.map((s) => (
-                <option key={s} value={s}>
-                  d{s}
-                </option>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field">
+          <span>{t.diceLabel}</span>
+          <input
+            type="number"
+            min={1}
+            max={20}
+            value={diceCount}
+            onChange={(e) => setDiceCount(Math.max(1, Math.min(20, Number(e.target.value) || 1)))}
+          />
+        </label>
+        <label className="tool-field">
+          <span>{t.sidesLabel}</span>
+          <select value={sides} onChange={(e) => setSides(Number(e.target.value))}>
+            {SIDES_OPTIONS.map((s) => (
+              <option key={s} value={s}>
+                d{s}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button type="button" className="tool-button-secondary" onClick={handleRoll} style={{ alignSelf: "end" }}>
+          {t.rollPrefix} {diceCount}d{sides}
+        </button>
+      </div>
+
+      {diceResult && (
+        <div className="tool-combined-results">
+          <section>
+            <div className="flex items-center gap-2" style={{ flexWrap: "wrap" }}>
+              {diceResult.map((value, i) => (
+                <span
+                  key={i}
+                  aria-label={t.die(value)}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    minWidth: "44px",
+                    height: "44px",
+                    borderRadius: "10px",
+                    border: "1px solid var(--border)",
+                    fontWeight: 800,
+                    fontSize: "18px",
+                  }}
+                >
+                  {value}
+                </span>
               ))}
-            </select>
-          </label>
-          <button type="button" className="tool-button-secondary" onClick={handleRoll} style={{ alignSelf: "end" }}>
-            {t.rollPrefix} {diceCount}d{sides}
-          </button>
+            </div>
+            <p style={{ margin: "12px 0 0", fontWeight: 800, fontSize: "18px" }}>
+              {t.total}: {total}
+            </p>
+          </section>
         </div>
+      )}
 
-        <div className="tool-grid" style={{ marginTop: "24px" }}>
-          <button type="button" className="tool-button-secondary" onClick={handleFlip}>
-            {t.flip}
-          </button>
-        </div>
-
-        <p style={{ margin: "16px 0 0", fontSize: "12px", color: "var(--text-secondary)" }}>{t.footer}</p>
+      <div className="tool-grid" style={{ marginTop: "24px" }}>
+        <button type="button" className="tool-button-secondary" onClick={handleFlip}>
+          {t.flip}
+        </button>
       </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
+      {coinResult && (
+        <div className="tool-combined-results">
+          <section>
+            <h3 className="m-0 text-2xl font-bold text-gray-800">
+              {coinResult === "heads" ? t.heads : t.tails}
+            </h3>
+          </section>
         </div>
-        {diceResult && (
-          <div className="tool-combined-results">
-            <section>
-              <div className="flex items-center gap-2" style={{ flexWrap: "wrap" }}>
-                {diceResult.map((value, i) => (
-                  <span
-                    key={i}
-                    aria-label={t.die(value)}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      minWidth: "44px",
-                      height: "44px",
-                      borderRadius: "10px",
-                      border: "1px solid var(--border)",
-                      fontWeight: 800,
-                      fontSize: "18px",
-                    }}
-                  >
-                    {value}
-                  </span>
-                ))}
-              </div>
-              <p style={{ margin: "12px 0 0", fontWeight: 800, fontSize: "18px" }}>
-                {t.total}: {total}
-              </p>
-            </section>
-          </div>
-        )}
+      )}
 
-        {coinResult && (
-          <div className="tool-combined-results">
-            <section>
-              <h3 className="m-0 text-2xl font-bold text-gray-800">
-                {coinResult === "heads" ? t.heads : t.tails}
-              </h3>
-            </section>
-          </div>
-        )}
+      {!diceResult && !coinResult && (
+        <div className="tool-empty">
+          <p>{t.empty}</p>
+        </div>
+      )}
 
-        {!diceResult && !coinResult && (
-          <div className="tool-empty">
-            <p>{t.empty}</p>
-          </div>
-        )}
-      </div>
+      <p style={{ margin: "16px 0 0", fontSize: "12px", color: "var(--text-secondary)" }}>{t.footer}</p>
     </div>
   );
 }

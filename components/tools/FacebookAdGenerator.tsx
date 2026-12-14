@@ -27,7 +27,6 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Tus anuncios aparecerán aquí",
     emptyText: "Escribe tu producto o servicio para generar 5 variaciones de anuncios.",
-    previewLabel: "Vista previa",
     titles: "Títulos atractivos",
     bodies: "Textos principales",
     ctas: "Llamadas a la acción (CTA)",
@@ -67,7 +66,6 @@ const copy = {
     copied: "Copied",
     emptyTitle: "Your ads will appear here",
     emptyText: "Enter your product or service to generate 5 ad variations.",
-    previewLabel: "Preview",
     titles: "Catchy Titles",
     bodies: "Primary Texts",
     ctas: "Calls to Action (CTA)",
@@ -107,7 +105,6 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Seus anúncios aparecerão aqui",
     emptyText: "Digite seu produto ou serviço para gerar 5 variações de anúncios.",
-    previewLabel: "Visualização",
     titles: "Títulos atrativos",
     bodies: "Textos principais",
     ctas: "Chamadas para ação (CTA)",
@@ -163,82 +160,75 @@ export default function FacebookAdGenerator({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field" style={{ gridColumn: "span 2" }}>
-            <span>{t.product}</span>
-            <input
-              value={product}
-              onChange={(event) => setProduct(event.target.value)}
-              placeholder={t.productPlaceholder}
-            />
-          </label>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field" style={{ gridColumn: "span 2" }}>
+          <span>{t.product}</span>
+          <input
+            value={product}
+            onChange={(event) => setProduct(event.target.value)}
+            placeholder={t.productPlaceholder}
+          />
+        </label>
 
-          <label className="tool-field">
-            <span>{t.audience}</span>
-            <input
-              value={audience}
-              onChange={(event) => setAudience(event.target.value)}
-              placeholder={t.audiencePlaceholder}
-            />
-          </label>
+        <label className="tool-field">
+          <span>{t.audience}</span>
+          <input
+            value={audience}
+            onChange={(event) => setAudience(event.target.value)}
+            placeholder={t.audiencePlaceholder}
+          />
+        </label>
 
-          <label className="tool-field">
-            <span>{t.objective}</span>
-            <select value={objective} onChange={(event) => setObjective(event.target.value)}>
-              {objectives[lang].map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-
-        <div className="tool-actions">
-          <button type="button" className="tool-button" onClick={generate}>
-            {t.generate}
-          </button>
-          <button type="button" className="tool-button-secondary" onClick={clear}>
-            {t.clear}
-          </button>
-        </div>
-      </div>
-
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
-        {results ? (
-          <div className="tool-results" style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
-            {[
-              { label: t.titles, items: results.titles },
-              { label: t.bodies, items: results.bodies },
-              { label: t.ctas, items: results.ctas },
-            ].map((section, idx) => (
-              <div key={idx} style={{ backgroundColor: "var(--surface)", padding: "20px", borderRadius: "12px", border: "1px solid var(--border)" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
-                  <h3 style={{ margin: 0, fontSize: "18px", fontWeight: 700 }}>{section.label}</h3>
-                  <CopyButton text={section.items.join("\n\n")} label={t.copy} copiedLabel={t.copied} />
-                </div>
-                <ul style={{ padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: "10px" }}>
-                  {section.items.map((item, i) => (
-                    <li key={i} style={{ padding: "10px", backgroundColor: "var(--surface)", borderRadius: "8px", fontSize: "15px" }}>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+        <label className="tool-field">
+          <span>{t.objective}</span>
+          <select value={objective} onChange={(event) => setObjective(event.target.value)}>
+            {objectives[lang].map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
             ))}
-          </div>
-        ) : (
-          <div className="tool-empty">
-            <strong>{t.emptyTitle}</strong>
-            <p>{t.emptyText}</p>
-          </div>
-        )}
+          </select>
+        </label>
       </div>
+
+      <div className="tool-actions">
+        <button type="button" className="tool-button" onClick={generate}>
+          {t.generate}
+        </button>
+        <button type="button" className="tool-button-secondary" onClick={clear}>
+          {t.clear}
+        </button>
+      </div>
+
+      {results ? (
+        <div className="tool-results" style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+          {[
+            { label: t.titles, items: results.titles },
+            { label: t.bodies, items: results.bodies },
+            { label: t.ctas, items: results.ctas },
+          ].map((section, idx) => (
+            <div key={idx} style={{ backgroundColor: "var(--surface)", padding: "20px", borderRadius: "12px", border: "1px solid var(--border)" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
+                <h3 style={{ margin: 0, fontSize: "18px", fontWeight: 700 }}>{section.label}</h3>
+                <CopyButton text={section.items.join("\n\n")} label={t.copy} copiedLabel={t.copied} />
+              </div>
+              <ul style={{ padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: "10px" }}>
+                {section.items.map((item, i) => (
+                  <li key={i} style={{ padding: "10px", backgroundColor: "var(--surface)", borderRadius: "8px", fontSize: "15px" }}>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="tool-empty">
+          <strong>{t.emptyTitle}</strong>
+          <p>{t.emptyText}</p>
+        </div>
+      )}
     </div>
   );
 }

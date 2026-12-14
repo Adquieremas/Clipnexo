@@ -30,7 +30,6 @@ const COPY = {
     payment: "Pago",
     balance: "Saldo",
     invalid: "Introduce un monto, tasa y plazo válidos.",
-    previewLabel: "Vista previa",
   },
   en: {
     amountLabel: "Loan amount",
@@ -52,7 +51,6 @@ const COPY = {
     payment: "Payment",
     balance: "Balance",
     invalid: "Enter a valid amount, rate, and term.",
-    previewLabel: "Preview",
   },
   pt: {
     amountLabel: "Valor do empréstimo",
@@ -74,7 +72,6 @@ const COPY = {
     payment: "Pagamento",
     balance: "Saldo",
     invalid: "Informe um valor, taxa e prazo válidos.",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -167,8 +164,7 @@ export default function LoanCalculator({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
+    <div className="tool-card">
       <div className="tool-grid">
         <label className="tool-field">
           <span>{t.amountLabel}</span>
@@ -194,12 +190,7 @@ export default function LoanCalculator({ lang }: Props) {
           <input type="number" value={extraPayment} onChange={(e) => setExtraPayment(e.target.value)} />
         </label>
       </div>
-      </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
       {result ? (
         <div className="tool-combined-results">
           <section>
@@ -263,7 +254,6 @@ export default function LoanCalculator({ lang }: Props) {
           <strong>{t.invalid}</strong>
         </div>
       )}
-      </div>
     </div>
   );
 }

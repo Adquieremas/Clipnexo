@@ -22,7 +22,6 @@ const COPY = {
     resultsTitle: "Horas recomendadas",
     cycles: (n: number) => `${n} ciclos`,
     invalid: "Indica una hora válida.",
-    previewLabel: "Vista previa",
   },
   en: {
     modeLabel: "I want to calculate",
@@ -32,7 +31,6 @@ const COPY = {
     resultsTitle: "Recommended times",
     cycles: (n: number) => `${n} cycles`,
     invalid: "Enter a valid time.",
-    previewLabel: "Preview",
   },
   pt: {
     modeLabel: "Quero calcular",
@@ -42,7 +40,6 @@ const COPY = {
     resultsTitle: "Horários recomendados",
     cycles: (n: number) => `${n} ciclos`,
     invalid: "Informe um horário válido.",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -80,56 +77,49 @@ export default function SleepCycleCalculator({ lang }: Props) {
   }, [time, mode]);
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-            <span>{t.modeLabel}</span>
-            <select value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
-              <option value="wakeUp">{t.modeWakeUp}</option>
-              <option value="bedtime">{t.modeBedtime}</option>
-            </select>
-          </label>
-          <label className="tool-field">
-            <span>{t.timeLabel}</span>
-            <input type="time" value={time} onChange={(e) => setTime(e.target.value)} />
-          </label>
-        </div>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+          <span>{t.modeLabel}</span>
+          <select value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
+            <option value="wakeUp">{t.modeWakeUp}</option>
+            <option value="bedtime">{t.modeBedtime}</option>
+          </select>
+        </label>
+        <label className="tool-field">
+          <span>{t.timeLabel}</span>
+          <input type="time" value={time} onChange={(e) => setTime(e.target.value)} />
+        </label>
       </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
+      {results ? (
+        <div className="tool-combined-results">
+          <section>
+            <h4 style={{ margin: "0 0 10px", fontSize: "14px" }}>{t.resultsTitle}</h4>
+            <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+              {results.map((r) => (
+                <div
+                  key={r.cycles}
+                  className="flex justify-between items-center"
+                  style={{
+                    padding: "10px 14px",
+                    borderRadius: "8px",
+                    background: "var(--surface)",
+                    border: "1px solid var(--border)",
+                  }}
+                >
+                  <span style={{ fontSize: "18px", fontWeight: 700 }}>{r.time}</span>
+                  <span style={{ fontSize: "13px", color: "var(--text-secondary)" }}>{t.cycles(r.cycles)}</span>
+                </div>
+              ))}
+            </div>
+          </section>
         </div>
-        {results ? (
-          <div className="tool-combined-results">
-            <section>
-              <h4 style={{ margin: "0 0 10px", fontSize: "14px" }}>{t.resultsTitle}</h4>
-              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                {results.map((r) => (
-                  <div
-                    key={r.cycles}
-                    className="flex justify-between items-center"
-                    style={{
-                      padding: "10px 14px",
-                      borderRadius: "8px",
-                      background: "var(--surface)",
-                      border: "1px solid var(--border)",
-                    }}
-                  >
-                    <span style={{ fontSize: "18px", fontWeight: 700 }}>{r.time}</span>
-                    <span style={{ fontSize: "13px", color: "var(--text-secondary)" }}>{t.cycles(r.cycles)}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
-          </div>
-        ) : (
-          <div className="tool-empty">
-            <strong>{t.invalid}</strong>
-          </div>
-        )}
-      </div>
+      ) : (
+        <div className="tool-empty">
+          <strong>{t.invalid}</strong>
+        </div>
+      )}
     </div>
   );
 }

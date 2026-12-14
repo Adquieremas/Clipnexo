@@ -38,7 +38,6 @@ const strings = {
     noResult: "Parafrasea un texto primero.",
     downloaded: "Descargado",
     disclaimer: "Usa esta herramienta como apoyo para mejorar tu redacción. No la uses para copiar trabajos ajenos.",
-    previewLabel: "Vista previa",
   },
   en: {
     placeholder: "Type or paste the text you want to paraphrase...",
@@ -68,7 +67,6 @@ const strings = {
     noResult: "Paraphrase a text first.",
     downloaded: "Downloaded",
     disclaimer: "Use this tool as support to improve your writing. Do not use it to copy others' work.",
-    previewLabel: "Preview",
   },
   pt: {
     placeholder: "Digite ou cole o texto que deseja parafrasear...",
@@ -98,7 +96,6 @@ const strings = {
     noResult: "Parafraseie um texto primeiro.",
     downloaded: "Baixado",
     disclaimer: "Use esta ferramenta como apoio para melhorar sua redação. Não a use para copiar trabalhos de terceiros.",
-    previewLabel: "Visualização",
   },
 };
 
@@ -340,8 +337,8 @@ export default function TextParaphraser({ lang }: Props) {
   ];
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col" style={{ gap: "24px" }}>
+    <div className="tool-card">
+      <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
         {/* Textarea */}
         <textarea
           ref={textareaRef}
@@ -419,38 +416,6 @@ export default function TextParaphraser({ lang }: Props) {
           <button type="button" className="tool-button-secondary" onClick={handleClear} style={{ minHeight: "44px", flex: "1 0 auto", maxWidth: "160px" }}>{t.clearBtn}</button>
         </div>
 
-        {/* Disclaimer */}
-        <div style={{
-          padding: "12px 16px",
-          borderRadius: "8px",
-          backgroundColor: "var(--surface)",
-          border: "1px solid var(--border)",
-          fontSize: "13px",
-          color: "var(--text-secondary)",
-          lineHeight: "1.5",
-        }}>
-          {t.disclaimer}
-        </div>
-
-        {/* Privacy notice */}
-        <div style={{
-          padding: "12px 16px",
-          borderRadius: "8px",
-          backgroundColor: "var(--surface)",
-          border: "1px solid var(--border)",
-          fontSize: "13px",
-          color: "var(--text-secondary)",
-          lineHeight: "1.5",
-        }}>
-          {t.privacy}
-        </div>
-      </div>
-
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
-
         {/* Feedback */}
         {feedback && (
           <div
@@ -524,6 +489,32 @@ export default function TextParaphraser({ lang }: Props) {
             ))}
           </div>
         )}
+
+        {/* Disclaimer */}
+        <div style={{
+          padding: "12px 16px",
+          borderRadius: "8px",
+          backgroundColor: "var(--surface)",
+          border: "1px solid var(--border)",
+          fontSize: "13px",
+          color: "var(--text-secondary)",
+          lineHeight: "1.5",
+        }}>
+          {t.disclaimer}
+        </div>
+
+        {/* Privacy notice */}
+        <div style={{
+          padding: "12px 16px",
+          borderRadius: "8px",
+          backgroundColor: "var(--surface)",
+          border: "1px solid var(--border)",
+          fontSize: "13px",
+          color: "var(--text-secondary)",
+          lineHeight: "1.5",
+        }}>
+          {t.privacy}
+        </div>
       </div>
     </div>
   );

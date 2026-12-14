@@ -23,7 +23,6 @@ const COPY = {
     noChanges: "Los textos son idénticos.",
     emptyTitle: "Las diferencias aparecerán aquí",
     emptyText: "Pega dos versiones de un texto para ver qué cambió.",
-    previewLabel: "Vista previa",
   },
   en: {
     original: "Original",
@@ -38,7 +37,6 @@ const COPY = {
     noChanges: "The texts are identical.",
     emptyTitle: "Differences will appear here",
     emptyText: "Paste two versions of a text to see what changed.",
-    previewLabel: "Preview",
   },
   pt: {
     original: "Original",
@@ -53,7 +51,6 @@ const COPY = {
     noChanges: "Os textos são idênticos.",
     emptyTitle: "As diferenças aparecerão aqui",
     emptyText: "Cole duas versões de um texto para ver o que mudou.",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -134,8 +131,7 @@ export default function TextDiff({ lang }: Props) {
   const hasChanges = diff?.ops.some((op) => op.type !== "equal") ?? false;
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
+    <div className="tool-card">
       <div className="tool-grid">
         <label className="tool-field">
           <span>{t.original}</span>
@@ -178,12 +174,7 @@ export default function TextDiff({ lang }: Props) {
           {t.swap}
         </button>
       </div>
-      </div>
 
-      <div className="tool-preview-col">
-      <div className="tool-preview-label">
-        <span>{t.previewLabel}</span>
-      </div>
       {diff ? (
         <div className="tool-combined-results">
           <section style={{ gridColumn: "1 / -1" }}>
@@ -225,7 +216,6 @@ export default function TextDiff({ lang }: Props) {
           <p>{t.emptyText}</p>
         </div>
       )}
-      </div>
     </div>
   );
 }

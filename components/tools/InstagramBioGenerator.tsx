@@ -33,7 +33,6 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Tus bios aparecerán aquí",
     emptyText: "Escribe tu nombre o marca y elige el tono para generar ideas.",
-    previewLabel: "Vista previa",
     yes: "Sí",
     no: "No",
     cta: "👇 ¡Escríbeme!",
@@ -60,7 +59,6 @@ const copy = {
     copied: "Copied",
     emptyTitle: "Your bios will appear here",
     emptyText: "Enter your name or brand and choose options to generate ideas.",
-    previewLabel: "Preview",
     yes: "Yes",
     no: "No",
     cta: "👇 Let's talk!",
@@ -87,7 +85,6 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Suas bios aparecerão aqui",
     emptyText: "Digite seu nome ou marca e escolha as opções para gerar ideias.",
-    previewLabel: "Visualização",
     yes: "Sim",
     no: "Não",
     cta: "👇 Fale comigo!",
@@ -143,79 +140,72 @@ export default function InstagramBioGenerator({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field" style={{ gridColumn: "span 2" }}>
-            <span>{t.brand}</span>
-            <input
-              value={brand}
-              onChange={(event) => setBrand(event.target.value)}
-              placeholder={t.brandPlaceholder}
-            />
-          </label>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field" style={{ gridColumn: "span 2" }}>
+          <span>{t.brand}</span>
+          <input
+            value={brand}
+            onChange={(event) => setBrand(event.target.value)}
+            placeholder={t.brandPlaceholder}
+          />
+        </label>
 
-          <label className="tool-field">
-            <span>{t.niche}</span>
-            <select value={niche} onChange={(event) => setNiche(event.target.value)}>
-              {niches[lang].map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="tool-field">
-            <span>{t.tone}</span>
-            <select value={tone} onChange={(event) => setTone(event.target.value)}>
-              {tones[lang].map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="tool-field">
-            <span>{t.includeCta}</span>
-            <select
-              value={includeCta ? "yes" : "no"}
-              onChange={(event) => setIncludeCta(event.target.value === "yes")}
-            >
-              <option value="yes">{t.yes}</option>
-              <option value="no">{t.no}</option>
-            </select>
-          </label>
-        </div>
-
-        <div className="tool-actions">
-          <button type="button" className="tool-button" onClick={generate}>
-            {t.generate}
-          </button>
-          <button type="button" className="tool-button-secondary" onClick={clear}>
-            {t.clear}
-          </button>
-        </div>
-      </div>
-
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
-        {results.length ? (
-          <div className="tool-results" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "20px" }}>
-            {results.map((bio, index) => (
-              <ResultCard key={index} text={bio} copyLabel={t.copy} copiedLabel={t.copied} />
+        <label className="tool-field">
+          <span>{t.niche}</span>
+          <select value={niche} onChange={(event) => setNiche(event.target.value)}>
+            {niches[lang].map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
             ))}
-          </div>
-        ) : (
-          <div className="tool-empty">
-            <strong>{t.emptyTitle}</strong>
-            <p>{t.emptyText}</p>
-          </div>
-        )}
+          </select>
+        </label>
+
+        <label className="tool-field">
+          <span>{t.tone}</span>
+          <select value={tone} onChange={(event) => setTone(event.target.value)}>
+            {tones[lang].map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="tool-field">
+          <span>{t.includeCta}</span>
+          <select
+            value={includeCta ? "yes" : "no"}
+            onChange={(event) => setIncludeCta(event.target.value === "yes")}
+          >
+            <option value="yes">{t.yes}</option>
+            <option value="no">{t.no}</option>
+          </select>
+        </label>
       </div>
+
+      <div className="tool-actions">
+        <button type="button" className="tool-button" onClick={generate}>
+          {t.generate}
+        </button>
+        <button type="button" className="tool-button-secondary" onClick={clear}>
+          {t.clear}
+        </button>
+      </div>
+
+      {results.length ? (
+        <div className="tool-results" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "20px" }}>
+          {results.map((bio, index) => (
+            <ResultCard key={index} text={bio} copyLabel={t.copy} copiedLabel={t.copied} />
+          ))}
+        </div>
+      ) : (
+        <div className="tool-empty">
+          <strong>{t.emptyTitle}</strong>
+          <p>{t.emptyText}</p>
+        </div>
+      )}
     </div>
   );
 }

@@ -18,7 +18,6 @@ const copy: Record<string, {
   perMonth: string;
   daily: string;
   monthly: string;
-  previewLabel: string;
 }> = {
   es: {
     views: "Vistas al mes",
@@ -31,7 +30,6 @@ const copy: Record<string, {
     perMonth: "Por mes",
     daily: "diarios",
     monthly: "mensuales",
-    previewLabel: "Vista previa",
   },
   en: {
     views: "Views per month",
@@ -44,7 +42,6 @@ const copy: Record<string, {
     perMonth: "Per month",
     daily: "daily",
     monthly: "monthly",
-    previewLabel: "Preview",
   },
   pt: {
     views: "Visualizações por mês",
@@ -57,7 +54,6 @@ const copy: Record<string, {
     perMonth: "Por mês",
     daily: "diários",
     monthly: "mensais",
-    previewLabel: "Visualização",
   },
 };
 
@@ -75,65 +71,60 @@ export default function YouTubeMoneyCalculator({ lang }: Props) {
   const daily = monthly / 30;
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid two">
-          <label className="tool-field">
-            <span>{t.views}</span>
-            <input
-              type="number"
-              value={views}
-              onChange={(e) => setViews(e.target.value)}
-              placeholder="100,000"
-            />
-          </label>
+    <div className="tool-card">
+      <div className="tool-grid two">
+        <label className="tool-field">
+          <span>{t.views}</span>
+          <input
+            type="number"
+            value={views}
+            onChange={(e) => setViews(e.target.value)}
+            placeholder="100,000"
+          />
+        </label>
 
-          <label className="tool-field">
-            <span>{t.rpm}</span>
-            <input
-              type="number"
-              step="0.1"
-              value={rpm}
-              onChange={(e) => setRpm(e.target.value)}
-            />
-          </label>
+        <label className="tool-field">
+          <span>{t.rpm}</span>
+          <input
+            type="number"
+            step="0.1"
+            value={rpm}
+            onChange={(e) => setRpm(e.target.value)}
+          />
+        </label>
 
-          <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-            <span>{t.pct}</span>
-            <input
-              type="range"
-              min="0"
-              max="100"
-              value={percentage}
-              onChange={(e) => setPercentage(e.target.value)}
-              style={{
-                width: "100%",
-                height: 8,
-                borderRadius: 999,
-                accentColor: "#262183",
-                cursor: "pointer",
-              }}
-            />
-            <span
-              style={{
-                fontSize: 14,
-                fontWeight: 700,
-                color: "#bdb9f9",
-                marginTop: 4,
-              }}
-            >
-              {percentage}%
-            </span>
-          </label>
-        </div>
+        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+          <span>{t.pct}</span>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value={percentage}
+            onChange={(e) => setPercentage(e.target.value)}
+            style={{
+              width: "100%",
+              height: 8,
+              borderRadius: 999,
+              accentColor: "#262183",
+              cursor: "pointer",
+            }}
+          />
+          <span
+            style={{
+              fontSize: 14,
+              fontWeight: 700,
+              color: "#bdb9f9",
+              marginTop: 4,
+            }}
+          >
+            {percentage}%
+          </span>
+        </label>
       </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
-        <div
+      <div
         style={{
+          marginTop: 24,
           background: "var(--accent)",
           borderRadius: 18,
           padding: 32,
@@ -244,7 +235,6 @@ export default function YouTubeMoneyCalculator({ lang }: Props) {
         >
           {t.footer}
         </p>
-        </div>
       </div>
     </div>
   );

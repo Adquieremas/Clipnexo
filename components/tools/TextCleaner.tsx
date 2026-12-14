@@ -53,7 +53,6 @@ const COPY = {
     copied: "Copiado",
     emptyTitle: "Tu texto limpio aparecerá aquí",
     emptyText: "Pega texto y elige las operaciones para limpiarlo, ordenarlo o quitar contenido no deseado.",
-    previewLabel: "Vista previa",
   },
   en: {
     inputLabel: "Input",
@@ -85,7 +84,6 @@ const COPY = {
     copied: "Copied",
     emptyTitle: "Your cleaned text will appear here",
     emptyText: "Paste text and choose the operations to clean, sort, or remove unwanted content.",
-    previewLabel: "Preview",
   },
   pt: {
     inputLabel: "Entrada",
@@ -117,7 +115,6 @@ const COPY = {
     copied: "Copiado",
     emptyTitle: "Seu texto limpo aparecerá aqui",
     emptyText: "Cole o texto e escolha as operações para limpar, ordenar ou remover conteúdo indesejado.",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -256,8 +253,7 @@ export default function TextCleaner({ lang }: Props) {
   const outputLineCount = input ? output.split("\n").length : 0;
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
+    <div className="tool-card">
       <div className="tool-grid">
         <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
           <span>{t.inputLabel}</span>
@@ -358,38 +354,32 @@ export default function TextCleaner({ lang }: Props) {
           <span>{t.smartQuotesLabel}</span>
         </label>
       </div>
-      </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
+      {input ? (
+        <div className="tool-combined-results">
+          <section>
+            <div className="flex justify-between items-center mb-2">
+              <h3 className="m-0 text-xl font-bold text-gray-800">{t.linesCount(outputLineCount)}</h3>
+              <CopyButton text={output} label={t.copy} copiedLabel={t.copied} />
+            </div>
+            <div
+              style={{
+                padding: "16px",
+                borderRadius: "12px",
+                background: "var(--surface)",
+                border: "1px solid var(--border)",
+              }}
+            >
+              <p style={{ margin: 0, fontSize: "15px", whiteSpace: "pre-wrap" }}>{output}</p>
+            </div>
+          </section>
         </div>
-        {input ? (
-          <div className="tool-combined-results">
-            <section>
-              <div className="flex justify-between items-center mb-2">
-                <h3 className="m-0 text-xl font-bold text-gray-800">{t.linesCount(outputLineCount)}</h3>
-                <CopyButton text={output} label={t.copy} copiedLabel={t.copied} />
-              </div>
-              <div
-                style={{
-                  padding: "16px",
-                  borderRadius: "12px",
-                  background: "var(--surface)",
-                  border: "1px solid var(--border)",
-                }}
-              >
-                <p style={{ margin: 0, fontSize: "15px", whiteSpace: "pre-wrap" }}>{output}</p>
-              </div>
-            </section>
-          </div>
-        ) : (
-          <div className="tool-empty">
-            <strong>{t.emptyTitle}</strong>
-            <p>{t.emptyText}</p>
-          </div>
-        )}
-      </div>
+      ) : (
+        <div className="tool-empty">
+          <strong>{t.emptyTitle}</strong>
+          <p>{t.emptyText}</p>
+        </div>
+      )}
     </div>
   );
 }

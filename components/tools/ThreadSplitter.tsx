@@ -41,7 +41,6 @@ const strings = {
     limitLabel: (n: number) => `límite de ${n} caracteres`,
     emptyTitle: "Tus publicaciones aparecerán aquí",
     emptyText: "Escribe un texto largo para dividirlo automáticamente en publicaciones numeradas según el límite de cada plataforma.",
-    previewLabel: "Vista previa",
   },
   en: {
     label: "Long text",
@@ -64,7 +63,6 @@ const strings = {
     limitLabel: (n: number) => `${n} character limit`,
     emptyTitle: "Your posts will appear here",
     emptyText: "Type a long text to automatically split it into numbered posts based on each platform's limit.",
-    previewLabel: "Preview",
   },
   pt: {
     label: "Texto longo",
@@ -87,7 +85,6 @@ const strings = {
     limitLabel: (n: number) => `limite de ${n} caracteres`,
     emptyTitle: "Suas publicações aparecerão aqui",
     emptyText: "Digite um texto longo para dividi-lo automaticamente em publicações numeradas de acordo com o limite de cada plataforma.",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -172,8 +169,7 @@ export default function ThreadSplitter({ lang }: Props) {
   }, [text, limit, numbering]);
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
+    <div className="tool-card">
       <div className="tool-grid">
         <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
           <span>{t.label}</span>
@@ -205,12 +201,7 @@ export default function ThreadSplitter({ lang }: Props) {
           </select>
         </label>
       </div>
-      </div>
 
-      <div className="tool-preview-col">
-      <div className="tool-preview-label">
-        <span>{t.previewLabel}</span>
-      </div>
       {posts.length > 0 ? (
         <div className="tool-combined-results">
           <section>
@@ -248,7 +239,6 @@ export default function ThreadSplitter({ lang }: Props) {
           <p>{t.emptyText}</p>
         </div>
       )}
-      </div>
     </div>
   );
 }

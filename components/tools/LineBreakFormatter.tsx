@@ -30,7 +30,6 @@ const COPY = {
     counter: (n: number) => `${n} / 2,200 caracteres (Instagram)`,
     emptyTitle: "Tu texto formateado aparecerá aquí",
     emptyText: "Escribe tu caption para mantener los saltos de línea y mover los hashtags al final automáticamente.",
-    previewLabel: "Vista previa",
   },
   en: {
     keepBlankLabel: "Keep blank lines (Instagram-safe)",
@@ -48,7 +47,6 @@ const COPY = {
     counter: (n: number) => `${n} / 2,200 characters (Instagram)`,
     emptyTitle: "Your formatted text will appear here",
     emptyText: "Type your caption to keep blank lines and move hashtags to the end automatically.",
-    previewLabel: "Preview",
   },
   pt: {
     keepBlankLabel: "Manter linhas em branco (seguro para Instagram)",
@@ -66,7 +64,6 @@ const COPY = {
     counter: (n: number) => `${n} / 2.200 caracteres (Instagram)`,
     emptyTitle: "Seu texto formatado aparecerá aqui",
     emptyText: "Digite sua legenda para manter as quebras de linha e mover as hashtags para o final automaticamente.",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -150,8 +147,7 @@ export default function LineBreakFormatter({ lang }: Props) {
   );
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
+    <div className="tool-card">
       <div className="tool-grid">
         <label className="tool-field tool-checkbox-field">
           <input type="checkbox" checked={keepBlank} onChange={(e) => setKeepBlank(e.target.checked)} />
@@ -193,38 +189,32 @@ export default function LineBreakFormatter({ lang }: Props) {
           />
         </label>
       </div>
-      </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
+      {text ? (
+        <div className="tool-combined-results">
+          <section>
+            <div className="flex justify-between items-center mb-2">
+              <h3 className="m-0 text-xl font-bold text-gray-800">{t.counter(formatted.length)}</h3>
+              <CopyButton text={formatted} label={t.copy} copiedLabel={t.copied} />
+            </div>
+            <div
+              style={{
+                padding: "16px",
+                borderRadius: "12px",
+                background: "var(--surface)",
+                border: "1px solid var(--border)",
+              }}
+            >
+              <p style={{ margin: 0, fontSize: "15px", whiteSpace: "pre-wrap" }}>{formatted}</p>
+            </div>
+          </section>
         </div>
-        {text ? (
-          <div className="tool-combined-results">
-            <section>
-              <div className="flex justify-between items-center mb-2">
-                <h3 className="m-0 text-xl font-bold text-gray-800">{t.counter(formatted.length)}</h3>
-                <CopyButton text={formatted} label={t.copy} copiedLabel={t.copied} />
-              </div>
-              <div
-                style={{
-                  padding: "16px",
-                  borderRadius: "12px",
-                  background: "var(--surface)",
-                  border: "1px solid var(--border)",
-                }}
-              >
-                <p style={{ margin: 0, fontSize: "15px", whiteSpace: "pre-wrap" }}>{formatted}</p>
-              </div>
-            </section>
-          </div>
-        ) : (
-          <div className="tool-empty">
-            <strong>{t.emptyTitle}</strong>
-            <p>{t.emptyText}</p>
-          </div>
-        )}
-      </div>
+      ) : (
+        <div className="tool-empty">
+          <strong>{t.emptyTitle}</strong>
+          <p>{t.emptyText}</p>
+        </div>
+      )}
     </div>
   );
 }

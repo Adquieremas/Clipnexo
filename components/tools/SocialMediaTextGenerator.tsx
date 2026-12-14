@@ -13,7 +13,6 @@ type LangLabels = {
   copyAll: string;
   characters: string;
   words: string;
-  previewLabel: string;
   toneOptions: { value: string; label: string }[];
 };
 
@@ -36,7 +35,6 @@ const labels: Record<string, LangLabels> = {
       { value: "educativo", label: "Educativo" },
       { value: "directo", label: "Directo" },
     ],
-    previewLabel: "Vista previa",
   },
   en: {
     topic: "Topic or idea",
@@ -56,7 +54,6 @@ const labels: Record<string, LangLabels> = {
       { value: "educativo", label: "Educational" },
       { value: "directo", label: "Direct" },
     ],
-    previewLabel: "Preview",
   },
   pt: {
     topic: "Tema ou ideia",
@@ -76,7 +73,6 @@ const labels: Record<string, LangLabels> = {
       { value: "educativo", label: "Educativo" },
       { value: "directo", label: "Direto" },
     ],
-    previewLabel: "Visualização",
   },
 };
 
@@ -240,97 +236,90 @@ export default function SocialMediaTextGenerator({ lang }: { lang: string }) {
   };
 
   return (
-    <div className="tool-card tool-card-split" style={{ marginTop: 16 }}>
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field" style={{ gridColumn: "span 2" }}>
-            {currentLabels.topic}
-            <input
-              type="text"
-              value={topic}
-              onChange={(e) => setTopic(e.target.value)}
-              placeholder={currentLabels.topic}
-            />
-          </label>
+    <div className="tool-card" style={{ marginTop: 16 }}>
+      <div className="tool-grid">
+        <label className="tool-field" style={{ gridColumn: "span 2" }}>
+          {currentLabels.topic}
+          <input
+            type="text"
+            value={topic}
+            onChange={(e) => setTopic(e.target.value)}
+            placeholder={currentLabels.topic}
+          />
+        </label>
 
-          <label className="tool-field">
-            {currentLabels.network}
-            <select value={network} onChange={(e) => setNetwork(e.target.value)}>
-              <option value="Facebook">Facebook</option>
-              <option value="Instagram">Instagram</option>
-              <option value="Twitter/X">Twitter/X</option>
-              <option value="LinkedIn">LinkedIn</option>
-              <option value="TikTok">TikTok</option>
-              <option value="General">General</option>
-            </select>
-          </label>
+        <label className="tool-field">
+          {currentLabels.network}
+          <select value={network} onChange={(e) => setNetwork(e.target.value)}>
+            <option value="Facebook">Facebook</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Twitter/X">Twitter/X</option>
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="TikTok">TikTok</option>
+            <option value="General">General</option>
+          </select>
+        </label>
 
-          <label className="tool-field">
-            {currentLabels.tone}
-            <select value={tone} onChange={(e) => setTone(e.target.value)}>
-              {currentLabels.toneOptions.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-
-        <div className="tool-actions">
-          <button
-            type="button"
-            className="tool-button"
-            onClick={handleGenerate}
-            disabled={!topic.trim()}
-          >
-            {currentLabels.generate}
-          </button>
-          <button type="button" className="tool-button-secondary" onClick={handleClear}>
-            {currentLabels.clear}
-          </button>
-        </div>
+        <label className="tool-field">
+          {currentLabels.tone}
+          <select value={tone} onChange={(e) => setTone(e.target.value)}>
+            {currentLabels.toneOptions.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{currentLabels.previewLabel}</span>
-        </div>
-        {results.length > 0 && (
-          <div className="tool-results">
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <h3
+      <div className="tool-actions">
+        <button
+          type="button"
+          className="tool-button"
+          onClick={handleGenerate}
+          disabled={!topic.trim()}
+        >
+          {currentLabels.generate}
+        </button>
+        <button type="button" className="tool-button-secondary" onClick={handleClear}>
+          {currentLabels.clear}
+        </button>
+      </div>
+
+      {results.length > 0 && (
+        <div className="tool-results">
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <h3
+              style={{
+                margin: 0,
+                color: "#c8d3e9",
+                fontSize: "21px",
+                fontWeight: 800,
+                lineHeight: 1.25,
+              }}
+            >
+              {currentLabels.results}
+            </h3>
+            <CopyButton text={results.join("\n\n")} label={currentLabels.copyAll} />
+          </div>
+          {results.map((r, i) => (
+            <div key={i}>
+              <ResultCard text={r} />
+              <span
                 style={{
-                  margin: 0,
-                  color: "#c8d3e9",
-                  fontSize: "21px",
-                  fontWeight: 800,
-                  lineHeight: 1.25,
+                  fontSize: "12px",
+                  color: "#d4d8dd",
+                  marginTop: 4,
+                  display: "inline-block",
                 }}
               >
-                {currentLabels.results}
-              </h3>
-              <CopyButton text={results.join("\n\n")} label={currentLabels.copyAll} />
+                {r.length} {currentLabels.characters} ·{" "}
+                {r.split(/\s+/).filter(Boolean).length} {currentLabels.words}
+              </span>
             </div>
-            {results.map((r, i) => (
-              <div key={i}>
-                <ResultCard text={r} />
-                <span
-                  style={{
-                    fontSize: "12px",
-                    color: "#d4d8dd",
-                    marginTop: 4,
-                    display: "inline-block",
-                  }}
-                >
-                  {r.length} {currentLabels.characters} ·{" "}
-                  {r.split(/\s+/).filter(Boolean).length} {currentLabels.words}
-                </span>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

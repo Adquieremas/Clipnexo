@@ -17,7 +17,6 @@ const COPY = {
     finalLabel: "Ingreso proyectado al final",
     totalLabel: "Ingreso acumulado total",
     invalid: "Escribe un ingreso actual positivo y un número de meses válido.",
-    previewLabel: "Vista previa",
   },
   en: {
     currentLabel: "Current monthly income",
@@ -28,7 +27,6 @@ const COPY = {
     finalLabel: "Projected income at the end",
     totalLabel: "Total accumulated income",
     invalid: "Type a positive current income and a valid number of months.",
-    previewLabel: "Preview",
   },
   pt: {
     currentLabel: "Renda mensal atual",
@@ -39,7 +37,6 @@ const COPY = {
     finalLabel: "Receita projetada no final",
     totalLabel: "Receita acumulada total",
     invalid: "Digite uma renda atual positiva e um número de meses válido.",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -75,63 +72,56 @@ export default function RevenueCalculator({ lang }: Props) {
   }, [current, growth, months]);
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field">
-            <span>{t.currentLabel}</span>
-            <input type="number" value={current} onChange={(e) => setCurrent(e.target.value)} />
-          </label>
-          <label className="tool-field">
-            <span>{t.growthLabel}</span>
-            <input type="number" value={growth} onChange={(e) => setGrowth(e.target.value)} />
-          </label>
-          <label className="tool-field">
-            <span>{t.monthsLabel}</span>
-            <input type="number" value={months} onChange={(e) => setMonths(e.target.value)} min={1} max={240} />
-          </label>
-        </div>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field">
+          <span>{t.currentLabel}</span>
+          <input type="number" value={current} onChange={(e) => setCurrent(e.target.value)} />
+        </label>
+        <label className="tool-field">
+          <span>{t.growthLabel}</span>
+          <input type="number" value={growth} onChange={(e) => setGrowth(e.target.value)} />
+        </label>
+        <label className="tool-field">
+          <span>{t.monthsLabel}</span>
+          <input type="number" value={months} onChange={(e) => setMonths(e.target.value)} min={1} max={240} />
+        </label>
       </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
-        {result ? (
-          <div className="tool-combined-results">
-            <section>
-              <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmt(result.final)}</h3>
-              <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.finalLabel}</p>
-              <p style={{ margin: 0 }}>
-                <strong>{t.totalLabel}:</strong> {fmt(result.total)}
-              </p>
-            </section>
+      {result ? (
+        <div className="tool-combined-results">
+          <section>
+            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmt(result.final)}</h3>
+            <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.finalLabel}</p>
+            <p style={{ margin: 0 }}>
+              <strong>{t.totalLabel}:</strong> {fmt(result.total)}
+            </p>
+          </section>
 
-            <div style={{ marginTop: "16px", maxHeight: "260px", overflowY: "auto" }}>
-              <table style={{ width: "100%", fontSize: "13px", borderCollapse: "collapse" }}>
-                <thead>
-                  <tr>
-                    <th style={{ textAlign: "left", padding: "6px 8px", borderBottom: "1px solid var(--border)" }}>{t.monthCol}</th>
-                    <th style={{ textAlign: "right", padding: "6px 8px", borderBottom: "1px solid var(--border)" }}>{t.revenueCol}</th>
+          <div style={{ marginTop: "16px", maxHeight: "260px", overflowY: "auto" }}>
+            <table style={{ width: "100%", fontSize: "13px", borderCollapse: "collapse" }}>
+              <thead>
+                <tr>
+                  <th style={{ textAlign: "left", padding: "6px 8px", borderBottom: "1px solid var(--border)" }}>{t.monthCol}</th>
+                  <th style={{ textAlign: "right", padding: "6px 8px", borderBottom: "1px solid var(--border)" }}>{t.revenueCol}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {result.rows.map((row) => (
+                  <tr key={row.month}>
+                    <td style={{ padding: "4px 8px", borderBottom: "1px solid var(--border)" }}>{row.month}</td>
+                    <td style={{ textAlign: "right", padding: "4px 8px", borderBottom: "1px solid var(--border)" }}>{fmt(row.revenue)}</td>
                   </tr>
-                </thead>
-                <tbody>
-                  {result.rows.map((row) => (
-                    <tr key={row.month}>
-                      <td style={{ padding: "4px 8px", borderBottom: "1px solid var(--border)" }}>{row.month}</td>
-                      <td style={{ textAlign: "right", padding: "4px 8px", borderBottom: "1px solid var(--border)" }}>{fmt(row.revenue)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
-        ) : (
-          <div className="tool-empty">
-            <strong>{t.invalid}</strong>
-          </div>
-        )}
-      </div>
+        </div>
+      ) : (
+        <div className="tool-empty">
+          <strong>{t.invalid}</strong>
+        </div>
+      )}
     </div>
   );
 }

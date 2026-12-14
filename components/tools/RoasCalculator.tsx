@@ -16,7 +16,6 @@ const COPY = {
     profit: "Ingresos menos gasto",
     formulaNote: "ROAS = ingresos ÷ gasto en anuncios",
     invalid: "Introduce un gasto e ingresos válidos.",
-    previewLabel: "Vista previa",
   },
   en: {
     spendLabel: "Ad spend",
@@ -26,7 +25,6 @@ const COPY = {
     profit: "Revenue minus spend",
     formulaNote: "ROAS = revenue ÷ ad spend",
     invalid: "Enter a valid spend and revenue.",
-    previewLabel: "Preview",
   },
   pt: {
     spendLabel: "Gasto com anúncios",
@@ -36,7 +34,6 @@ const COPY = {
     profit: "Receita menos gasto",
     formulaNote: "ROAS = receita ÷ gasto com anúncios",
     invalid: "Informe um gasto e receita válidos.",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -59,44 +56,37 @@ export default function RoasCalculator({ lang }: Props) {
   }, [spend, revenue]);
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field">
-            <span>{t.spendLabel}</span>
-            <input type="number" value={spend} onChange={(e) => setSpend(e.target.value)} />
-          </label>
-          <label className="tool-field">
-            <span>{t.revenueLabel}</span>
-            <input type="number" value={revenue} onChange={(e) => setRevenue(e.target.value)} />
-          </label>
-        </div>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field">
+          <span>{t.spendLabel}</span>
+          <input type="number" value={spend} onChange={(e) => setSpend(e.target.value)} />
+        </label>
+        <label className="tool-field">
+          <span>{t.revenueLabel}</span>
+          <input type="number" value={revenue} onChange={(e) => setRevenue(e.target.value)} />
+        </label>
       </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
+      {result ? (
+        <div className="tool-combined-results">
+          <section>
+            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmt(result.roas)}×</h3>
+            <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.roas}</p>
+            <p style={{ margin: 0 }}>
+              <strong>{t.roasPercent}:</strong> {fmt(result.roasPercent)}%
+            </p>
+            <p style={{ margin: "4px 0 0" }}>
+              <strong>{t.profit}:</strong> {fmt(result.profit)}
+            </p>
+            <p style={{ margin: "16px 0 0", fontSize: "12px", color: "var(--text-secondary)" }}>{t.formulaNote}</p>
+          </section>
         </div>
-        {result ? (
-          <div className="tool-combined-results">
-            <section>
-              <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmt(result.roas)}×</h3>
-              <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.roas}</p>
-              <p style={{ margin: 0 }}>
-                <strong>{t.roasPercent}:</strong> {fmt(result.roasPercent)}%
-              </p>
-              <p style={{ margin: "4px 0 0" }}>
-                <strong>{t.profit}:</strong> {fmt(result.profit)}
-              </p>
-              <p style={{ margin: "16px 0 0", fontSize: "12px", color: "var(--text-secondary)" }}>{t.formulaNote}</p>
-            </section>
-          </div>
-        ) : (
-          <div className="tool-empty">
-            <strong>{t.invalid}</strong>
-          </div>
-        )}
-      </div>
+      ) : (
+        <div className="tool-empty">
+          <strong>{t.invalid}</strong>
+        </div>
+      )}
     </div>
   );
 }

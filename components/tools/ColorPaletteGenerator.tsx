@@ -17,7 +17,6 @@ const strings = {
     randomize: "Color aleatorio",
     copy: "Copiar",
     copied: "¡Copiado!",
-    previewLabel: "Vista previa",
   },
   en: {
     baseLabel: "Base color",
@@ -26,7 +25,6 @@ const strings = {
     randomize: "Random color",
     copy: "Copy",
     copied: "Copied!",
-    previewLabel: "Preview",
   },
   pt: {
     baseLabel: "Cor base",
@@ -35,7 +33,6 @@ const strings = {
     randomize: "Cor aleatória",
     copy: "Copiar",
     copied: "Copiado!",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -131,8 +128,8 @@ export default function ColorPaletteGenerator({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
+    <div className="tool-card">
+      <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px" }}>
           <label className="tool-field">
             <span>{t.baseLabel}</span>
@@ -173,12 +170,7 @@ export default function ColorPaletteGenerator({ lang }: Props) {
             {t.randomize}
           </button>
         </div>
-      </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
-        </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: "10px" }}>
           {palette.map((hex, i) => (
             <button

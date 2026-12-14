@@ -26,7 +26,6 @@ const COPY = {
     errorLabel: "Expresión regular no válida",
     emptyTitle: "Tu resultado aparecerá aquí",
     emptyText: "Escribe qué buscar y con qué reemplazarlo para transformar tu texto al instante.",
-    previewLabel: "Vista previa",
   },
   en: {
     findLabel: "Find",
@@ -45,7 +44,6 @@ const COPY = {
     errorLabel: "Invalid regular expression",
     emptyTitle: "Your result will appear here",
     emptyText: "Type what to find and what to replace it with to transform your text instantly.",
-    previewLabel: "Preview",
   },
   pt: {
     findLabel: "Localizar",
@@ -64,7 +62,6 @@ const COPY = {
     errorLabel: "Expressão regular inválida",
     emptyTitle: "Seu resultado aparecerá aqui",
     emptyText: "Digite o que localizar e por que substituir para transformar seu texto instantaneamente.",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -112,88 +109,81 @@ export default function FindReplace({ lang }: Props) {
   }, [find, replace, isRegex, matchCase, wholeWords, input]);
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field">
-            <span>{t.findLabel}</span>
-            <input
-              type="text"
-              value={find}
-              onChange={(e) => setFind(e.target.value)}
-              placeholder={t.findPlaceholder}
-            />
-          </label>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field">
+          <span>{t.findLabel}</span>
+          <input
+            type="text"
+            value={find}
+            onChange={(e) => setFind(e.target.value)}
+            placeholder={t.findPlaceholder}
+          />
+        </label>
 
-          <label className="tool-field">
-            <span>{t.replaceLabel}</span>
-            <input
-              type="text"
-              value={replace}
-              onChange={(e) => setReplace(e.target.value)}
-              placeholder={t.replacePlaceholder}
-            />
-          </label>
+        <label className="tool-field">
+          <span>{t.replaceLabel}</span>
+          <input
+            type="text"
+            value={replace}
+            onChange={(e) => setReplace(e.target.value)}
+            placeholder={t.replacePlaceholder}
+          />
+        </label>
 
-          <label className="tool-field tool-checkbox-field">
-            <input type="checkbox" checked={isRegex} onChange={(e) => setIsRegex(e.target.checked)} />
-            <span>{t.regexLabel}</span>
-          </label>
+        <label className="tool-field tool-checkbox-field">
+          <input type="checkbox" checked={isRegex} onChange={(e) => setIsRegex(e.target.checked)} />
+          <span>{t.regexLabel}</span>
+        </label>
 
-          <label className="tool-field tool-checkbox-field">
-            <input type="checkbox" checked={matchCase} onChange={(e) => setMatchCase(e.target.checked)} />
-            <span>{t.caseLabel}</span>
-          </label>
+        <label className="tool-field tool-checkbox-field">
+          <input type="checkbox" checked={matchCase} onChange={(e) => setMatchCase(e.target.checked)} />
+          <span>{t.caseLabel}</span>
+        </label>
 
-          <label className="tool-field tool-checkbox-field">
-            <input type="checkbox" checked={wholeWords} onChange={(e) => setWholeWords(e.target.checked)} />
-            <span>{t.wholeWordLabel}</span>
-          </label>
+        <label className="tool-field tool-checkbox-field">
+          <input type="checkbox" checked={wholeWords} onChange={(e) => setWholeWords(e.target.checked)} />
+          <span>{t.wholeWordLabel}</span>
+        </label>
 
-          <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-            <span>{t.inputLabel}</span>
-            <textarea
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder={t.inputPlaceholder}
-              className="w-full h-48 p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none resize-none"
-            />
-          </label>
-        </div>
+        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+          <span>{t.inputLabel}</span>
+          <textarea
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder={t.inputPlaceholder}
+            className="w-full h-48 p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none resize-none"
+          />
+        </label>
       </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
+      {input ? (
+        <div className="tool-combined-results">
+          <section>
+            <div className="flex justify-between items-center mb-2">
+              <h3 className="m-0 text-xl font-bold text-gray-800">
+                {error ? t.errorLabel : t.replacedCount(count)}
+              </h3>
+              <CopyButton text={output} label={t.copy} copiedLabel={t.copied} />
+            </div>
+            <div
+              style={{
+                padding: "16px",
+                borderRadius: "12px",
+                background: "var(--surface)",
+                border: "1px solid var(--border)",
+              }}
+            >
+              <p style={{ margin: 0, fontSize: "15px", whiteSpace: "pre-wrap" }}>{output}</p>
+            </div>
+          </section>
         </div>
-        {input ? (
-          <div className="tool-combined-results">
-            <section>
-              <div className="flex justify-between items-center mb-2">
-                <h3 className="m-0 text-xl font-bold text-gray-800">
-                  {error ? t.errorLabel : t.replacedCount(count)}
-                </h3>
-                <CopyButton text={output} label={t.copy} copiedLabel={t.copied} />
-              </div>
-              <div
-                style={{
-                  padding: "16px",
-                  borderRadius: "12px",
-                  background: "var(--surface)",
-                  border: "1px solid var(--border)",
-                }}
-              >
-                <p style={{ margin: 0, fontSize: "15px", whiteSpace: "pre-wrap" }}>{output}</p>
-              </div>
-            </section>
-          </div>
-        ) : (
-          <div className="tool-empty">
-            <strong>{t.emptyTitle}</strong>
-            <p>{t.emptyText}</p>
-          </div>
-        )}
-      </div>
+      ) : (
+        <div className="tool-empty">
+          <strong>{t.emptyTitle}</strong>
+          <p>{t.emptyText}</p>
+        </div>
+      )}
     </div>
   );
 }

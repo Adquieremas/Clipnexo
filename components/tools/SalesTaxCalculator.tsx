@@ -20,7 +20,6 @@ const COPY = {
     taxResult: "Monto del impuesto",
     totalResult: "Precio con impuesto",
     invalid: "Introduce un precio y una tasa de impuesto válidos.",
-    previewLabel: "Vista previa",
   },
   en: {
     modeLabel: "The price I have",
@@ -32,7 +31,6 @@ const COPY = {
     taxResult: "Tax amount",
     totalResult: "Price with tax",
     invalid: "Enter a valid price and tax rate.",
-    previewLabel: "Preview",
   },
   pt: {
     modeLabel: "O preço que tenho",
@@ -44,7 +42,6 @@ const COPY = {
     taxResult: "Valor do imposto",
     totalResult: "Preço com imposto",
     invalid: "Informe um preço e uma taxa de imposto válidos.",
-    previewLabel: "Visualização",
   },
 } as const;
 
@@ -79,50 +76,43 @@ export default function SalesTaxCalculator({ lang }: Props) {
   }, [mode, price, rate]);
 
   return (
-    <div className="tool-card tool-card-split">
-      <div className="tool-form-col">
-        <div className="tool-grid">
-          <label className="tool-field">
-            <span>{t.modeLabel}</span>
-            <select value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
-              <option value="add">{t.add}</option>
-              <option value="remove">{t.remove}</option>
-            </select>
-          </label>
-          <label className="tool-field">
-            <span>{t.priceLabel}</span>
-            <input type="number" value={price} onChange={(e) => setPrice(e.target.value)} />
-          </label>
-          <label className="tool-field">
-            <span>{t.rateLabel}</span>
-            <input type="number" value={rate} onChange={(e) => setRate(e.target.value)} />
-          </label>
-        </div>
+    <div className="tool-card">
+      <div className="tool-grid">
+        <label className="tool-field">
+          <span>{t.modeLabel}</span>
+          <select value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
+            <option value="add">{t.add}</option>
+            <option value="remove">{t.remove}</option>
+          </select>
+        </label>
+        <label className="tool-field">
+          <span>{t.priceLabel}</span>
+          <input type="number" value={price} onChange={(e) => setPrice(e.target.value)} />
+        </label>
+        <label className="tool-field">
+          <span>{t.rateLabel}</span>
+          <input type="number" value={rate} onChange={(e) => setRate(e.target.value)} />
+        </label>
       </div>
 
-      <div className="tool-preview-col">
-        <div className="tool-preview-label">
-          <span>{t.previewLabel}</span>
+      {result ? (
+        <div className="tool-combined-results">
+          <section>
+            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmt(result.total)}</h3>
+            <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.totalResult}</p>
+            <p style={{ margin: 0 }}>
+              <strong>{t.netResult}:</strong> {fmt(result.net)}
+            </p>
+            <p style={{ margin: "4px 0 0" }}>
+              <strong>{t.taxResult}:</strong> {fmt(result.tax)}
+            </p>
+          </section>
         </div>
-        {result ? (
-          <div className="tool-combined-results">
-            <section>
-              <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmt(result.total)}</h3>
-              <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.totalResult}</p>
-              <p style={{ margin: 0 }}>
-                <strong>{t.netResult}:</strong> {fmt(result.net)}
-              </p>
-              <p style={{ margin: "4px 0 0" }}>
-                <strong>{t.taxResult}:</strong> {fmt(result.tax)}
-              </p>
-            </section>
-          </div>
-        ) : (
-          <div className="tool-empty">
-            <strong>{t.invalid}</strong>
-          </div>
-        )}
-      </div>
+      ) : (
+        <div className="tool-empty">
+          <strong>{t.invalid}</strong>
+        </div>
+      )}
     </div>
   );
 }
