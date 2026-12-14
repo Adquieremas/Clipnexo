@@ -40,6 +40,7 @@ const strings = {
     downloaded: "Horario descargado",
     privacy: "La generación se realiza en tu navegador. No se guardan datos.",
     subjectsPlaceholder: "Ej: Matemáticas, Historia, Inglés, Física",
+    previewLabel: "Vista previa",
   },
   en: {
     subjectsLabel: "Subjects (comma separated)",
@@ -65,6 +66,7 @@ const strings = {
     downloaded: "Schedule downloaded",
     privacy: "Generation is done in your browser. No data is stored.",
     subjectsPlaceholder: "e.g. Math, History, English, Physics",
+    previewLabel: "Preview",
   },
   pt: {
     subjectsLabel: "Matérias (separadas por vírgula)",
@@ -90,6 +92,7 @@ const strings = {
     downloaded: "Horário baixado",
     privacy: "A geração é feita no seu navegador. Nenhum dado é armazenado.",
     subjectsPlaceholder: "Ex: Matemática, História, Inglês, Física",
+    previewLabel: "Visualização",
   },
 };
 
@@ -212,8 +215,8 @@ export default function StudyScheduleGenerator({ lang }: Props) {
   }, [schedule, showFeedback, t]);
 
   return (
-    <div className="tool-card">
-      <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col" style={{ gap: "24px" }}>
         {/* Subjects input */}
         <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
           <label
@@ -387,7 +390,27 @@ export default function StudyScheduleGenerator({ lang }: Props) {
           </button>
         </div>
 
-        {/* Feedback */}
+        {/* Privacy notice */}
+        <div
+          style={{
+            padding: "12px 16px",
+            borderRadius: "8px",
+            backgroundColor: "var(--surface)",
+            border: "1px solid var(--border)",
+            fontSize: "13px",
+            color: "var(--text-secondary)",
+            lineHeight: "1.5",
+          }}
+        >
+          {t.privacy}
+        </div>
+      </div>
+
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
+
         {feedback && (
           <div
             role="status"
@@ -405,8 +428,7 @@ export default function StudyScheduleGenerator({ lang }: Props) {
           </div>
         )}
 
-        {/* Schedule output */}
-        {schedule.length > 0 && (
+        {schedule.length > 0 ? (
           <div
             style={{
               padding: "20px",
@@ -448,22 +470,11 @@ export default function StudyScheduleGenerator({ lang }: Props) {
               </table>
             </div>
           </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.noEntries}</strong>
+          </div>
         )}
-
-        {/* Privacy notice */}
-        <div
-          style={{
-            padding: "12px 16px",
-            borderRadius: "8px",
-            backgroundColor: "var(--surface)",
-            border: "1px solid var(--border)",
-            fontSize: "13px",
-            color: "var(--text-secondary)",
-            lineHeight: "1.5",
-          }}
-        >
-          {t.privacy}
-        </div>
       </div>
     </div>
   );

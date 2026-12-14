@@ -19,6 +19,7 @@ const strings = {
     copied: "Copiado",
     copy: "Copiar",
     clear: "Limpiar",
+    previewLabel: "Vista previa",
   },
   en: {
     title: "Case Converter",
@@ -31,6 +32,7 @@ const strings = {
     copied: "Copied",
     copy: "Copy",
     clear: "Clear",
+    previewLabel: "Preview",
   },
   pt: {
     title: "Conversor de maiúsculas/minúsculas",
@@ -43,6 +45,7 @@ const strings = {
     copied: "Copiado",
     copy: "Copiar",
     clear: "Limpar",
+    previewLabel: "Visualização",
   },
 };
 
@@ -78,8 +81,8 @@ export default function CaseConverter({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card">
-      <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col" style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
         <textarea
           style={{
             width: "100%",
@@ -177,8 +180,13 @@ export default function CaseConverter({ lang }: Props) {
             {t.sentenceCase}
           </button>
         </div>
+      </div>
 
-        {output && (
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
+        {output ? (
           <div
             style={{
               padding: "20px",
@@ -201,6 +209,10 @@ export default function CaseConverter({ lang }: Props) {
             <p style={{ margin: 0, fontSize: "16px", color: "var(--text-primary)", lineHeight: 1.6, whiteSpace: "pre-wrap" }}>
               {output}
             </p>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.result}</strong>
           </div>
         )}
 

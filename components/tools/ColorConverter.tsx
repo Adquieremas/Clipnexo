@@ -19,6 +19,7 @@ const COPY = {
     copy: "Copiar",
     copied: "Copiado",
     invalid: "Escribe un color válido en formato HEX (#rrggbb), RGB o HSL.",
+    previewLabel: "Vista previa",
   },
   en: {
     inputLabel: "Color (HEX, RGB or HSL)",
@@ -30,6 +31,7 @@ const COPY = {
     copy: "Copy",
     copied: "Copied",
     invalid: "Type a valid color in HEX (#rrggbb), RGB or HSL format.",
+    previewLabel: "Preview",
   },
   pt: {
     inputLabel: "Cor (HEX, RGB ou HSL)",
@@ -41,6 +43,7 @@ const COPY = {
     copy: "Copiar",
     copied: "Copiado",
     invalid: "Digite uma cor válida no formato HEX (#rrggbb), RGB ou HSL.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -148,53 +151,60 @@ export default function ColorConverter({ lang }: Props) {
   const pickerValue = result ? result.hex : "#000000";
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-          <span>{t.inputLabel}</span>
-          <input type="text" value={input} onChange={(e) => setInput(e.target.value)} placeholder={t.placeholder} />
-        </label>
-        <label className="tool-field">
-          <span>{t.pickerLabel}</span>
-          <input
-            type="color"
-            value={pickerValue}
-            onChange={(e) => setInput(e.target.value)}
-            style={{ height: "40px", padding: "4px", cursor: "pointer" }}
-          />
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+            <span>{t.inputLabel}</span>
+            <input type="text" value={input} onChange={(e) => setInput(e.target.value)} placeholder={t.placeholder} />
+          </label>
+          <label className="tool-field">
+            <span>{t.pickerLabel}</span>
+            <input
+              type="color"
+              value={pickerValue}
+              onChange={(e) => setInput(e.target.value)}
+              style={{ height: "40px", padding: "4px", cursor: "pointer" }}
+            />
+          </label>
+        </div>
       </div>
 
-      {result ? (
-        <div className="tool-combined-results">
-          <section style={{ display: "flex", gap: "16px", alignItems: "center", flexWrap: "wrap" }}>
-            <div
-              style={{ width: "64px", height: "64px", borderRadius: "10px", border: "1px solid var(--border)", backgroundColor: result.hex, flexShrink: 0 }}
-            />
-            <div style={{ flex: "1 1 220px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
-                <span style={{ minWidth: "48px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.hexLabel}</span>
-                <strong>{result.hex}</strong>
-                <CopyButton text={result.hex} label={t.copy} copiedLabel={t.copied} />
-              </div>
-              <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
-                <span style={{ minWidth: "48px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.rgbLabel}</span>
-                <strong>{result.rgbStr}</strong>
-                <CopyButton text={result.rgbStr} label={t.copy} copiedLabel={t.copied} />
-              </div>
-              <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <span style={{ minWidth: "48px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.hslLabel}</span>
-                <strong>{result.hslStr}</strong>
-                <CopyButton text={result.hslStr} label={t.copy} copiedLabel={t.copied} />
-              </div>
-            </div>
-          </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
-        </div>
-      )}
+        {result ? (
+          <div className="tool-combined-results">
+            <section style={{ display: "flex", gap: "16px", alignItems: "center", flexWrap: "wrap" }}>
+              <div
+                style={{ width: "64px", height: "64px", borderRadius: "10px", border: "1px solid var(--border)", backgroundColor: result.hex, flexShrink: 0 }}
+              />
+              <div style={{ flex: "1 1 220px" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
+                  <span style={{ minWidth: "48px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.hexLabel}</span>
+                  <strong>{result.hex}</strong>
+                  <CopyButton text={result.hex} label={t.copy} copiedLabel={t.copied} />
+                </div>
+                <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
+                  <span style={{ minWidth: "48px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.rgbLabel}</span>
+                  <strong>{result.rgbStr}</strong>
+                  <CopyButton text={result.rgbStr} label={t.copy} copiedLabel={t.copied} />
+                </div>
+                <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                  <span style={{ minWidth: "48px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.hslLabel}</span>
+                  <strong>{result.hslStr}</strong>
+                  <CopyButton text={result.hslStr} label={t.copy} copiedLabel={t.copied} />
+                </div>
+              </div>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

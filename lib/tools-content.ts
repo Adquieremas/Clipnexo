@@ -6,6 +6,7 @@ import {
   type SupportedLang,
 } from "@/lib/routes";
 import { buildSeoMetadata, getSeoLanguages } from "@/lib/seo";
+import { getRelatedToolKeys } from "@/lib/cluster-content";
 
 export type ToolKey =
   | "tiktokBio"
@@ -1471,8 +1472,24 @@ export function getToolMetadata(toolKey: ToolKey, lang: string): Metadata {
 export function getMoreToolsLinks(lang: string, currentRouteKey?: RouteKey) {
   const currentLang = normalizeLang(lang);
 
+  if (currentRouteKey) {
+    const related = getRelatedToolKeys(currentRouteKey, 6)
+      .map((key) => {
+        const tool = toolsContent[key as ToolKey];
+        if (!tool) return null;
+        return {
+          routeKey: key as RouteKey,
+          label: tool.content[currentLang].h1,
+          href: getLocalizedRoute(key as RouteKey, currentLang),
+        };
+      })
+      .filter((item): item is { routeKey: RouteKey; label: string; href: string } => item !== null);
+    if (related.length > 0) return related;
+  }
+
   return primaryLinks[currentLang]
     .filter((item) => item.routeKey !== currentRouteKey)
+    .slice(0, 6)
     .map((item) => ({
       ...item,
       href: getLocalizedRoute(item.routeKey, currentLang),

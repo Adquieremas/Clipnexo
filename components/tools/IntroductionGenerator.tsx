@@ -27,6 +27,7 @@ const strings = {
       long: "Larga (7 oraciones)",
     },
     noTopic: "Por favor ingresa un tema para generar una introducción.",
+    previewLabel: "Vista previa",
   },
   en: {
     title: "Introduction Generator",
@@ -47,6 +48,7 @@ const strings = {
       long: "Long (7 sentences)",
     },
     noTopic: "Please enter a topic to generate an introduction.",
+    previewLabel: "Preview",
   },
   pt: {
     title: "Gerador de introduções",
@@ -67,6 +69,7 @@ const strings = {
       long: "Longa (7 frases)",
     },
     noTopic: "Por favor, insira um tópico para gerar uma introdução.",
+    previewLabel: "Visualização",
   },
 };
 
@@ -214,8 +217,8 @@ export default function IntroductionGenerator({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card">
-      <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
         <div className="tool-grid">
           <label className="tool-field" style={{ gridColumn: "span 2" }}>
             <span>{t.topicLabel}</span>
@@ -305,7 +308,12 @@ export default function IntroductionGenerator({ lang }: Props) {
             {t.generate}
           </button>
         </div>
+      </div>
 
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
         {introduction && (
           <div
             style={{

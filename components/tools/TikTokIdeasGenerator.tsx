@@ -26,6 +26,7 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Tus ideas aparecerán aquí",
     emptyText: "Escribe un nicho y elige un tipo de contenido para empezar.",
+    previewLabel: "Vista previa",
     fallback: "tu nicho",
     titleLabel: "Idea",
     formatLabel: "Formato",
@@ -52,6 +53,7 @@ const copy = {
     copied: "Copied",
     emptyTitle: "Your ideas will appear here",
     emptyText: "Enter a niche and choose a content type to begin.",
+    previewLabel: "Preview",
     fallback: "your niche",
     titleLabel: "Idea",
     formatLabel: "Format",
@@ -78,6 +80,7 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Suas ideias aparecerão aqui",
     emptyText: "Digite um nicho e escolha um tipo de conteúdo para começar.",
+    previewLabel: "Visualização",
     fallback: "seu nicho",
     titleLabel: "Ideia",
     formatLabel: "Formato",
@@ -119,57 +122,64 @@ export default function TikTokIdeasGenerator({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid two">
-        <label className="tool-field">
-          <span>{t.topic}</span>
-          <input
-            value={topic}
-            onChange={(event) => setTopic(event.target.value)}
-            placeholder={t.topicPlaceholder}
-          />
-        </label>
-
-        <label className="tool-field">
-          <span>{t.type}</span>
-          <select value={type} onChange={(event) => setType(event.target.value)}>
-            {contentTypes[lang].map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-
-      <div className="tool-actions">
-        <button type="button" className="tool-button" onClick={generate}>
-          {t.generate}
-        </button>
-        <button type="button" className="tool-button-secondary" onClick={clear}>
-          {t.clear}
-        </button>
-      </div>
-
-      {results.length ? (
-        <div className="tool-results">
-          {results.map((idea, index) => (
-            <ResultCard
-              key={idea.title}
-              title={`${t.titleLabel} ${index + 1}: ${idea.title}`}
-              text={idea.title}
-              description={idea.description}
-              copyLabel={t.copy}
-              copiedLabel={t.copied}
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid two">
+          <label className="tool-field">
+            <span>{t.topic}</span>
+            <input
+              value={topic}
+              onChange={(event) => setTopic(event.target.value)}
+              placeholder={t.topicPlaceholder}
             />
-          ))}
+          </label>
+
+          <label className="tool-field">
+            <span>{t.type}</span>
+            <select value={type} onChange={(event) => setType(event.target.value)}>
+              {contentTypes[lang].map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.emptyTitle}</strong>
-          <p>{t.emptyText}</p>
+
+        <div className="tool-actions">
+          <button type="button" className="tool-button" onClick={generate}>
+            {t.generate}
+          </button>
+          <button type="button" className="tool-button-secondary" onClick={clear}>
+            {t.clear}
+          </button>
         </div>
-      )}
+      </div>
+
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
+        {results.length ? (
+          <div className="tool-results">
+            {results.map((idea, index) => (
+              <ResultCard
+                key={idea.title}
+                title={`${t.titleLabel} ${index + 1}: ${idea.title}`}
+                text={idea.title}
+                description={idea.description}
+                copyLabel={t.copy}
+                copiedLabel={t.copied}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.emptyTitle}</strong>
+            <p>{t.emptyText}</p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

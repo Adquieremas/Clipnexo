@@ -40,6 +40,7 @@ const COPY = {
     futureError: "La fecha de referencia es anterior a la fecha de nacimiento.",
     dateFormat: (d: number, m: string, y: number, lang: SupportedLang) =>
       lang === "en" ? `${m} ${d}, ${y}` : `${d} de ${m} de ${y}`,
+    previewLabel: "Vista previa",
   },
   en: {
     dobLabel: "Date of birth",
@@ -59,6 +60,7 @@ const COPY = {
     emptyText: "Calculate the exact age in years, months and days, the total number of days, weeks and months, and how long until the next birthday.",
     futureError: "The reference date is before the date of birth.",
     dateFormat: (d: number, m: string, y: number, _lang: SupportedLang) => `${m} ${d}, ${y}`,
+    previewLabel: "Preview",
   },
   pt: {
     dobLabel: "Data de nascimento",
@@ -78,6 +80,7 @@ const COPY = {
     emptyText: "Calcule a idade exata em anos, meses e dias, o total de dias, semanas e meses, e quanto falta para o próximo aniversário.",
     futureError: "A data de referência é anterior à data de nascimento.",
     dateFormat: (d: number, m: string, y: number, _lang: SupportedLang) => `${d} de ${m} de ${y}`,
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -165,64 +168,71 @@ export default function AgeCalculator({ lang }: Props) {
     : "";
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field">
-          <span>{t.dobLabel}</span>
-          <input type="date" value={dob} onChange={(e) => setDob(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.ageOnLabel}</span>
-          <input type="date" value={ageOn} onChange={(e) => setAgeOn(e.target.value)} placeholder={t.ageOnHint} />
-          <span style={{ fontSize: "12px", color: "var(--text-secondary)" }}>{t.ageOnHint}</span>
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field">
+            <span>{t.dobLabel}</span>
+            <input type="date" value={dob} onChange={(e) => setDob(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.ageOnLabel}</span>
+            <input type="date" value={ageOn} onChange={(e) => setAgeOn(e.target.value)} placeholder={t.ageOnHint} />
+            <span style={{ fontSize: "12px", color: "var(--text-secondary)" }}>{t.ageOnHint}</span>
+          </label>
+        </div>
       </div>
 
-      {result && result.error ? (
-        <div className="tool-empty">
-          <strong>{t.futureError}</strong>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : result ? (
-        <div className="tool-combined-results">
-          <section>
-            <div className="flex justify-between items-center mb-2">
-              <h3 className="m-0 text-xl font-bold text-gray-800">{t.age(result.years, result.months, result.days)}</h3>
-              <CopyButton text={summaryText} label={t.copy} copiedLabel={t.copied} />
-            </div>
-            <div
-              style={{
-                padding: "16px",
-                borderRadius: "12px",
-                background: "var(--surface)",
-                border: "1px solid var(--border)",
-                display: "flex",
-                flexDirection: "column",
-                gap: "10px",
-              }}
-            >
-              <div>
-                <strong style={{ fontSize: "13px", color: "var(--text-secondary)" }}>{t.totalLabel}: </strong>
-                <span>{t.totalText(result.totalDays, result.totalWeeks, result.totalMonths)}</span>
+        {result && result.error ? (
+          <div className="tool-empty">
+            <strong>{t.futureError}</strong>
+          </div>
+        ) : result ? (
+          <div className="tool-combined-results">
+            <section>
+              <div className="flex justify-between items-center mb-2">
+                <h3 className="m-0 text-xl font-bold text-gray-800">{t.age(result.years, result.months, result.days)}</h3>
+                <CopyButton text={summaryText} label={t.copy} copiedLabel={t.copied} />
               </div>
-              <div>
-                <strong style={{ fontSize: "13px", color: "var(--text-secondary)" }}>{t.nextBirthdayLabel}: </strong>
-                <span>
-                  {t.inDays(result.daysUntilBirthday)} — {nextBirthdayText} ({t.turns(result.turningAge)})
-                </span>
+              <div
+                style={{
+                  padding: "16px",
+                  borderRadius: "12px",
+                  background: "var(--surface)",
+                  border: "1px solid var(--border)",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "10px",
+                }}
+              >
+                <div>
+                  <strong style={{ fontSize: "13px", color: "var(--text-secondary)" }}>{t.totalLabel}: </strong>
+                  <span>{t.totalText(result.totalDays, result.totalWeeks, result.totalMonths)}</span>
+                </div>
+                <div>
+                  <strong style={{ fontSize: "13px", color: "var(--text-secondary)" }}>{t.nextBirthdayLabel}: </strong>
+                  <span>
+                    {t.inDays(result.daysUntilBirthday)} — {nextBirthdayText} ({t.turns(result.turningAge)})
+                  </span>
+                </div>
+                <div>
+                  <strong style={{ fontSize: "13px", color: "var(--text-secondary)" }}>{t.bornOnLabel}: </strong>
+                  <span>{WEEKDAY_NAMES[lang][result.weekdayIndex]}</span>
+                </div>
               </div>
-              <div>
-                <strong style={{ fontSize: "13px", color: "var(--text-secondary)" }}>{t.bornOnLabel}: </strong>
-                <span>{WEEKDAY_NAMES[lang][result.weekdayIndex]}</span>
-              </div>
-            </div>
-          </section>
-        </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.emptyTitle}</strong>
-          <p>{t.emptyText}</p>
-        </div>
-      )}
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.emptyTitle}</strong>
+            <p>{t.emptyText}</p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

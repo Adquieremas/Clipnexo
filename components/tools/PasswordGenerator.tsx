@@ -67,6 +67,7 @@ const COPY = {
     copyAll: "Copiar todas",
     strength: { weak: "Débil", fair: "Aceptable", strong: "Fuerte", excellent: "Excelente" },
     footer: "Generado en este dispositivo con crypto.getRandomValues. Nada se guarda ni se transmite.",
+    previewLabel: "Vista previa",
   },
   en: {
     modeLabel: "Generator",
@@ -102,6 +103,7 @@ const COPY = {
     copyAll: "Copy all",
     strength: { weak: "Weak", fair: "Fair", strong: "Strong", excellent: "Excellent" },
     footer: "Generated on this device with the Web Crypto CSPRNG. Nothing is stored or transmitted.",
+    previewLabel: "Preview",
   },
   pt: {
     modeLabel: "Gerador",
@@ -137,6 +139,7 @@ const COPY = {
     copyAll: "Copiar todas",
     strength: { weak: "Fraca", fair: "Aceitável", strong: "Forte", excellent: "Excelente" },
     footer: "Gerado neste dispositivo com o CSPRNG do Web Crypto. Nada é armazenado ou transmitido.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -333,7 +336,8 @@ export default function PasswordGenerator({ lang }: Props) {
   }, [mode, results.main]);
 
   return (
-    <div className="tool-card">
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
       <div className="tool-grid">
         <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
           <span>{t.modeLabel}</span>
@@ -471,7 +475,12 @@ export default function PasswordGenerator({ lang }: Props) {
           />
         </label>
       </div>
+      </div>
 
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
       {results.main ? (
         <div className="tool-combined-results">
           <section>
@@ -553,6 +562,7 @@ export default function PasswordGenerator({ lang }: Props) {
           </section>
         </div>
       ) : null}
+      </div>
     </div>
   );
 }

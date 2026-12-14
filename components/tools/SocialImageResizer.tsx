@@ -70,6 +70,7 @@ const strings = {
     clear: "Limpiar",
     privacy: "La imagen se procesa en tu navegador. No se sube a ningún servidor.",
     dimensions: "píxeles",
+    previewLabel: "Vista previa",
   },
   en: {
     dropText: "Drag an image here or click to select it",
@@ -85,6 +86,7 @@ const strings = {
     clear: "Clear",
     privacy: "The image is processed in your browser. It's never uploaded to any server.",
     dimensions: "pixels",
+    previewLabel: "Preview",
   },
   pt: {
     dropText: "Arraste uma imagem aqui ou clique para selecionar",
@@ -100,6 +102,7 @@ const strings = {
     clear: "Limpar",
     privacy: "A imagem é processada no seu navegador. Nunca é enviada a nenhum servidor.",
     dimensions: "pixels",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -238,10 +241,10 @@ export default function SocialImageResizer({ lang }: Props) {
       }
     : null;
 
-  return (
-    <div className="tool-card">
-      <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-        {!imageEl ? (
+  if (!imageEl) {
+    return (
+      <div className="tool-card">
+        <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
           <div
             onDrop={(e) => {
               e.preventDefault();
@@ -292,89 +295,61 @@ export default function SocialImageResizer({ lang }: Props) {
               }}
             />
           </div>
-        ) : (
-          <>
-            <label className="tool-field">
-              <span>{t.presetLabel}</span>
-              <select value={presetId} onChange={(e) => { setPresetId(e.target.value); setPan({ x: 0, y: 0 }); }}>
-                {PRESETS.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.label[lang]} &middot; {p.width}×{p.height} {t.dimensions}
-                  </option>
-                ))}
-              </select>
-            </label>
 
-            <div
-              ref={frameRef}
-              onPointerDown={handlePointerDown}
-              onPointerMove={handlePointerMove}
-              onPointerUp={handlePointerUp}
-              onPointerLeave={handlePointerUp}
-              style={{
-                position: "relative",
-                width: "100%",
-                maxWidth: "420px",
-                margin: "0 auto",
-                aspectRatio: `${preset.width} / ${preset.height}`,
-                overflow: "hidden",
-                borderRadius: "10px",
-                border: "1px solid var(--border)",
-                background: "#000",
-                cursor: "grab",
-                touchAction: "none",
-              }}
-            >
-              {previewLayout && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={imageUrl}
-                  alt=""
-                  draggable={false}
-                  style={{
-                    position: "absolute",
-                    left: `${previewLayout.offsetX * 100}%`,
-                    top: `${previewLayout.offsetY * 100}%`,
-                    width: `${previewLayout.drawW * 100}%`,
-                    height: `${previewLayout.drawH * 100}%`,
-                    maxWidth: "none",
-                    userSelect: "none",
-                  }}
-                />
-              )}
+          {error && (
+            <div style={{ padding: "12px 16px", borderRadius: "8px", background: "var(--surface)", border: "1px solid var(--border)", color: "var(--text-secondary)", fontSize: "13px" }}>
+              {error}
             </div>
-            <p style={{ textAlign: "center", fontSize: "12px", color: "var(--text-secondary)", margin: 0 }}>{t.dragHint}</p>
+          )}
 
-            <label className="tool-field">
-              <span>{t.zoomLabel}</span>
-              <input
-                type="range"
-                min={1}
-                max={3}
-                step={0.05}
-                value={zoom}
-                onChange={(e) => setZoom(Number(e.target.value))}
-              />
-            </label>
+          <p style={{ fontSize: "12px", color: "var(--text-tertiary)", textAlign: "center", margin: 0 }}>{t.privacy}</p>
+        </div>
+      </div>
+    );
+  }
 
-            <label className="tool-field">
-              <span>{t.formatLabel}</span>
-              <select value={format} onChange={(e) => setFormat(e.target.value as "png" | "jpeg")}>
-                <option value="jpeg">JPG</option>
-                <option value="png">PNG</option>
-              </select>
-            </label>
+  return (
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <label className="tool-field">
+          <span>{t.presetLabel}</span>
+          <select value={presetId} onChange={(e) => { setPresetId(e.target.value); setPan({ x: 0, y: 0 }); }}>
+            {PRESETS.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.label[lang]} &middot; {p.width}×{p.height} {t.dimensions}
+              </option>
+            ))}
+          </select>
+        </label>
 
-            <div className="tool-actions">
-              <button type="button" className="tool-button" onClick={handleDownload}>
-                {t.download}
-              </button>
-              <button type="button" className="tool-button-secondary" onClick={handleClear}>
-                {t.clear}
-              </button>
-            </div>
-          </>
-        )}
+        <label className="tool-field">
+          <span>{t.zoomLabel}</span>
+          <input
+            type="range"
+            min={1}
+            max={3}
+            step={0.05}
+            value={zoom}
+            onChange={(e) => setZoom(Number(e.target.value))}
+          />
+        </label>
+
+        <label className="tool-field">
+          <span>{t.formatLabel}</span>
+          <select value={format} onChange={(e) => setFormat(e.target.value as "png" | "jpeg")}>
+            <option value="jpeg">JPG</option>
+            <option value="png">PNG</option>
+          </select>
+        </label>
+
+        <div className="tool-actions">
+          <button type="button" className="tool-button" onClick={handleDownload}>
+            {t.download}
+          </button>
+          <button type="button" className="tool-button-secondary" onClick={handleClear}>
+            {t.clear}
+          </button>
+        </div>
 
         {error && (
           <div style={{ padding: "12px 16px", borderRadius: "8px", background: "var(--surface)", border: "1px solid var(--border)", color: "var(--text-secondary)", fontSize: "13px" }}>
@@ -382,7 +357,52 @@ export default function SocialImageResizer({ lang }: Props) {
           </div>
         )}
 
-        <p style={{ fontSize: "12px", color: "var(--text-tertiary)", textAlign: "center", margin: 0 }}>{t.privacy}</p>
+        <p style={{ fontSize: "12px", color: "var(--text-tertiary)", margin: 0 }}>{t.privacy}</p>
+      </div>
+
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
+        <div
+          ref={frameRef}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerLeave={handlePointerUp}
+          style={{
+            position: "relative",
+            width: "100%",
+            maxWidth: "420px",
+            margin: "0 auto",
+            aspectRatio: `${preset.width} / ${preset.height}`,
+            overflow: "hidden",
+            borderRadius: "10px",
+            border: "1px solid var(--border)",
+            background: "#000",
+            cursor: "grab",
+            touchAction: "none",
+          }}
+        >
+          {previewLayout && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={imageUrl}
+              alt=""
+              draggable={false}
+              style={{
+                position: "absolute",
+                left: `${previewLayout.offsetX * 100}%`,
+                top: `${previewLayout.offsetY * 100}%`,
+                width: `${previewLayout.drawW * 100}%`,
+                height: `${previewLayout.drawH * 100}%`,
+                maxWidth: "none",
+                userSelect: "none",
+              }}
+            />
+          )}
+        </div>
+        <p style={{ textAlign: "center", fontSize: "12px", color: "var(--text-secondary)", margin: 0 }}>{t.dragHint}</p>
       </div>
     </div>
   );

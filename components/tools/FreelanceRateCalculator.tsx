@@ -22,6 +22,7 @@ const COPY = {
     formulaNote: "Tarifa = (ingreso ÷ (1 − impuesto) + costos) ÷ horas facturables al año",
     hours: "horas",
     invalid: "Introduce valores válidos para ingreso, horas y semanas.",
+    previewLabel: "Vista previa",
   },
   en: {
     incomeLabel: "Desired yearly take-home",
@@ -37,6 +38,7 @@ const COPY = {
     formulaNote: "Rate = (income ÷ (1 − tax) + costs) ÷ billable hours per year",
     hours: "hours",
     invalid: "Enter valid income, hours, and weeks.",
+    previewLabel: "Preview",
   },
   pt: {
     incomeLabel: "Renda líquida desejada por ano",
@@ -52,6 +54,7 @@ const COPY = {
     formulaNote: "Tarifa = (renda ÷ (1 − imposto) + custos) ÷ horas faturáveis por ano",
     hours: "horas",
     invalid: "Informe valores válidos para renda, horas e semanas.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -93,55 +96,62 @@ export default function FreelanceRateCalculator({ lang }: Props) {
   }, [income, costs, taxRate, hoursPerWeek, weeksOff]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field">
-          <span>{t.incomeLabel}</span>
-          <input type="number" value={income} onChange={(e) => setIncome(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.costsLabel}</span>
-          <input type="number" value={costs} onChange={(e) => setCosts(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.taxLabel}</span>
-          <input type="number" value={taxRate} onChange={(e) => setTaxRate(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.hoursLabel}</span>
-          <input type="number" value={hoursPerWeek} onChange={(e) => setHoursPerWeek(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.weeksOffLabel}</span>
-          <input type="number" value={weeksOff} onChange={(e) => setWeeksOff(e.target.value)} />
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field">
+            <span>{t.incomeLabel}</span>
+            <input type="number" value={income} onChange={(e) => setIncome(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.costsLabel}</span>
+            <input type="number" value={costs} onChange={(e) => setCosts(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.taxLabel}</span>
+            <input type="number" value={taxRate} onChange={(e) => setTaxRate(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.hoursLabel}</span>
+            <input type="number" value={hoursPerWeek} onChange={(e) => setHoursPerWeek(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.weeksOffLabel}</span>
+            <input type="number" value={weeksOff} onChange={(e) => setWeeksOff(e.target.value)} />
+          </label>
+        </div>
       </div>
 
-      {result ? (
-        <div className="tool-combined-results">
-          <section>
-            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmt(result.hourlyRate)}</h3>
-            <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.hourlyRate}</p>
-            <p style={{ margin: 0 }}>
-              <strong>{t.dayRate}:</strong> {fmt(result.dayRate)}
-            </p>
-            <p style={{ margin: "4px 0 0" }}>
-              <strong>{t.revenueNeeded}:</strong> {fmt(result.revenueNeeded)}
-            </p>
-            <p style={{ margin: "4px 0 0" }}>
-              <strong>{t.billableHours}:</strong> {Math.round(result.billableHoursPerYear).toLocaleString()} {t.hours}
-            </p>
-            <p style={{ margin: "4px 0 0" }}>
-              <strong>{t.perMonth}:</strong> {fmt(result.perMonth)}
-            </p>
-            <p style={{ margin: "16px 0 0", fontSize: "12px", color: "var(--text-secondary)" }}>{t.formulaNote}</p>
-          </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
-        </div>
-      )}
+        {result ? (
+          <div className="tool-combined-results">
+            <section>
+              <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmt(result.hourlyRate)}</h3>
+              <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.hourlyRate}</p>
+              <p style={{ margin: 0 }}>
+                <strong>{t.dayRate}:</strong> {fmt(result.dayRate)}
+              </p>
+              <p style={{ margin: "4px 0 0" }}>
+                <strong>{t.revenueNeeded}:</strong> {fmt(result.revenueNeeded)}
+              </p>
+              <p style={{ margin: "4px 0 0" }}>
+                <strong>{t.billableHours}:</strong> {Math.round(result.billableHoursPerYear).toLocaleString()} {t.hours}
+              </p>
+              <p style={{ margin: "4px 0 0" }}>
+                <strong>{t.perMonth}:</strong> {fmt(result.perMonth)}
+              </p>
+              <p style={{ margin: "16px 0 0", fontSize: "12px", color: "var(--text-secondary)" }}>{t.formulaNote}</p>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

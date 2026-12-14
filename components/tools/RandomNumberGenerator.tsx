@@ -23,6 +23,7 @@ const COPY = {
     footer: "Generado con crypto.getRandomValues en este dispositivo. Nada se guarda ni se transmite.",
     emptyTitle: "Pulsa Generar",
     emptyText: "Elige un rango, cuántos números quieres y si deben ser únicos u ordenados.",
+    previewLabel: "Vista previa",
   },
   en: {
     minLabel: "Min",
@@ -38,6 +39,7 @@ const COPY = {
     footer: "Generated with the Web Crypto CSPRNG on this device. Nothing is stored or transmitted.",
     emptyTitle: "Press Generate",
     emptyText: "Choose a range, how many numbers you want, and whether they should be unique or sorted.",
+    previewLabel: "Preview",
   },
   pt: {
     minLabel: "Mínimo",
@@ -53,6 +55,7 @@ const COPY = {
     footer: "Gerado com o CSPRNG do Web Crypto neste dispositivo. Nada é armazenado ou transmitido.",
     emptyTitle: "Clique em Gerar",
     emptyText: "Escolha um intervalo, quantos números deseja e se devem ser únicos ou ordenados.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -130,7 +133,8 @@ export default function RandomNumberGenerator({ lang }: Props) {
   const resultText = result ? result.join(", ") : "";
 
   return (
-    <div className="tool-card">
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
       <div className="tool-grid">
         <label className="tool-field">
           <span>{t.minLabel}</span>
@@ -172,7 +176,12 @@ export default function RandomNumberGenerator({ lang }: Props) {
           {t.generate}
         </button>
       </div>
+      </div>
 
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
       {result && result.length > 0 ? (
         <div className="tool-combined-results">
           <section>
@@ -194,6 +203,7 @@ export default function RandomNumberGenerator({ lang }: Props) {
           <p>{t.emptyText}</p>
         </div>
       )}
+      </div>
     </div>
   );
 }

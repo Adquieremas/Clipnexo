@@ -20,6 +20,7 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Tus hashtags aparecerán aquí",
     emptyText: "Escribe un tema para generar hashtags optimizados para YouTube Shorts y videos.",
+    previewLabel: "Vista previa",
   },
   en: {
     topic: "Topic or keyword",
@@ -32,6 +33,7 @@ const copy = {
     copied: "Copied",
     emptyTitle: "Your hashtags will appear here",
     emptyText: "Enter a topic to generate optimized hashtags for YouTube Shorts and videos.",
+    previewLabel: "Preview",
   },
   pt: {
     topic: "Tema ou palavra-chave",
@@ -44,6 +46,7 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Suas hashtags aparecerão aqui",
     emptyText: "Digite um tema para gerar hashtags otimizadas para YouTube Shorts e vídeos.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -82,57 +85,64 @@ export default function YouTubeHashtagGenerator({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-          <span>{t.topic}</span>
-          <input
-            type="text"
-            value={topic}
-            onChange={(e) => setTopic(e.target.value)}
-            placeholder={t.topicPlaceholder}
-          />
-        </label>
-        <label className="tool-field">
-          <span>{t.count}</span>
-          <select value={count} onChange={(e) => setCount(e.target.value)}>
-            <option value="10">10</option>
-            <option value="15">15</option>
-            <option value="20">20</option>
-            <option value="30">30</option>
-          </select>
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+            <span>{t.topic}</span>
+            <input
+              type="text"
+              value={topic}
+              onChange={(e) => setTopic(e.target.value)}
+              placeholder={t.topicPlaceholder}
+            />
+          </label>
+          <label className="tool-field">
+            <span>{t.count}</span>
+            <select value={count} onChange={(e) => setCount(e.target.value)}>
+              <option value="10">10</option>
+              <option value="15">15</option>
+              <option value="20">20</option>
+              <option value="30">30</option>
+            </select>
+          </label>
+        </div>
+
+        <div className="tool-actions">
+          <button type="button" className="tool-button" onClick={handleGenerate}>
+            {t.generate}
+          </button>
+          <button type="button" className="tool-button-secondary" onClick={handleClear}>
+            {t.clear}
+          </button>
+        </div>
       </div>
 
-      <div className="tool-actions">
-        <button type="button" className="tool-button" onClick={handleGenerate}>
-          {t.generate}
-        </button>
-        <button type="button" className="tool-button-secondary" onClick={handleClear}>
-          {t.clear}
-        </button>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
+        {tags ? (
+          <div className="tool-combined-results">
+            <section>
+              <div className="flex justify-between items-center mb-2">
+                <h3 className="m-0 text-xl font-bold text-gray-800">{t.resultsHeading}</h3>
+                <CopyButton text={tags} label={t.copy} copiedLabel={t.copied} />
+              </div>
+              <div className="hashtag-list">
+                {tags.split(" ").map((tag, idx) => (
+                  <span key={idx}>{tag}</span>
+                ))}
+              </div>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.emptyTitle}</strong>
+            <p>{t.emptyText}</p>
+          </div>
+        )}
       </div>
-
-      {tags ? (
-        <div className="tool-combined-results">
-          <section>
-            <div className="flex justify-between items-center mb-2">
-              <h3 className="m-0 text-xl font-bold text-gray-800">{t.resultsHeading}</h3>
-              <CopyButton text={tags} label={t.copy} copiedLabel={t.copied} />
-            </div>
-            <div className="hashtag-list">
-              {tags.split(" ").map((tag, idx) => (
-                <span key={idx}>{tag}</span>
-              ))}
-            </div>
-          </section>
-        </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.emptyTitle}</strong>
-          <p>{t.emptyText}</p>
-        </div>
-      )}
     </div>
   );
 }

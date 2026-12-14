@@ -45,6 +45,7 @@ const COPY = {
     emptyTitle: "Elige las fechas",
     emptyTextBetween: "Indica una fecha de inicio y una final para calcular los días, semanas y días hábiles entre ellas.",
     emptyTextAdd: "Indica una fecha y cuántos días quieres sumar o restar.",
+    previewLabel: "Vista previa",
   },
   en: {
     modeLabel: "Mode",
@@ -74,6 +75,7 @@ const COPY = {
     emptyTitle: "Choose the dates",
     emptyTextBetween: "Enter a start and end date to calculate the days, weeks and business days between them.",
     emptyTextAdd: "Enter a date and how many days you want to add or subtract.",
+    previewLabel: "Preview",
   },
   pt: {
     modeLabel: "Modo",
@@ -103,6 +105,7 @@ const COPY = {
     emptyTitle: "Escolha as datas",
     emptyTextBetween: "Informe uma data inicial e uma final para calcular os dias, semanas e dias úteis entre elas.",
     emptyTextAdd: "Informe uma data e quantos dias deseja somar ou subtrair.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -193,100 +196,107 @@ export default function DateDifferenceCalculator({ lang }: Props) {
     : "";
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-          <span>{t.modeLabel}</span>
-          <select value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
-            <option value="between">{t.modeBetween}</option>
-            <option value="add">{t.modeAdd}</option>
-          </select>
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+            <span>{t.modeLabel}</span>
+            <select value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
+              <option value="between">{t.modeBetween}</option>
+              <option value="add">{t.modeAdd}</option>
+            </select>
+          </label>
 
-        {mode === "between" ? (
-          <>
-            <label className="tool-field">
-              <span>{t.startLabel}</span>
-              <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
-            </label>
-            <label className="tool-field">
-              <span>{t.endLabel}</span>
-              <input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
-            </label>
-          </>
-        ) : (
-          <>
-            <label className="tool-field">
-              <span>{t.dateLabel}</span>
-              <input type="date" value={addDate} onChange={(e) => setAddDate(e.target.value)} />
-            </label>
-            <label className="tool-field">
-              <span>{t.daysToAddLabel}</span>
-              <input type="number" value={daysToAdd} onChange={(e) => setDaysToAdd(Number(e.target.value) || 0)} />
-              <span style={{ fontSize: "12px", color: "var(--text-secondary)" }}>{t.daysToAddHint}</span>
-            </label>
-          </>
-        )}
+          {mode === "between" ? (
+            <>
+              <label className="tool-field">
+                <span>{t.startLabel}</span>
+                <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
+              </label>
+              <label className="tool-field">
+                <span>{t.endLabel}</span>
+                <input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
+              </label>
+            </>
+          ) : (
+            <>
+              <label className="tool-field">
+                <span>{t.dateLabel}</span>
+                <input type="date" value={addDate} onChange={(e) => setAddDate(e.target.value)} />
+              </label>
+              <label className="tool-field">
+                <span>{t.daysToAddLabel}</span>
+                <input type="number" value={daysToAdd} onChange={(e) => setDaysToAdd(Number(e.target.value) || 0)} />
+                <span style={{ fontSize: "12px", color: "var(--text-secondary)" }}>{t.daysToAddHint}</span>
+              </label>
+            </>
+          )}
+        </div>
       </div>
 
-      {mode === "between" && betweenResult ? (
-        <div className="tool-combined-results">
-          <section>
-            <div className="flex justify-between items-center mb-2">
-              <h3 className="m-0 text-xl font-bold text-gray-800">
-                {t.diffText(betweenResult.years, betweenResult.months, betweenResult.days)}
-              </h3>
-              <CopyButton text={betweenSummary} label={t.copy} copiedLabel={t.copied} />
-            </div>
-            <div
-              style={{
-                padding: "16px",
-                borderRadius: "12px",
-                background: "var(--surface)",
-                border: "1px solid var(--border)",
-                display: "flex",
-                flexDirection: "column",
-                gap: "10px",
-              }}
-            >
-              <div>
-                <strong style={{ fontSize: "13px", color: "var(--text-secondary)" }}>{t.totalDaysLabel}: </strong>
-                <span>{betweenResult.totalDays}</span>
-              </div>
-              <div>
-                <strong style={{ fontSize: "13px", color: "var(--text-secondary)" }}>{t.weeksLabel}: </strong>
-                <span>{betweenResult.weeks}</span>
-              </div>
-              <div>
-                <strong style={{ fontSize: "13px", color: "var(--text-secondary)" }}>{t.businessDaysLabel}: </strong>
-                <span>{betweenResult.businessDays}</span>
-                <div style={{ fontSize: "12px", color: "var(--text-secondary)" }}>{t.businessDaysHint}</div>
-              </div>
-              <div>
-                <strong style={{ fontSize: "13px", color: "var(--text-secondary)" }}>{t.hoursLabel}: </strong>
-                <span>{betweenResult.hours.toLocaleString(lang)}</span>
-              </div>
-            </div>
-          </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : mode === "add" && addResult ? (
-        <div className="tool-combined-results">
-          <section>
-            <div className="flex justify-between items-center mb-2">
-              <h3 className="m-0 text-xl font-bold text-gray-800">{formatIso(addResult.date)}</h3>
-              <CopyButton text={formatIso(addResult.date)} label={t.copy} copiedLabel={t.copied} />
-            </div>
-            <p style={{ margin: 0, fontSize: "14px", color: "var(--text-secondary)" }}>
-              {t.resultingDateLabel}: {addResult.weekday}
-            </p>
-          </section>
-        </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.emptyTitle}</strong>
-          <p>{mode === "between" ? t.emptyTextBetween : t.emptyTextAdd}</p>
-        </div>
-      )}
+        {mode === "between" && betweenResult ? (
+          <div className="tool-combined-results">
+            <section>
+              <div className="flex justify-between items-center mb-2">
+                <h3 className="m-0 text-xl font-bold text-gray-800">
+                  {t.diffText(betweenResult.years, betweenResult.months, betweenResult.days)}
+                </h3>
+                <CopyButton text={betweenSummary} label={t.copy} copiedLabel={t.copied} />
+              </div>
+              <div
+                style={{
+                  padding: "16px",
+                  borderRadius: "12px",
+                  background: "var(--surface)",
+                  border: "1px solid var(--border)",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "10px",
+                }}
+              >
+                <div>
+                  <strong style={{ fontSize: "13px", color: "var(--text-secondary)" }}>{t.totalDaysLabel}: </strong>
+                  <span>{betweenResult.totalDays}</span>
+                </div>
+                <div>
+                  <strong style={{ fontSize: "13px", color: "var(--text-secondary)" }}>{t.weeksLabel}: </strong>
+                  <span>{betweenResult.weeks}</span>
+                </div>
+                <div>
+                  <strong style={{ fontSize: "13px", color: "var(--text-secondary)" }}>{t.businessDaysLabel}: </strong>
+                  <span>{betweenResult.businessDays}</span>
+                  <div style={{ fontSize: "12px", color: "var(--text-secondary)" }}>{t.businessDaysHint}</div>
+                </div>
+                <div>
+                  <strong style={{ fontSize: "13px", color: "var(--text-secondary)" }}>{t.hoursLabel}: </strong>
+                  <span>{betweenResult.hours.toLocaleString(lang)}</span>
+                </div>
+              </div>
+            </section>
+          </div>
+        ) : mode === "add" && addResult ? (
+          <div className="tool-combined-results">
+            <section>
+              <div className="flex justify-between items-center mb-2">
+                <h3 className="m-0 text-xl font-bold text-gray-800">{formatIso(addResult.date)}</h3>
+                <CopyButton text={formatIso(addResult.date)} label={t.copy} copiedLabel={t.copied} />
+              </div>
+              <p style={{ margin: 0, fontSize: "14px", color: "var(--text-secondary)" }}>
+                {t.resultingDateLabel}: {addResult.weekday}
+              </p>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.emptyTitle}</strong>
+            <p>{mode === "between" ? t.emptyTextBetween : t.emptyTextAdd}</p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

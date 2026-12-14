@@ -189,8 +189,8 @@ export default function TextToPdf({ lang }: Props) {
   }, []);
 
   return (
-    <div className="tool-card">
-      <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col" style={{ gap: "24px" }}>
         {/* Title field */}
         <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
           <label style={{ fontSize: "12px", fontWeight: 600, color: "#d1d7e1", textTransform: "uppercase", letterSpacing: "0.5px" }}>
@@ -317,61 +317,6 @@ export default function TextToPdf({ lang }: Props) {
           <button type="button" className="tool-button-secondary" onClick={handleClear} style={{ minHeight: "44px", flex: "1 0 auto", maxWidth: "160px" }}>{t.clear}</button>
         </div>
 
-        {/* Feedback */}
-        {feedback && (
-          <div
-            role="status"
-            aria-live="polite"
-            style={{
-              padding: "10px 16px",
-              borderRadius: "8px",
-              backgroundColor: "#3d1414",
-              color: "#f6bbbb",
-              fontSize: "14px",
-              fontWeight: 500,
-            }}
-          >
-            {feedback}
-          </div>
-        )}
-
-        {/* Preview hint */}
-        {text.trim() && (
-          <>
-            {/* Stats */}
-            <div style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))",
-              gap: "12px",
-            }}>
-              <div style={{
-                padding: "14px",
-                backgroundColor: "var(--surface)",
-                borderRadius: "10px",
-                textAlign: "center",
-                border: "1px solid var(--border)",
-              }}>
-                <span style={{ display: "block", fontSize: "11px", color: "var(--text-primary)", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: "4px" }}>
-                  {t.chars}
-                </span>
-                <strong style={{ fontSize: "22px", color: "var(--text-primary)" }}>{chars.toLocaleString()}</strong>
-              </div>
-              <div style={{
-                padding: "14px",
-                backgroundColor: "var(--surface)",
-                borderRadius: "10px",
-                textAlign: "center",
-                border: "1px solid var(--border)",
-              }}>
-                <span style={{ display: "block", fontSize: "11px", color: "var(--text-primary)", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: "4px" }}>
-                  {t.words}
-                </span>
-                <strong style={{ fontSize: "22px", color: "var(--text-primary)" }}>{words.toLocaleString()}</strong>
-              </div>
-            </div>
-          </>
-        )}
-
         {/* Print hint */}
         <div style={{
           padding: "12px 16px",
@@ -410,6 +355,67 @@ export default function TextToPdf({ lang }: Props) {
         }}>
           {t.privacy}
         </div>
+      </div>
+
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewTitle}</span>
+        </div>
+
+        {/* Feedback */}
+        {feedback && (
+          <div
+            role="status"
+            aria-live="polite"
+            style={{
+              padding: "10px 16px",
+              borderRadius: "8px",
+              backgroundColor: "#3d1414",
+              color: "#f6bbbb",
+              fontSize: "14px",
+              fontWeight: 500,
+            }}
+          >
+            {feedback}
+          </div>
+        )}
+
+        {text.trim() ? (
+          <div style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))",
+            gap: "12px",
+          }}>
+            <div style={{
+              padding: "14px",
+              backgroundColor: "var(--surface)",
+              borderRadius: "10px",
+              textAlign: "center",
+              border: "1px solid var(--border)",
+            }}>
+              <span style={{ display: "block", fontSize: "11px", color: "var(--text-primary)", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: "4px" }}>
+                {t.chars}
+              </span>
+              <strong style={{ fontSize: "22px", color: "var(--text-primary)" }}>{chars.toLocaleString()}</strong>
+            </div>
+            <div style={{
+              padding: "14px",
+              backgroundColor: "var(--surface)",
+              borderRadius: "10px",
+              textAlign: "center",
+              border: "1px solid var(--border)",
+            }}>
+              <span style={{ display: "block", fontSize: "11px", color: "var(--text-primary)", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: "4px" }}>
+                {t.words}
+              </span>
+              <strong style={{ fontSize: "22px", color: "var(--text-primary)" }}>{words.toLocaleString()}</strong>
+            </div>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.noText}</strong>
+          </div>
+        )}
       </div>
     </div>
   );

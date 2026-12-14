@@ -22,6 +22,7 @@ const COPY = {
     marginResult: "Margen de beneficio equivalente",
     profitResult: "Ganancia por unidad",
     invalid: "Introduce un costo y markup (o precio) válidos.",
+    previewLabel: "Vista previa",
   },
   en: {
     modeLabel: "Calculate from",
@@ -35,6 +36,7 @@ const COPY = {
     marginResult: "Equivalent profit margin",
     profitResult: "Profit per unit",
     invalid: "Enter a valid cost and markup (or price).",
+    previewLabel: "Preview",
   },
   pt: {
     modeLabel: "Calcular a partir de",
@@ -48,6 +50,7 @@ const COPY = {
     marginResult: "Margem de lucro equivalente",
     profitResult: "Lucro por unidade",
     invalid: "Informe um custo e markup (ou preço) válidos.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -84,53 +87,60 @@ export default function MarkupCalculator({ lang }: Props) {
   }, [mode, cost, markup, price]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field">
-          <span>{t.modeLabel}</span>
-          <select value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
-            <option value="fromMarkup">{t.fromMarkup}</option>
-            <option value="fromPrice">{t.fromPrice}</option>
-          </select>
-        </label>
-        <label className="tool-field">
-          <span>{t.costLabel}</span>
-          <input type="number" value={cost} onChange={(e) => setCost(e.target.value)} />
-        </label>
-        {mode === "fromMarkup" ? (
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
           <label className="tool-field">
-            <span>{t.markupLabel}</span>
-            <input type="number" value={markup} onChange={(e) => setMarkup(e.target.value)} />
+            <span>{t.modeLabel}</span>
+            <select value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
+              <option value="fromMarkup">{t.fromMarkup}</option>
+              <option value="fromPrice">{t.fromPrice}</option>
+            </select>
           </label>
-        ) : (
           <label className="tool-field">
-            <span>{t.priceLabel}</span>
-            <input type="number" value={price} onChange={(e) => setPrice(e.target.value)} />
+            <span>{t.costLabel}</span>
+            <input type="number" value={cost} onChange={(e) => setCost(e.target.value)} />
           </label>
-        )}
+          {mode === "fromMarkup" ? (
+            <label className="tool-field">
+              <span>{t.markupLabel}</span>
+              <input type="number" value={markup} onChange={(e) => setMarkup(e.target.value)} />
+            </label>
+          ) : (
+            <label className="tool-field">
+              <span>{t.priceLabel}</span>
+              <input type="number" value={price} onChange={(e) => setPrice(e.target.value)} />
+            </label>
+          )}
+        </div>
       </div>
 
-      {result ? (
-        <div className="tool-combined-results">
-          <section>
-            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmt(result.price)}</h3>
-            <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.priceResult}</p>
-            <p style={{ margin: 0 }}>
-              <strong>{t.markupResult}:</strong> {fmt(result.markup)}%
-            </p>
-            <p style={{ margin: "4px 0 0" }}>
-              <strong>{t.marginResult}:</strong> {fmt(result.margin)}%
-            </p>
-            <p style={{ margin: "4px 0 0" }}>
-              <strong>{t.profitResult}:</strong> {fmt(result.profit)}
-            </p>
-          </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
-        </div>
-      )}
+        {result ? (
+          <div className="tool-combined-results">
+            <section>
+              <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmt(result.price)}</h3>
+              <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.priceResult}</p>
+              <p style={{ margin: 0 }}>
+                <strong>{t.markupResult}:</strong> {fmt(result.markup)}%
+              </p>
+              <p style={{ margin: "4px 0 0" }}>
+                <strong>{t.marginResult}:</strong> {fmt(result.margin)}%
+              </p>
+              <p style={{ margin: "4px 0 0" }}>
+                <strong>{t.profitResult}:</strong> {fmt(result.profit)}
+              </p>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

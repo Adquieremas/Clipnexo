@@ -31,6 +31,7 @@ const COPY = {
     fatGrams: "Grasa",
     grams: "g/día",
     invalid: "Las calorías deben ser mayores que 0 y los porcentajes deben sumar 100%.",
+    previewLabel: "Vista previa",
   },
   en: {
     caloriesLabel: "Daily calorie target",
@@ -47,6 +48,7 @@ const COPY = {
     fatGrams: "Fat",
     grams: "g/day",
     invalid: "Calories must be greater than 0 and the percentages must add up to 100%.",
+    previewLabel: "Preview",
   },
   pt: {
     caloriesLabel: "Meta de calorias diárias",
@@ -63,6 +65,7 @@ const COPY = {
     fatGrams: "Gordura",
     grams: "g/dia",
     invalid: "As calorias devem ser maiores que 0 e as porcentagens devem somar 100%.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -96,70 +99,77 @@ export default function MacroCalculator({ lang }: Props) {
   }, [calories, split.protein, split.carbs, split.fat]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field">
-          <span>{t.caloriesLabel}</span>
-          <input type="number" value={calories} onChange={(e) => setCalories(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.presetLabel}</span>
-          <select value={preset} onChange={(e) => setPreset(e.target.value as Preset)}>
-            <option value="balanced">{t.presetBalanced}</option>
-            <option value="highProtein">{t.presetHighProtein}</option>
-            <option value="lowCarb">{t.presetLowCarb}</option>
-            <option value="custom">{t.presetCustom}</option>
-          </select>
-        </label>
-        {preset === "custom" ? (
-          <>
-            <label className="tool-field">
-              <span>{t.proteinLabel}</span>
-              <input type="number" value={customProtein} onChange={(e) => setCustomProtein(e.target.value)} />
-            </label>
-            <label className="tool-field">
-              <span>{t.carbsLabel}</span>
-              <input type="number" value={customCarbs} onChange={(e) => setCustomCarbs(e.target.value)} />
-            </label>
-            <label className="tool-field">
-              <span>{t.fatLabel}</span>
-              <input type="number" value={customFat} onChange={(e) => setCustomFat(e.target.value)} />
-            </label>
-          </>
-        ) : null}
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field">
+            <span>{t.caloriesLabel}</span>
+            <input type="number" value={calories} onChange={(e) => setCalories(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.presetLabel}</span>
+            <select value={preset} onChange={(e) => setPreset(e.target.value as Preset)}>
+              <option value="balanced">{t.presetBalanced}</option>
+              <option value="highProtein">{t.presetHighProtein}</option>
+              <option value="lowCarb">{t.presetLowCarb}</option>
+              <option value="custom">{t.presetCustom}</option>
+            </select>
+          </label>
+          {preset === "custom" ? (
+            <>
+              <label className="tool-field">
+                <span>{t.proteinLabel}</span>
+                <input type="number" value={customProtein} onChange={(e) => setCustomProtein(e.target.value)} />
+              </label>
+              <label className="tool-field">
+                <span>{t.carbsLabel}</span>
+                <input type="number" value={customCarbs} onChange={(e) => setCustomCarbs(e.target.value)} />
+              </label>
+              <label className="tool-field">
+                <span>{t.fatLabel}</span>
+                <input type="number" value={customFat} onChange={(e) => setCustomFat(e.target.value)} />
+              </label>
+            </>
+          ) : null}
+        </div>
       </div>
 
-      {result ? (
-        <div className="tool-combined-results">
-          <section style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-            {[
-              { label: t.proteinGrams, value: result.proteinGrams },
-              { label: t.carbsGrams, value: result.carbsGrams },
-              { label: t.fatGrams, value: result.fatGrams },
-            ].map((row) => (
-              <div
-                key={row.label}
-                className="flex justify-between items-center"
-                style={{
-                  padding: "10px 14px",
-                  borderRadius: "8px",
-                  background: "var(--surface)",
-                  border: "1px solid var(--border)",
-                }}
-              >
-                <span>{row.label}</span>
-                <span style={{ fontWeight: 700 }}>
-                  {fmt(row.value)} {t.grams}
-                </span>
-              </div>
-            ))}
-          </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
-        </div>
-      )}
+        {result ? (
+          <div className="tool-combined-results">
+            <section style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+              {[
+                { label: t.proteinGrams, value: result.proteinGrams },
+                { label: t.carbsGrams, value: result.carbsGrams },
+                { label: t.fatGrams, value: result.fatGrams },
+              ].map((row) => (
+                <div
+                  key={row.label}
+                  className="flex justify-between items-center"
+                  style={{
+                    padding: "10px 14px",
+                    borderRadius: "8px",
+                    background: "var(--surface)",
+                    border: "1px solid var(--border)",
+                  }}
+                >
+                  <span>{row.label}</span>
+                  <span style={{ fontWeight: 700 }}>
+                    {fmt(row.value)} {t.grams}
+                  </span>
+                </div>
+              ))}
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

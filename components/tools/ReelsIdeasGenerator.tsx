@@ -25,6 +25,7 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Tus ideas aparecerán aquí",
     emptyText: "Escribe un tema para generar 10 ideas creativas para tus Reels.",
+    previewLabel: "Vista previa",
     explanation: "Explicación",
     cta: "CTA sugerido",
     ideas: [
@@ -50,6 +51,7 @@ const copy = {
     copied: "Copied",
     emptyTitle: "Your ideas will appear here",
     emptyText: "Enter a topic to generate 10 creative ideas for your Reels.",
+    previewLabel: "Preview",
     explanation: "Explanation",
     cta: "Suggested CTA",
     ideas: [
@@ -75,6 +77,7 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Suas ideias aparecerão aqui",
     emptyText: "Digite um tema para gerar 10 ideias criativas para seus Reels.",
+    previewLabel: "Visualização",
     explanation: "Explicação",
     cta: "CTA sugerido",
     ideas: [
@@ -116,89 +119,96 @@ export default function ReelsIdeasGenerator({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field" style={{ gridColumn: "span 2" }}>
-          <span>{t.topic}</span>
-          <input
-            value={topic}
-            onChange={(event) => setTopic(event.target.value)}
-            placeholder={t.topicPlaceholder}
-          />
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field" style={{ gridColumn: "span 2" }}>
+            <span>{t.topic}</span>
+            <input
+              value={topic}
+              onChange={(event) => setTopic(event.target.value)}
+              placeholder={t.topicPlaceholder}
+            />
+          </label>
 
-        <label className="tool-field" style={{ gridColumn: "span 2" }}>
-          <span>{t.type}</span>
-          <select value={contentType} onChange={(event) => setContentType(event.target.value)}>
-            {contentTypes[lang].map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
+          <label className="tool-field" style={{ gridColumn: "span 2" }}>
+            <span>{t.type}</span>
+            <select value={contentType} onChange={(event) => setContentType(event.target.value)}>
+              {contentTypes[lang].map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        <div className="tool-actions">
+          <button type="button" className="tool-button" onClick={generate}>
+            {t.generate}
+          </button>
+          <button type="button" className="tool-button-secondary" onClick={clear}>
+            {t.clear}
+          </button>
+        </div>
+      </div>
+
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
+        {results.length ? (
+          <div className="tool-results" style={{ display: "grid", gap: "24px" }}>
+            {results.map((idea, index) => (
+              <div
+                key={index}
+                style={{
+                  padding: "24px",
+                  backgroundColor: "var(--surface)",
+                  borderRadius: "16px",
+                  border: "1px solid var(--border)",
+                  boxShadow: "0 4px 12px rgba(0,0,0,0.03)",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "12px",
+                }}
+              >
+                <h3 style={{ fontSize: "20px", fontWeight: 700, color: "var(--text-primary)", margin: 0 }}>
+                  {idea.title}
+                </h3>
+                <div>
+                  <strong style={{ display: "block", marginBottom: "4px", fontSize: "14px", color: "var(--text-primary)" }}>
+                    {t.explanation}
+                  </strong>
+                  <p style={{ margin: 0, fontSize: "16px", lineHeight: "1.6", color: "var(--text-primary)" }}>
+                    {idea.text}
+                  </p>
+                </div>
+                <div style={{ padding: "12px", backgroundColor: "#14273d", borderRadius: "8px" }}>
+                  <strong style={{ display: "block", marginBottom: "4px", fontSize: "13px", color: "#b8cdf9" }}>
+                    {t.cta}
+                  </strong>
+                  <p style={{ margin: 0, fontSize: "15px", fontStyle: "italic", color: "#bbc8f7" }}>
+                    {idea.cta}
+                  </p>
+                </div>
+                <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "4px" }}>
+                  <CopyButton
+                    text={`${idea.title}\n${idea.text}\n${idea.cta}`}
+                    label={t.copy}
+                    copiedLabel={t.copied}
+                  />
+                </div>
+              </div>
             ))}
-          </select>
-        </label>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.emptyTitle}</strong>
+            <p>{t.emptyText}</p>
+          </div>
+        )}
       </div>
-
-      <div className="tool-actions">
-        <button type="button" className="tool-button" onClick={generate}>
-          {t.generate}
-        </button>
-        <button type="button" className="tool-button-secondary" onClick={clear}>
-          {t.clear}
-        </button>
-      </div>
-
-      {results.length ? (
-        <div className="tool-results" style={{ display: "grid", gap: "24px" }}>
-          {results.map((idea, index) => (
-            <div
-              key={index}
-              style={{
-                padding: "24px",
-                backgroundColor: "var(--surface)",
-                borderRadius: "16px",
-                border: "1px solid var(--border)",
-                boxShadow: "0 4px 12px rgba(0,0,0,0.03)",
-                display: "flex",
-                flexDirection: "column",
-                gap: "12px",
-              }}
-            >
-              <h3 style={{ fontSize: "20px", fontWeight: 700, color: "var(--text-primary)", margin: 0 }}>
-                {idea.title}
-              </h3>
-              <div>
-                <strong style={{ display: "block", marginBottom: "4px", fontSize: "14px", color: "var(--text-primary)" }}>
-                  {t.explanation}
-                </strong>
-                <p style={{ margin: 0, fontSize: "16px", lineHeight: "1.6", color: "var(--text-primary)" }}>
-                  {idea.text}
-                </p>
-              </div>
-              <div style={{ padding: "12px", backgroundColor: "#14273d", borderRadius: "8px" }}>
-                <strong style={{ display: "block", marginBottom: "4px", fontSize: "13px", color: "#b8cdf9" }}>
-                  {t.cta}
-                </strong>
-                <p style={{ margin: 0, fontSize: "15px", fontStyle: "italic", color: "#bbc8f7" }}>
-                  {idea.cta}
-                </p>
-              </div>
-              <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "4px" }}>
-                <CopyButton
-                  text={`${idea.title}\n${idea.text}\n${idea.cta}`}
-                  label={t.copy}
-                  copiedLabel={t.copied}
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.emptyTitle}</strong>
-          <p>{t.emptyText}</p>
-        </div>
-      )}
     </div>
   );
 }

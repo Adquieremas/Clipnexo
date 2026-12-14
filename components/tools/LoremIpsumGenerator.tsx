@@ -46,6 +46,7 @@ const COPY = {
     stats: (words: number, chars: number) => `${words} palabras · ${chars} caracteres`,
     emptyTitle: "Tu texto de relleno aparecerá aquí",
     emptyText: "Elige cuántos párrafos, oraciones o palabras necesitas y genera texto de relleno al instante.",
+    previewLabel: "Vista previa",
   },
   en: {
     unitLabel: "Generate",
@@ -61,6 +62,7 @@ const COPY = {
     stats: (words: number, chars: number) => `${words} words · ${chars} characters`,
     emptyTitle: "Your placeholder text will appear here",
     emptyText: "Choose how many paragraphs, sentences or words you need and generate placeholder text instantly.",
+    previewLabel: "Preview",
   },
   pt: {
     unitLabel: "Gerar",
@@ -76,6 +78,7 @@ const COPY = {
     stats: (words: number, chars: number) => `${words} palavras · ${chars} caracteres`,
     emptyTitle: "Seu texto de preenchimento aparecerá aqui",
     emptyText: "Escolha quantos parágrafos, frases ou palavras precisa e gere texto de preenchimento instantaneamente.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -172,7 +175,8 @@ export default function LoremIpsumGenerator({ lang }: Props) {
   const charCount = fullText.length;
 
   return (
-    <div className="tool-card">
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
       <div className="tool-grid">
         <label className="tool-field">
           <span>{t.unitLabel}</span>
@@ -206,7 +210,12 @@ export default function LoremIpsumGenerator({ lang }: Props) {
           </label>
         ) : null}
       </div>
+      </div>
 
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
       {blocks.length > 0 ? (
         <div className="tool-combined-results">
           <section>
@@ -255,6 +264,7 @@ export default function LoremIpsumGenerator({ lang }: Props) {
           <p>{t.emptyText}</p>
         </div>
       )}
+      </div>
     </div>
   );
 }

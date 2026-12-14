@@ -23,6 +23,7 @@ const strings = {
       mixed: "Mixto",
     },
     noTopic: "Por favor ingresa un tema para generar una conclusión.",
+    previewLabel: "Vista previa",
   },
   en: {
     title: "Conclusion Generator",
@@ -39,6 +40,7 @@ const strings = {
       mixed: "Mixed",
     },
     noTopic: "Please enter a topic to generate a conclusion.",
+    previewLabel: "Preview",
   },
   pt: {
     title: "Gerador de conclusões",
@@ -55,6 +57,7 @@ const strings = {
       mixed: "Misto",
     },
     noTopic: "Por favor, insira um tópico para gerar uma conclusão.",
+    previewLabel: "Visualização",
   },
 };
 
@@ -218,8 +221,8 @@ export default function ConclusionGenerator({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card">
-      <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
         <div className="tool-grid">
           <label className="tool-field" style={{ gridColumn: "span 2" }}>
             <span>{t.topicLabel}</span>
@@ -286,6 +289,7 @@ export default function ConclusionGenerator({ lang }: Props) {
         {error && (
           <div
             style={{
+              marginTop: "20px",
               padding: "12px",
               backgroundColor: "#3d1414",
               borderRadius: "8px",
@@ -298,7 +302,7 @@ export default function ConclusionGenerator({ lang }: Props) {
           </div>
         )}
 
-        <div className="tool-actions">
+        <div className="tool-actions" style={{ marginTop: "20px" }}>
           <button
             type="button"
             className="tool-button-secondary"
@@ -307,7 +311,12 @@ export default function ConclusionGenerator({ lang }: Props) {
             {t.generate}
           </button>
         </div>
+      </div>
 
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
         {conclusion && (
           <div
             style={{

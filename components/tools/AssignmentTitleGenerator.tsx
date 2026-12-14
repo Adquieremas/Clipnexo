@@ -21,6 +21,7 @@ const strings = {
       mixed: "Mixto",
     },
     noTopic: "Por favor ingresa un tema para generar títulos.",
+    previewLabel: "Vista previa",
   },
   en: {
     title: "Assignment Title Generator",
@@ -35,6 +36,7 @@ const strings = {
       mixed: "Mixed",
     },
     noTopic: "Please enter a topic to generate titles.",
+    previewLabel: "Preview",
   },
   pt: {
     title: "Gerador de títulos para trabalhos",
@@ -49,6 +51,7 @@ const strings = {
       mixed: "Misto",
     },
     noTopic: "Por favor, insira um tópico para gerar títulos.",
+    previewLabel: "Visualização",
   },
 };
 
@@ -208,8 +211,8 @@ export default function AssignmentTitleGenerator({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card">
-      <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col" style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
         <div className="tool-grid">
           <label className="tool-field" style={{ gridColumn: "span 2" }}>
             <span>{t.topicLabel}</span>
@@ -278,8 +281,13 @@ export default function AssignmentTitleGenerator({ lang }: Props) {
             {t.generate}
           </button>
         </div>
+      </div>
 
-        {titles.length > 0 && (
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
+        {titles.length > 0 ? (
           <div
             style={{
               padding: "20px",
@@ -321,6 +329,10 @@ export default function AssignmentTitleGenerator({ lang }: Props) {
                 </li>
               ))}
             </ol>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.noTopic}</strong>
           </div>
         )}
       </div>

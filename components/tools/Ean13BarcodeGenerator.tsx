@@ -18,6 +18,7 @@ const COPY = {
     fullCodeLabel: "Código completo (con dígito verificador)",
     invalid: "Escribe exactamente 12 dígitos numéricos.",
     empty: "Escribe 12 dígitos para generar el código EAN-13.",
+    previewLabel: "Vista previa",
   },
   en: {
     digitsLabel: "First 12 digits",
@@ -29,6 +30,7 @@ const COPY = {
     fullCodeLabel: "Full code (with check digit)",
     invalid: "Type exactly 12 numeric digits.",
     empty: "Type 12 digits to generate the EAN-13 code.",
+    previewLabel: "Preview",
   },
   pt: {
     digitsLabel: "Primeiros 12 dígitos",
@@ -40,6 +42,7 @@ const COPY = {
     fullCodeLabel: "Código completo (com dígito verificador)",
     invalid: "Digite exatamente 12 dígitos numéricos.",
     empty: "Digite 12 dígitos para gerar o código EAN-13.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -153,52 +156,59 @@ export default function Ean13BarcodeGenerator({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-          <span>{t.digitsLabel}</span>
-          <input
-            type="text"
-            value={digits}
-            onChange={(e) => setDigits(e.target.value.replace(/\D/g, "").slice(0, 12))}
-            placeholder={t.placeholder}
-          />
-        </label>
-        <label className="tool-field">
-          <span>{t.moduleWidthLabel}</span>
-          <input type="range" min={1} max={6} step={1} value={moduleWidth} onChange={(e) => setModuleWidth(Number(e.target.value))} />
-        </label>
-        <label className="tool-field">
-          <span>{t.heightLabel}</span>
-          <input type="range" min={40} max={240} step={10} value={height} onChange={(e) => setHeight(Number(e.target.value))} />
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+            <span>{t.digitsLabel}</span>
+            <input
+              type="text"
+              value={digits}
+              onChange={(e) => setDigits(e.target.value.replace(/\D/g, "").slice(0, 12))}
+              placeholder={t.placeholder}
+            />
+          </label>
+          <label className="tool-field">
+            <span>{t.moduleWidthLabel}</span>
+            <input type="range" min={1} max={6} step={1} value={moduleWidth} onChange={(e) => setModuleWidth(Number(e.target.value))} />
+          </label>
+          <label className="tool-field">
+            <span>{t.heightLabel}</span>
+            <input type="range" min={40} max={240} step={10} value={height} onChange={(e) => setHeight(Number(e.target.value))} />
+          </label>
+        </div>
       </div>
 
-      {!isValid ? (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : result ? (
-        <div className="tool-combined-results">
-          <section style={{ textAlign: "center" }}>
-            <canvas ref={canvasRef} style={{ maxWidth: "100%", background: "#fff" }} />
-            <p style={{ marginTop: "10px", fontFamily: "monospace", fontSize: "16px", letterSpacing: "2px" }}>{result.fullCode}</p>
-            <p style={{ fontSize: "12px", color: "var(--text-secondary)" }}>{t.fullCodeLabel}</p>
-            <div className="tool-actions" style={{ justifyContent: "center", marginTop: "12px" }}>
-              <button type="button" className="tool-button-secondary" onClick={handleDownloadPng}>
-                {t.downloadPng}
-              </button>
-              <button type="button" className="tool-button-secondary" onClick={handleDownloadSvg}>
-                {t.downloadSvg}
-              </button>
-            </div>
-          </section>
-        </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.empty}</strong>
-        </div>
-      )}
+        {!isValid ? (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        ) : result ? (
+          <div className="tool-combined-results">
+            <section style={{ textAlign: "center" }}>
+              <canvas ref={canvasRef} style={{ maxWidth: "100%", background: "#fff" }} />
+              <p style={{ marginTop: "10px", fontFamily: "monospace", fontSize: "16px", letterSpacing: "2px" }}>{result.fullCode}</p>
+              <p style={{ fontSize: "12px", color: "var(--text-secondary)" }}>{t.fullCodeLabel}</p>
+              <div className="tool-actions" style={{ justifyContent: "center", marginTop: "12px" }}>
+                <button type="button" className="tool-button-secondary" onClick={handleDownloadPng}>
+                  {t.downloadPng}
+                </button>
+                <button type="button" className="tool-button-secondary" onClick={handleDownloadSvg}>
+                  {t.downloadSvg}
+                </button>
+              </div>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.empty}</strong>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

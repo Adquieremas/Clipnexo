@@ -21,6 +21,7 @@ const COPY = {
     totalInterest: "Interés ganado",
     invalid: "Introduce una meta y un aporte mensual válidos.",
     unreachable: "Con estos valores no alcanzarás la meta. Aumenta el aporte mensual o la tasa de interés.",
+    previewLabel: "Vista previa",
   },
   en: {
     currentLabel: "Current savings",
@@ -35,6 +36,7 @@ const COPY = {
     totalInterest: "Interest earned",
     invalid: "Enter a valid goal and monthly contribution.",
     unreachable: "With these values you won't reach the goal. Increase the monthly contribution or the interest rate.",
+    previewLabel: "Preview",
   },
   pt: {
     currentLabel: "Poupança atual",
@@ -49,6 +51,7 @@ const COPY = {
     totalInterest: "Juros ganhos",
     invalid: "Informe uma meta e um aporte mensal válidos.",
     unreachable: "Com esses valores você não atingirá a meta. Aumente o aporte mensal ou a taxa de juros.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -96,51 +99,58 @@ export default function SavingsGoalCalculator({ lang }: Props) {
   }, [current, goal, contribution, rate]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field">
-          <span>{t.currentLabel}</span>
-          <input type="number" value={current} onChange={(e) => setCurrent(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.goalLabel}</span>
-          <input type="number" value={goal} onChange={(e) => setGoal(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.contributionLabel}</span>
-          <input type="number" value={contribution} onChange={(e) => setContribution(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.rateLabel}</span>
-          <input type="number" value={rate} onChange={(e) => setRate(e.target.value)} />
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field">
+            <span>{t.currentLabel}</span>
+            <input type="number" value={current} onChange={(e) => setCurrent(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.goalLabel}</span>
+            <input type="number" value={goal} onChange={(e) => setGoal(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.contributionLabel}</span>
+            <input type="number" value={contribution} onChange={(e) => setContribution(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.rateLabel}</span>
+            <input type="number" value={rate} onChange={(e) => setRate(e.target.value)} />
+          </label>
+        </div>
       </div>
 
-      {result && "unreachable" in result ? (
-        <div className="tool-empty">
-          <strong>{t.unreachable}</strong>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : result ? (
-        <div className="tool-combined-results">
-          <section>
-            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{result.months}</h3>
-            <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.monthsResult}</p>
-            <p style={{ margin: 0 }}>
-              <strong>{t.yearsResult}:</strong> {Math.floor(result.months / 12)} {t.years}, {result.months % 12} {t.months}
-            </p>
-            <p style={{ margin: "4px 0 0" }}>
-              <strong>{t.totalContributed}:</strong> {fmt(result.totalContributed)}
-            </p>
-            <p style={{ margin: "4px 0 0" }}>
-              <strong>{t.totalInterest}:</strong> {fmt(result.totalInterest)}
-            </p>
-          </section>
-        </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
-        </div>
-      )}
+        {result && "unreachable" in result ? (
+          <div className="tool-empty">
+            <strong>{t.unreachable}</strong>
+          </div>
+        ) : result ? (
+          <div className="tool-combined-results">
+            <section>
+              <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{result.months}</h3>
+              <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.monthsResult}</p>
+              <p style={{ margin: 0 }}>
+                <strong>{t.yearsResult}:</strong> {Math.floor(result.months / 12)} {t.years}, {result.months % 12} {t.months}
+              </p>
+              <p style={{ margin: "4px 0 0" }}>
+                <strong>{t.totalContributed}:</strong> {fmt(result.totalContributed)}
+              </p>
+              <p style={{ margin: "4px 0 0" }}>
+                <strong>{t.totalInterest}:</strong> {fmt(result.totalInterest)}
+              </p>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -143,6 +143,18 @@ export default function ToolPageLayout({
         </section>
 
         <section className="tool-section">
+          <h2>{content.faqTitle}</h2>
+          <div className="tool-faq-list">
+            {content.faqs.map((item) => (
+              <details key={item.q}>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section className="tool-section">
           <h2>{content.moreToolsTitle}</h2>
           <p>{content.moreToolsIntro}</p>
           <div className="tool-link-grid">
@@ -155,18 +167,6 @@ export default function ToolPageLayout({
                 </Link>
               );
             })}
-          </div>
-        </section>
-
-        <section className="tool-section">
-          <h2>{content.faqTitle}</h2>
-          <div className="tool-faq-list">
-            {content.faqs.map((item) => (
-              <details key={item.q}>
-                <summary>{item.q}</summary>
-                <p>{item.a}</p>
-              </details>
-            ))}
           </div>
         </section>
       </section>

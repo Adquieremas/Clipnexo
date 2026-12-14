@@ -45,6 +45,7 @@ const copy = {
     cta: "Llamada a la acción",
     caption: "Caption sugerido",
     hashtags: "Hashtags",
+    previewLabel: "Vista previa",
     data: {
       hook: "¡Atención! ¿Sabías esto sobre {topic}? Quédate que te explico.",
       body: "Para dominar {topic}, necesitas enfocarte en tres puntos clave. Primero, la base; segundo, la técnica; y finalmente, la consistencia. Si aplicas esto, verás resultados increíbles.",
@@ -72,6 +73,7 @@ const copy = {
     cta: "Call to Action",
     caption: "Suggested Caption",
     hashtags: "Hashtags",
+    previewLabel: "Preview",
     data: {
       hook: "Wait! Did you know this about {topic}? Stick around and I'll explain.",
       body: "To master {topic}, you need to focus on three key points. First, the foundation; second, the technique; and finally, consistency. If you apply this, you'll see incredible results.",
@@ -99,6 +101,7 @@ const copy = {
     cta: "Chamada para ação",
     caption: "Legenda sugerida",
     hashtags: "Hashtags",
+    previewLabel: "Visualização",
     data: {
       hook: "Atenção! Você sabia disso sobre {topic}? Fica aqui que eu te explico.",
       body: "Para dominar {topic}, você precisa focar em três pontos-chave. Primeiro, a base; segundo, a técnica; e finalmente, a consistência. Se você aplicar isso, verá resultados incríveis.",
@@ -139,107 +142,114 @@ export default function ShortVideoScriptGenerator({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field" style={{ gridColumn: "span 2" }}>
-          <span>{t.topic}</span>
-          <input
-            value={topic}
-            onChange={(event) => setTopic(event.target.value)}
-            placeholder={t.topicPlaceholder}
-          />
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field" style={{ gridColumn: "span 2" }}>
+            <span>{t.topic}</span>
+            <input
+              value={topic}
+              onChange={(event) => setTopic(event.target.value)}
+              placeholder={t.topicPlaceholder}
+            />
+          </label>
 
-        <label className="tool-field">
-          <span>{t.platform}</span>
-          <select value={platform} onChange={(event) => setPlatform(event.target.value)}>
-            {platforms.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-        </label>
+          <label className="tool-field">
+            <span>{t.platform}</span>
+            <select value={platform} onChange={(event) => setPlatform(event.target.value)}>
+              {platforms.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </label>
 
-        <label className="tool-field">
-          <span>{t.duration}</span>
-          <select value={duration} onChange={(event) => setDuration(event.target.value)}>
-            {durations.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-        </label>
+          <label className="tool-field">
+            <span>{t.duration}</span>
+            <select value={duration} onChange={(event) => setDuration(event.target.value)}>
+              {durations.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </label>
 
-        <label className="tool-field" style={{ gridColumn: "span 2" }}>
-          <span>{t.style}</span>
-          <select value={style} onChange={(event) => setStyle(event.target.value)}>
-            {styles[lang].map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-        </label>
+          <label className="tool-field" style={{ gridColumn: "span 2" }}>
+            <span>{t.style}</span>
+            <select value={style} onChange={(event) => setStyle(event.target.value)}>
+              {styles[lang].map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        <div className="tool-actions">
+          <button type="button" className="tool-button" onClick={generate}>
+            {t.generate}
+          </button>
+          <button type="button" className="tool-button-secondary" onClick={clear}>
+            {t.clear}
+          </button>
+        </div>
       </div>
 
-      <div className="tool-actions">
-        <button type="button" className="tool-button" onClick={generate}>
-          {t.generate}
-        </button>
-        <button type="button" className="tool-button-secondary" onClick={clear}>
-          {t.clear}
-        </button>
-      </div>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
+        {result ? (
+          <div className="tool-results" style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+            <div style={{ backgroundColor: "var(--surface)", padding: "24px", borderRadius: "16px", border: "1px solid var(--border)" }}>
+               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "20px" }}>
+                  <h3 style={{ margin: 0 }}>{t.copy.split(" ")[1]}</h3>
+                  <CopyButton
+                    text={`${t.hook}: ${result.hook}\n\n${t.body}: ${result.body}\n\n${t.closing}: ${result.closing}\n\n${t.cta}: ${result.cta}\n\n${t.caption}: ${result.caption}\n\n${t.hashtags}: ${result.hashtags}`}
+                    label={t.copy}
+                    copiedLabel={t.copied}
+                  />
+               </div>
 
-      {result ? (
-        <div className="tool-results" style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
-          <div style={{ backgroundColor: "var(--surface)", padding: "24px", borderRadius: "16px", border: "1px solid var(--border)" }}>
-             <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "20px" }}>
-                <h3 style={{ margin: 0 }}>{t.copy.split(" ")[1]}</h3>
-                <CopyButton 
-                  text={`${t.hook}: ${result.hook}\n\n${t.body}: ${result.body}\n\n${t.closing}: ${result.closing}\n\n${t.cta}: ${result.cta}\n\n${t.caption}: ${result.caption}\n\n${t.hashtags}: ${result.hashtags}`}
-                  label={t.copy}
-                  copiedLabel={t.copied} 
-                />
-             </div>
-
-             <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-                <div>
-                   <strong style={{ color: "#b8cdf9", fontSize: "14px", textTransform: "uppercase" }}>{t.hook}</strong>
-                   <p style={{ margin: "4px 0 0", fontSize: "16px", fontWeight: 600 }}>{result.hook}</p>
-                </div>
-                <div>
-                   <strong style={{ color: "var(--text-primary)", fontSize: "14px", textTransform: "uppercase" }}>{t.body}</strong>
-                   <p style={{ margin: "4px 0 0", fontSize: "16px" }}>{result.body}</p>
-                </div>
-                <div>
-                   <strong style={{ color: "var(--text-primary)", fontSize: "14px", textTransform: "uppercase" }}>{t.closing}</strong>
-                   <p style={{ margin: "4px 0 0", fontSize: "16px" }}>{result.closing}</p>
-                </div>
-                <div>
-                   <strong style={{ color: "#b8f9e5", fontSize: "14px", textTransform: "uppercase" }}>{t.cta}</strong>
-                   <p style={{ margin: "4px 0 0", fontSize: "16px", fontWeight: 600 }}>{result.cta}</p>
-                </div>
-                <hr style={{ border: 0, borderTop: "1px solid var(--border)", margin: "8px 0" }} />
-                <div>
-                   <strong style={{ color: "var(--text-primary)", fontSize: "14px", textTransform: "uppercase" }}>{t.caption}</strong>
-                   <p style={{ margin: "4px 0 0", fontSize: "15px", fontStyle: "italic" }}>{result.caption}</p>
-                </div>
-                <div>
-                   <strong style={{ color: "var(--text-primary)", fontSize: "14px", textTransform: "uppercase" }}>{t.hashtags}</strong>
-                   <p style={{ margin: "4px 0 0", fontSize: "15px", color: "#b8cdf9" }}>{result.hashtags}</p>
-                </div>
-             </div>
+               <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+                  <div>
+                     <strong style={{ color: "#b8cdf9", fontSize: "14px", textTransform: "uppercase" }}>{t.hook}</strong>
+                     <p style={{ margin: "4px 0 0", fontSize: "16px", fontWeight: 600 }}>{result.hook}</p>
+                  </div>
+                  <div>
+                     <strong style={{ color: "var(--text-primary)", fontSize: "14px", textTransform: "uppercase" }}>{t.body}</strong>
+                     <p style={{ margin: "4px 0 0", fontSize: "16px" }}>{result.body}</p>
+                  </div>
+                  <div>
+                     <strong style={{ color: "var(--text-primary)", fontSize: "14px", textTransform: "uppercase" }}>{t.closing}</strong>
+                     <p style={{ margin: "4px 0 0", fontSize: "16px" }}>{result.closing}</p>
+                  </div>
+                  <div>
+                     <strong style={{ color: "#b8f9e5", fontSize: "14px", textTransform: "uppercase" }}>{t.cta}</strong>
+                     <p style={{ margin: "4px 0 0", fontSize: "16px", fontWeight: 600 }}>{result.cta}</p>
+                  </div>
+                  <hr style={{ border: 0, borderTop: "1px solid var(--border)", margin: "8px 0" }} />
+                  <div>
+                     <strong style={{ color: "var(--text-primary)", fontSize: "14px", textTransform: "uppercase" }}>{t.caption}</strong>
+                     <p style={{ margin: "4px 0 0", fontSize: "15px", fontStyle: "italic" }}>{result.caption}</p>
+                  </div>
+                  <div>
+                     <strong style={{ color: "var(--text-primary)", fontSize: "14px", textTransform: "uppercase" }}>{t.hashtags}</strong>
+                     <p style={{ margin: "4px 0 0", fontSize: "15px", color: "#b8cdf9" }}>{result.hashtags}</p>
+                  </div>
+               </div>
+            </div>
           </div>
-        </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.emptyTitle}</strong>
-          <p>{t.emptyText}</p>
-        </div>
-      )}
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.emptyTitle}</strong>
+            <p>{t.emptyText}</p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -22,6 +22,7 @@ const COPY = {
     printSizeLabel: "Tamaño de impresión",
     dpiResultLabel: "DPI resultante",
     invalid: "Escribe valores numéricos positivos en todos los campos.",
+    previewLabel: "Vista previa",
   },
   en: {
     modeLabel: "Mode",
@@ -35,6 +36,7 @@ const COPY = {
     printSizeLabel: "Print size",
     dpiResultLabel: "Resulting DPI",
     invalid: "Type positive numeric values in every field.",
+    previewLabel: "Preview",
   },
   pt: {
     modeLabel: "Modo",
@@ -48,6 +50,7 @@ const COPY = {
     printSizeLabel: "Tamanho de impressão",
     dpiResultLabel: "DPI resultante",
     invalid: "Digite valores numéricos positivos em todos os campos.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -94,70 +97,77 @@ export default function DpiPrintSizeCalculator({ lang }: Props) {
   }, [mode, widthPx, heightPx, dpi, widthIn, heightIn]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-          <span>{t.modeLabel}</span>
-          <select value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
-            <option value="printSize">{t.modePrintSize}</option>
-            <option value="dpi">{t.modeDpi}</option>
-          </select>
-        </label>
-        <label className="tool-field">
-          <span>{t.widthPxLabel}</span>
-          <input type="number" value={widthPx} onChange={(e) => setWidthPx(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.heightPxLabel}</span>
-          <input type="number" value={heightPx} onChange={(e) => setHeightPx(e.target.value)} />
-        </label>
-        {mode === "printSize" ? (
-          <label className="tool-field">
-            <span>{t.dpiLabel}</span>
-            <input type="number" value={dpi} onChange={(e) => setDpi(e.target.value)} />
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+            <span>{t.modeLabel}</span>
+            <select value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
+              <option value="printSize">{t.modePrintSize}</option>
+              <option value="dpi">{t.modeDpi}</option>
+            </select>
           </label>
-        ) : (
-          <>
+          <label className="tool-field">
+            <span>{t.widthPxLabel}</span>
+            <input type="number" value={widthPx} onChange={(e) => setWidthPx(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.heightPxLabel}</span>
+            <input type="number" value={heightPx} onChange={(e) => setHeightPx(e.target.value)} />
+          </label>
+          {mode === "printSize" ? (
             <label className="tool-field">
-              <span>{t.widthInLabel}</span>
-              <input type="number" value={widthIn} onChange={(e) => setWidthIn(e.target.value)} />
+              <span>{t.dpiLabel}</span>
+              <input type="number" value={dpi} onChange={(e) => setDpi(e.target.value)} />
             </label>
-            <label className="tool-field">
-              <span>{t.heightInLabel}</span>
-              <input type="number" value={heightIn} onChange={(e) => setHeightIn(e.target.value)} />
-            </label>
-          </>
-        )}
+          ) : (
+            <>
+              <label className="tool-field">
+                <span>{t.widthInLabel}</span>
+                <input type="number" value={widthIn} onChange={(e) => setWidthIn(e.target.value)} />
+              </label>
+              <label className="tool-field">
+                <span>{t.heightInLabel}</span>
+                <input type="number" value={heightIn} onChange={(e) => setHeightIn(e.target.value)} />
+              </label>
+            </>
+          )}
+        </div>
       </div>
 
-      {result ? (
-        <div className="tool-combined-results">
-          <section>
-            {result.kind === "printSize" ? (
-              <>
-                <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">
-                  {fmt(result.widthIn)}&quot; × {fmt(result.heightIn)}&quot;
-                </h3>
-                <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.printSizeLabel}</p>
-                <p style={{ margin: 0 }}>
-                  {fmt(result.widthCm)} cm × {fmt(result.heightCm)} cm
-                </p>
-              </>
-            ) : (
-              <>
-                <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">
-                  {fmt(result.dpiFromWidth)} / {fmt(result.dpiFromHeight)} DPI
-                </h3>
-                <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>{t.dpiResultLabel}</p>
-              </>
-            )}
-          </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
-        </div>
-      )}
+        {result ? (
+          <div className="tool-combined-results">
+            <section>
+              {result.kind === "printSize" ? (
+                <>
+                  <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">
+                    {fmt(result.widthIn)}&quot; × {fmt(result.heightIn)}&quot;
+                  </h3>
+                  <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.printSizeLabel}</p>
+                  <p style={{ margin: 0 }}>
+                    {fmt(result.widthCm)} cm × {fmt(result.heightCm)} cm
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">
+                    {fmt(result.dpiFromWidth)} / {fmt(result.dpiFromHeight)} DPI
+                  </h3>
+                  <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>{t.dpiResultLabel}</p>
+                </>
+              )}
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

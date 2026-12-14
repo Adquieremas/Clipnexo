@@ -27,6 +27,7 @@ const COPY = {
     },
     categoryRanges: "IMC 18.5–24.9",
     invalid: "Introduce un peso y una altura válidos.",
+    previewLabel: "Vista previa",
   },
   en: {
     unitsLabel: "Units",
@@ -45,6 +46,7 @@ const COPY = {
     },
     categoryRanges: "BMI 18.5–24.9",
     invalid: "Enter a valid weight and height.",
+    previewLabel: "Preview",
   },
   pt: {
     unitsLabel: "Unidades",
@@ -63,6 +65,7 @@ const COPY = {
     },
     categoryRanges: "IMC 18.5–24.9",
     invalid: "Informe um peso e uma altura válidos.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -109,44 +112,51 @@ export default function BmiCalculator({ lang }: Props) {
   const weightUnit = unitSystem === "metric" ? "kg" : "lb";
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field">
-          <span>{t.unitsLabel}</span>
-          <select value={unitSystem} onChange={(e) => setUnitSystem(e.target.value as UnitSystem)}>
-            <option value="metric">{t.metric}</option>
-            <option value="imperial">{t.imperial}</option>
-          </select>
-        </label>
-        <label className="tool-field">
-          <span>{t.weightLabel} ({weightUnit})</span>
-          <input type="number" value={weight} onChange={(e) => setWeight(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.heightLabel} ({unitSystem === "metric" ? "cm" : "in"})</span>
-          <input type="number" value={height} onChange={(e) => setHeight(e.target.value)} />
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field">
+            <span>{t.unitsLabel}</span>
+            <select value={unitSystem} onChange={(e) => setUnitSystem(e.target.value as UnitSystem)}>
+              <option value="metric">{t.metric}</option>
+              <option value="imperial">{t.imperial}</option>
+            </select>
+          </label>
+          <label className="tool-field">
+            <span>{t.weightLabel} ({weightUnit})</span>
+            <input type="number" value={weight} onChange={(e) => setWeight(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.heightLabel} ({unitSystem === "metric" ? "cm" : "in"})</span>
+            <input type="number" value={height} onChange={(e) => setHeight(e.target.value)} />
+          </label>
+        </div>
+
+        <p style={{ margin: "16px 0 0", fontSize: "13px", color: "var(--text-secondary)" }}>{t.formulaNote}</p>
       </div>
 
-      <p style={{ margin: "16px 0 0", fontSize: "13px", color: "var(--text-secondary)" }}>{t.formulaNote}</p>
-
-      {result ? (
-        <div className="tool-combined-results">
-          <section>
-            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmt1(result.bmi)}</h3>
-            <p style={{ margin: "0 0 10px", fontWeight: 700 }}>{t.categories[result.category]}</p>
-            <p style={{ margin: 0, fontSize: "14px", color: "var(--text-secondary)" }}>{t.rangeLabel}</p>
-            <p style={{ margin: "2px 0 0", fontWeight: 700 }}>
-              {fmt1(result.minHealthy)} {weightUnit} – {fmt1(result.maxHealthy)} {weightUnit}
-            </p>
-            <p style={{ margin: "4px 0 0", fontSize: "13px", color: "var(--text-secondary)" }}>{t.categoryRanges}</p>
-          </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
-        </div>
-      )}
+        {result ? (
+          <div className="tool-combined-results">
+            <section>
+              <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmt1(result.bmi)}</h3>
+              <p style={{ margin: "0 0 10px", fontWeight: 700 }}>{t.categories[result.category]}</p>
+              <p style={{ margin: 0, fontSize: "14px", color: "var(--text-secondary)" }}>{t.rangeLabel}</p>
+              <p style={{ margin: "2px 0 0", fontWeight: 700 }}>
+                {fmt1(result.minHealthy)} {weightUnit} – {fmt1(result.maxHealthy)} {weightUnit}
+              </p>
+              <p style={{ margin: "4px 0 0", fontSize: "13px", color: "var(--text-secondary)" }}>{t.categoryRanges}</p>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

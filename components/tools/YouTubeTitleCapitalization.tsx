@@ -21,6 +21,7 @@ const copy: Record<string, {
   emptyTitle: string;
   emptyText: string;
   charCount: string;
+  previewLabel: string;
 }> = {
   es: {
     label: "Título",
@@ -35,6 +36,7 @@ const copy: Record<string, {
     emptyTitle: "Tu resultado aparecerá aquí",
     emptyText: "Escribe un título y elige un formato de capitalización.",
     charCount: "caracteres",
+    previewLabel: "Vista previa",
   },
   en: {
     label: "Title",
@@ -49,6 +51,7 @@ const copy: Record<string, {
     emptyTitle: "Your result will appear here",
     emptyText: "Enter a title and choose a capitalization format.",
     charCount: "characters",
+    previewLabel: "Preview",
   },
   pt: {
     label: "Título",
@@ -63,6 +66,7 @@ const copy: Record<string, {
     emptyTitle: "Seu resultado aparecerá aqui",
     emptyText: "Digite um título e escolha um formato de capitalização.",
     charCount: "caracteres",
+    previewLabel: "Visualização",
   },
 };
 
@@ -109,45 +113,51 @@ export default function YouTubeTitleCapitalization({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field" style={{ gridColumn: "span 2" }}>
-          <span>{t.label}</span>
-          <input
-            type="text"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder={t.placeholder}
-          />
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field" style={{ gridColumn: "span 2" }}>
+            <span>{t.label}</span>
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder={t.placeholder}
+            />
+          </label>
+        </div>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(2, 1fr)",
+            gap: 10,
+            marginTop: 18,
+          }}
+        >
+          {[
+            { key: "upper", label: t.upper },
+            { key: "lower", label: t.lower },
+            { key: "title", label: t.title },
+            { key: "sentence", label: t.sentence },
+          ].map((btn) => (
+            <button
+              key={btn.key}
+              type="button"
+              className="tool-button-secondary"
+              onClick={() => convert(btn.key)}
+              disabled={!title.trim()}
+            >
+              {btn.label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(4, 1fr)",
-          gap: 10,
-          marginTop: 18,
-        }}
-      >
-        {[
-          { key: "upper", label: t.upper },
-          { key: "lower", label: t.lower },
-          { key: "title", label: t.title },
-          { key: "sentence", label: t.sentence },
-        ].map((btn) => (
-          <button
-            key={btn.key}
-            type="button"
-            className="tool-button-secondary"
-            onClick={() => convert(btn.key)}
-            disabled={!title.trim()}
-          >
-            {btn.label}
-          </button>
-        ))}
-      </div>
-
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
       {result ? (
         <div className="tool-combined-results">
           <section>
@@ -198,6 +208,7 @@ export default function YouTubeTitleCapitalization({ lang }: Props) {
           <p>{t.emptyText}</p>
         </div>
       )}
+      </div>
     </div>
   );
 }

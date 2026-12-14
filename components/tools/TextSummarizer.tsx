@@ -47,6 +47,7 @@ const strings = {
     statsCopied: "Estadísticas copiadas",
     noTextToCopy: "No hay resumen para copiar",
     noStats: "Genera un resumen primero para ver estadísticas.",
+    previewLabel: "Vista previa",
   },
   en: {
     placeholder: "Paste or write the text you want to summarize...",
@@ -84,6 +85,7 @@ const strings = {
     statsCopied: "Stats copied",
     noTextToCopy: "No summary to copy",
     noStats: "Generate a summary first to see stats.",
+    previewLabel: "Preview",
   },
   pt: {
     placeholder: "Cole ou escreva o texto que deseja resumir...",
@@ -121,6 +123,7 @@ const strings = {
     statsCopied: "Estatísticas copiadas",
     noTextToCopy: "Não há resumo para copiar",
     noStats: "Gere um resumo primeiro para ver estatísticas.",
+    previewLabel: "Visualização",
   },
 };
 
@@ -349,8 +352,8 @@ export default function TextSummarizer({ lang }: Props) {
   ];
 
   return (
-    <div className="tool-card">
-      <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col" style={{ gap: "24px" }}>
         {/* Textarea */}
         <textarea
           ref={textareaRef}
@@ -487,6 +490,25 @@ export default function TextSummarizer({ lang }: Props) {
           <button type="button" className="tool-button-secondary" onClick={handleClear} style={{ minHeight: "44px", flex: "1 0 auto", maxWidth: "160px" }}>{t.clearText}</button>
         </div>
 
+        {/* Privacy notice */}
+        <div style={{
+          padding: "12px 16px",
+          borderRadius: "8px",
+          backgroundColor: "var(--surface)",
+          border: "1px solid var(--border)",
+          fontSize: "13px",
+          color: "var(--text-secondary)",
+          lineHeight: "1.5",
+        }}>
+          {t.privacy}
+        </div>
+      </div>
+
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
+
         {/* Feedback */}
         {feedback && (
           <div
@@ -560,19 +582,6 @@ export default function TextSummarizer({ lang }: Props) {
             ))}
           </div>
         )}
-
-        {/* Privacy notice */}
-        <div style={{
-          padding: "12px 16px",
-          borderRadius: "8px",
-          backgroundColor: "var(--surface)",
-          border: "1px solid var(--border)",
-          fontSize: "13px",
-          color: "var(--text-secondary)",
-          lineHeight: "1.5",
-        }}>
-          {t.privacy}
-        </div>
       </div>
     </div>
   );

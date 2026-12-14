@@ -18,6 +18,7 @@ const COPY = {
     rootsDoubleLabel: "Raíz doble",
     rootsComplexLabel: "Dos raíces complejas",
     invalid: "El coeficiente a no puede ser cero, y todos los valores deben ser números válidos.",
+    previewLabel: "Vista previa",
   },
   en: {
     aLabel: "Coefficient a (of x²)",
@@ -29,6 +30,7 @@ const COPY = {
     rootsDoubleLabel: "Double root",
     rootsComplexLabel: "Two complex roots",
     invalid: "Coefficient a can't be zero, and all values must be valid numbers.",
+    previewLabel: "Preview",
   },
   pt: {
     aLabel: "Coeficiente a (de x²)",
@@ -40,6 +42,7 @@ const COPY = {
     rootsDoubleLabel: "Raiz dupla",
     rootsComplexLabel: "Duas raízes complexas",
     invalid: "O coeficiente a não pode ser zero, e todos os valores devem ser números válidos.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -77,57 +80,64 @@ export default function QuadraticEquationSolver({ lang }: Props) {
   }, [a, b, c]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field">
-          <span>{t.aLabel}</span>
-          <input type="number" value={a} onChange={(e) => setA(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.bLabel}</span>
-          <input type="number" value={b} onChange={(e) => setB(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.cLabel}</span>
-          <input type="number" value={c} onChange={(e) => setC(e.target.value)} />
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field">
+            <span>{t.aLabel}</span>
+            <input type="number" value={a} onChange={(e) => setA(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.bLabel}</span>
+            <input type="number" value={b} onChange={(e) => setB(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.cLabel}</span>
+            <input type="number" value={c} onChange={(e) => setC(e.target.value)} />
+          </label>
+        </div>
       </div>
 
-      {result ? (
-        <div className="tool-combined-results">
-          <section>
-            <p style={{ margin: 0 }}>
-              <strong>{t.discriminantLabel}:</strong> {fmt(result.discriminant)}
-            </p>
-            {result.type === "real" && (
-              <>
-                <p style={{ margin: "8px 0 0", fontSize: "13px", color: "var(--text-secondary)" }}>{t.rootsRealLabel}</p>
-                <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">
-                  x₁ = {fmt(result.x1)}, x₂ = {fmt(result.x2)}
-                </h3>
-              </>
-            )}
-            {result.type === "double" && (
-              <>
-                <p style={{ margin: "8px 0 0", fontSize: "13px", color: "var(--text-secondary)" }}>{t.rootsDoubleLabel}</p>
-                <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">x = {fmt(result.x)}</h3>
-              </>
-            )}
-            {result.type === "complex" && (
-              <>
-                <p style={{ margin: "8px 0 0", fontSize: "13px", color: "var(--text-secondary)" }}>{t.rootsComplexLabel}</p>
-                <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">
-                  x = {fmt(result.realPart)} ± {fmt(result.imaginaryPart)}i
-                </h3>
-              </>
-            )}
-          </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
-        </div>
-      )}
+        {result ? (
+          <div className="tool-combined-results">
+            <section>
+              <p style={{ margin: 0 }}>
+                <strong>{t.discriminantLabel}:</strong> {fmt(result.discriminant)}
+              </p>
+              {result.type === "real" && (
+                <>
+                  <p style={{ margin: "8px 0 0", fontSize: "13px", color: "var(--text-secondary)" }}>{t.rootsRealLabel}</p>
+                  <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">
+                    x₁ = {fmt(result.x1)}, x₂ = {fmt(result.x2)}
+                  </h3>
+                </>
+              )}
+              {result.type === "double" && (
+                <>
+                  <p style={{ margin: "8px 0 0", fontSize: "13px", color: "var(--text-secondary)" }}>{t.rootsDoubleLabel}</p>
+                  <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">x = {fmt(result.x)}</h3>
+                </>
+              )}
+              {result.type === "complex" && (
+                <>
+                  <p style={{ margin: "8px 0 0", fontSize: "13px", color: "var(--text-secondary)" }}>{t.rootsComplexLabel}</p>
+                  <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">
+                    x = {fmt(result.realPart)} ± {fmt(result.imaginaryPart)}i
+                  </h3>
+                </>
+              )}
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

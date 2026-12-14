@@ -24,6 +24,7 @@ const COPY = {
     daily: "Diario (semana de 5 días)",
     formulaNote: "Anual = tarifa por hora × horas por semana × semanas al año",
     invalid: "Introduce valores válidos.",
+    previewLabel: "Vista previa",
   },
   en: {
     iKnowLabel: "I know my",
@@ -39,6 +40,7 @@ const COPY = {
     daily: "Daily (5-day week)",
     formulaNote: "Annual = hourly × hours per week × weeks per year",
     invalid: "Enter valid values.",
+    previewLabel: "Preview",
   },
   pt: {
     iKnowLabel: "Eu sei meu",
@@ -54,6 +56,7 @@ const COPY = {
     daily: "Diário (semana de 5 dias)",
     formulaNote: "Anual = valor por hora × horas por semana × semanas por ano",
     invalid: "Informe valores válidos.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -90,55 +93,62 @@ export default function SalaryCalculator({ lang }: Props) {
   }, [mode, amount, hoursPerWeek, weeksPerYear]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field">
-          <span>{t.iKnowLabel}</span>
-          <select value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
-            <option value="hourly">{t.hourlyRate}</option>
-            <option value="annual">{t.annualSalary}</option>
-          </select>
-        </label>
-        <label className="tool-field">
-          <span>{t.amountLabel}</span>
-          <input type="number" value={amount} onChange={(e) => setAmount(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.hoursPerWeekLabel}</span>
-          <input type="number" value={hoursPerWeek} onChange={(e) => setHoursPerWeek(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.weeksPerYearLabel}</span>
-          <input type="number" value={weeksPerYear} onChange={(e) => setWeeksPerYear(e.target.value)} />
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field">
+            <span>{t.iKnowLabel}</span>
+            <select value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
+              <option value="hourly">{t.hourlyRate}</option>
+              <option value="annual">{t.annualSalary}</option>
+            </select>
+          </label>
+          <label className="tool-field">
+            <span>{t.amountLabel}</span>
+            <input type="number" value={amount} onChange={(e) => setAmount(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.hoursPerWeekLabel}</span>
+            <input type="number" value={hoursPerWeek} onChange={(e) => setHoursPerWeek(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.weeksPerYearLabel}</span>
+            <input type="number" value={weeksPerYear} onChange={(e) => setWeeksPerYear(e.target.value)} />
+          </label>
+        </div>
       </div>
 
-      {result ? (
-        <div className="tool-combined-results">
-          <section>
-            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">
-              {fmt(mode === "hourly" ? result.annual : result.hourly)}
-            </h3>
-            <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>
-              {mode === "hourly" ? t.annualSalaryResult : t.hourlyRateResult}
-            </p>
-            <p style={{ margin: 0 }}>
-              <strong>{t.monthly}:</strong> {fmt(result.monthly)}
-            </p>
-            <p style={{ margin: "4px 0 0" }}>
-              <strong>{t.weekly}:</strong> {fmt(result.weekly)}
-            </p>
-            <p style={{ margin: "4px 0 0" }}>
-              <strong>{t.daily}:</strong> {fmt(result.daily)}
-            </p>
-            <p style={{ margin: "16px 0 0", fontSize: "12px", color: "var(--text-secondary)" }}>{t.formulaNote}</p>
-          </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
-        </div>
-      )}
+        {result ? (
+          <div className="tool-combined-results">
+            <section>
+              <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">
+                {fmt(mode === "hourly" ? result.annual : result.hourly)}
+              </h3>
+              <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>
+                {mode === "hourly" ? t.annualSalaryResult : t.hourlyRateResult}
+              </p>
+              <p style={{ margin: 0 }}>
+                <strong>{t.monthly}:</strong> {fmt(result.monthly)}
+              </p>
+              <p style={{ margin: "4px 0 0" }}>
+                <strong>{t.weekly}:</strong> {fmt(result.weekly)}
+              </p>
+              <p style={{ margin: "4px 0 0" }}>
+                <strong>{t.daily}:</strong> {fmt(result.daily)}
+              </p>
+              <p style={{ margin: "16px 0 0", fontSize: "12px", color: "var(--text-secondary)" }}>{t.formulaNote}</p>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -36,6 +36,7 @@ const strings = {
     words: "Palabras extraídas",
     pages: "Páginas",
     fileName: "Archivo",
+    previewLabel: "Vista previa",
   },
   en: {
     dropLabel: "Select a PDF file",
@@ -60,6 +61,7 @@ const strings = {
     words: "Extracted words",
     pages: "Pages",
     fileName: "File",
+    previewLabel: "Preview",
   },
   pt: {
     dropLabel: "Selecione um arquivo PDF",
@@ -84,6 +86,7 @@ const strings = {
     words: "Palavras extraídas",
     pages: "Páginas",
     fileName: "Arquivo",
+    previewLabel: "Visualização",
   },
 };
 
@@ -271,7 +274,8 @@ export default function PdfToText({ lang }: Props) {
   const hasText = extractedText.trim().length > 0;
 
   return (
-    <div className="tool-card">
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
       <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
         {/* Drop area */}
         <div
@@ -379,9 +383,40 @@ export default function PdfToText({ lang }: Props) {
           </div>
         )}
 
-        {/* Extracted text */}
-        {hasText && (
-          <>
+        {/* Legal notice */}
+        <div style={{
+          padding: "12px 16px",
+          borderRadius: "8px",
+          backgroundColor: "var(--surface)",
+          border: "1px solid var(--border)",
+          fontSize: "13px",
+          color: "var(--text-secondary)",
+          lineHeight: "1.5",
+        }}>
+          {t.legal}
+        </div>
+
+        {/* Privacy notice */}
+        <div style={{
+          padding: "12px 16px",
+          borderRadius: "8px",
+          backgroundColor: "var(--surface)",
+          border: "1px solid var(--border)",
+          fontSize: "13px",
+          color: "var(--text-secondary)",
+          lineHeight: "1.5",
+        }}>
+          {t.privacy}
+        </div>
+      </div>
+      </div>
+
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
+        {hasText ? (
+          <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
             <div style={{
               padding: "20px",
               backgroundColor: "var(--surface)",
@@ -464,49 +499,12 @@ export default function PdfToText({ lang }: Props) {
               <button type="button" className="tool-button-secondary" onClick={handleDownloadTxt} style={{ minHeight: "44px", flex: "1 0 auto", maxWidth: "180px" }}>{t.downloadTxt}</button>
               <button type="button" className="tool-button-secondary" onClick={handleClear} style={{ minHeight: "44px", flex: "1 0 auto", maxWidth: "160px" }}>{t.clear}</button>
             </div>
-          </>
-        )}
-
-        {/* Empty state after load */}
-        {!loading && !hasText && fileName && !feedback && (
-          <div style={{
-            padding: "14px 16px",
-            borderRadius: "8px",
-            backgroundColor: "var(--surface)",
-            border: "1px solid var(--border)",
-            fontSize: "14px",
-            color: "var(--text-secondary)",
-            fontWeight: 500,
-          }}>
-            {t.noSelectable}
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{!loading && fileName && !feedback ? t.noSelectable : t.dropText}</strong>
           </div>
         )}
-
-        {/* Legal notice */}
-        <div style={{
-          padding: "12px 16px",
-          borderRadius: "8px",
-          backgroundColor: "var(--surface)",
-          border: "1px solid var(--border)",
-          fontSize: "13px",
-          color: "var(--text-secondary)",
-          lineHeight: "1.5",
-        }}>
-          {t.legal}
-        </div>
-
-        {/* Privacy notice */}
-        <div style={{
-          padding: "12px 16px",
-          borderRadius: "8px",
-          backgroundColor: "var(--surface)",
-          border: "1px solid var(--border)",
-          fontSize: "13px",
-          color: "var(--text-secondary)",
-          lineHeight: "1.5",
-        }}>
-          {t.privacy}
-        </div>
       </div>
     </div>
   );

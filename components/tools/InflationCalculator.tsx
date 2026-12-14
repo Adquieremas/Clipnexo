@@ -15,6 +15,7 @@ const COPY = {
     resultLabel: "Valor ajustado por inflación",
     lossLabel: "Pérdida de poder de compra",
     invalid: "El monto debe ser mayor que 0 y los años mayores o iguales a 0.",
+    previewLabel: "Vista previa",
   },
   en: {
     amountLabel: "Starting amount",
@@ -23,6 +24,7 @@ const COPY = {
     resultLabel: "Inflation-adjusted value",
     lossLabel: "Loss of purchasing power",
     invalid: "The amount must be greater than 0 and years must be 0 or more.",
+    previewLabel: "Preview",
   },
   pt: {
     amountLabel: "Valor inicial",
@@ -31,6 +33,7 @@ const COPY = {
     resultLabel: "Valor ajustado pela inflação",
     lossLabel: "Perda de poder de compra",
     invalid: "O valor deve ser maior que 0 e os anos devem ser 0 ou mais.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -57,37 +60,44 @@ export default function InflationCalculator({ lang }: Props) {
   }, [amount, rate, years]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field">
-          <span>{t.amountLabel}</span>
-          <input type="number" value={amount} onChange={(e) => setAmount(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.rateLabel}</span>
-          <input type="number" value={rate} onChange={(e) => setRate(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.yearsLabel}</span>
-          <input type="number" value={years} onChange={(e) => setYears(e.target.value)} />
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field">
+            <span>{t.amountLabel}</span>
+            <input type="number" value={amount} onChange={(e) => setAmount(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.rateLabel}</span>
+            <input type="number" value={rate} onChange={(e) => setRate(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.yearsLabel}</span>
+            <input type="number" value={years} onChange={(e) => setYears(e.target.value)} />
+          </label>
+        </div>
       </div>
 
-      {result ? (
-        <div className="tool-combined-results">
-          <section>
-            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmt(result.futureValue)}</h3>
-            <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>{t.resultLabel}</p>
-            <p style={{ margin: "12px 0 0", fontSize: "14px" }}>
-              <strong>{t.lossLabel}:</strong> {fmt(result.loss)}
-            </p>
-          </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
-        </div>
-      )}
+        {result ? (
+          <div className="tool-combined-results">
+            <section>
+              <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmt(result.futureValue)}</h3>
+              <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>{t.resultLabel}</p>
+              <p style={{ margin: "12px 0 0", fontSize: "14px" }}>
+                <strong>{t.lossLabel}:</strong> {fmt(result.loss)}
+              </p>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

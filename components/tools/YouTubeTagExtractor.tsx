@@ -20,6 +20,7 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Tus etiquetas aparecerán aquí",
     emptyText: "Pega un texto para analizar y extraer las etiquetas automáticas de YouTube.",
+    previewLabel: "Vista previa",
   },
   en: {
     label: "Paste text, description or title here",
@@ -32,6 +33,7 @@ const copy = {
     copied: "Copied",
     emptyTitle: "Your tags will appear here",
     emptyText: "Paste a text to analyze and extract automatic YouTube tags.",
+    previewLabel: "Preview",
   },
   pt: {
     label: "Cole o texto, descrição ou título aqui",
@@ -44,6 +46,7 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Suas tags aparecerão aqui",
     emptyText: "Cole um texto para analisar e extrair as tags automáticas do YouTube.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -118,71 +121,78 @@ export default function YouTubeTagExtractor({ lang }: Props) {
   const tagsText = tags.join(", ");
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field" style={{ gridColumn: "span 2" }}>
-          <span>{t.label}</span>
-          <textarea
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            placeholder={t.placeholder}
-          />
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field" style={{ gridColumn: "span 2" }}>
+            <span>{t.label}</span>
+            <textarea
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder={t.placeholder}
+            />
+          </label>
+        </div>
+
+        <div className="tool-actions">
+          <button
+            type="button"
+            className="tool-button"
+            onClick={handleExtract}
+            disabled={!text.trim()}
+          >
+            {t.extract}
+          </button>
+          <button type="button" className="tool-button-secondary" onClick={handleClear}>
+            {t.clear}
+          </button>
+        </div>
       </div>
 
-      <div className="tool-actions">
-        <button
-          type="button"
-          className="tool-button"
-          onClick={handleExtract}
-          disabled={!text.trim()}
-        >
-          {t.extract}
-        </button>
-        <button type="button" className="tool-button-secondary" onClick={handleClear}>
-          {t.clear}
-        </button>
-      </div>
-
-      {tags.length > 0 ? (
-        <div className="tool-combined-results">
-          <section>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <h3
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
+        {tags.length > 0 ? (
+          <div className="tool-combined-results">
+            <section>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <h3
+                  style={{
+                    margin: 0,
+                    color: "#c8d3e9",
+                    fontSize: "21px",
+                    fontWeight: 800,
+                    lineHeight: 1.25,
+                  }}
+                >
+                  {t.resultsHeading}
+                </h3>
+                <CopyButton text={tagsText} label={t.copy} copiedLabel={t.copied} />
+              </div>
+              <div
                 style={{
-                  margin: 0,
-                  color: "#c8d3e9",
-                  fontSize: "21px",
-                  fontWeight: 800,
-                  lineHeight: 1.25,
+                  fontSize: "13px",
+                  color: "#d4d8dd",
+                  marginTop: 8,
                 }}
               >
-                {t.resultsHeading}
-              </h3>
-              <CopyButton text={tagsText} label={t.copy} copiedLabel={t.copied} />
-            </div>
-            <div
-              style={{
-                fontSize: "13px",
-                color: "#d4d8dd",
-                marginTop: 8,
-              }}
-            >
-              {tags.length} {t.tagsCount}
-            </div>
-            <div className="hashtag-list" style={{ marginTop: 12 }}>
-              {tags.map((tag, i) => (
-                <span key={i}>{tag}</span>
-              ))}
-            </div>
-          </section>
-        </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.emptyTitle}</strong>
-          <p>{t.emptyText}</p>
-        </div>
-      )}
+                {tags.length} {t.tagsCount}
+              </div>
+              <div className="hashtag-list" style={{ marginTop: 12 }}>
+                {tags.map((tag, i) => (
+                  <span key={i}>{tag}</span>
+                ))}
+              </div>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.emptyTitle}</strong>
+            <p>{t.emptyText}</p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
