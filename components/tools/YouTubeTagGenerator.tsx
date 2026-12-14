@@ -20,6 +20,7 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Tus etiquetas aparecerán aquí",
     emptyText: "Escribe un tema o palabra clave para generar ideas optimizadas para YouTube.",
+    previewLabel: "Vista previa",
   },
   en: {
     topic: "Keyword",
@@ -32,6 +33,7 @@ const copy = {
     copied: "Copied",
     emptyTitle: "Your tags will appear here",
     emptyText: "Enter a topic or keyword to generate optimized ideas for YouTube.",
+    previewLabel: "Preview",
   },
   pt: {
     topic: "Palavra-chave",
@@ -44,6 +46,7 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Suas tags aparecerão aqui",
     emptyText: "Digite um tema ou palavra-chave para gerar ideias otimizadas para o YouTube.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -83,57 +86,64 @@ export default function YouTubeTagGenerator({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-          <span>{t.topic}</span>
-          <input
-            type="text"
-            value={topic}
-            onChange={(e) => setTopic(e.target.value)}
-            placeholder={t.topicPlaceholder}
-          />
-        </label>
-        <label className="tool-field">
-          <span>{t.count}</span>
-          <select value={count} onChange={(e) => setCount(e.target.value)}>
-            <option value="10">10</option>
-            <option value="20">20</option>
-            <option value="30">30</option>
-            <option value="50">50</option>
-          </select>
-        </label>
-      </div>
-
-      <div className="tool-actions">
-        <button type="button" className="tool-button" onClick={handleGenerate}>
-          {t.generate}
-        </button>
-        <button type="button" className="tool-button-secondary" onClick={handleClear}>
-          {t.clear}
-        </button>
-      </div>
-
-      {tags ? (
-        <div className="tool-combined-results">
-          <section>
-            <div className="flex justify-between items-center mb-2">
-              <h3 className="m-0 text-xl font-bold text-gray-800">{t.resultsHeading}</h3>
-              <CopyButton text={tags} label={t.copy} copiedLabel={t.copied} />
-            </div>
-            <textarea
-              readOnly
-              value={tags}
-              className="w-full h-32 p-4 bg-gray-50 border border-gray-200 rounded-xl outline-none resize-none font-medium text-gray-700"
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+            <span>{t.topic}</span>
+            <input
+              type="text"
+              value={topic}
+              onChange={(e) => setTopic(e.target.value)}
+              placeholder={t.topicPlaceholder}
             />
-          </section>
+          </label>
+          <label className="tool-field">
+            <span>{t.count}</span>
+            <select value={count} onChange={(e) => setCount(e.target.value)}>
+              <option value="10">10</option>
+              <option value="20">20</option>
+              <option value="30">30</option>
+              <option value="50">50</option>
+            </select>
+          </label>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.emptyTitle}</strong>
-          <p>{t.emptyText}</p>
+
+        <div className="tool-actions">
+          <button type="button" className="tool-button" onClick={handleGenerate}>
+            {t.generate}
+          </button>
+          <button type="button" className="tool-button-secondary" onClick={handleClear}>
+            {t.clear}
+          </button>
         </div>
-      )}
+      </div>
+
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
+        {tags ? (
+          <div className="tool-combined-results">
+            <section>
+              <div className="flex justify-between items-center mb-2">
+                <h3 className="m-0 text-xl font-bold text-gray-800">{t.resultsHeading}</h3>
+                <CopyButton text={tags} label={t.copy} copiedLabel={t.copied} />
+              </div>
+              <textarea
+                readOnly
+                value={tags}
+                className="w-full h-32 p-4 bg-gray-50 border border-gray-200 rounded-xl outline-none resize-none font-medium text-gray-700"
+              />
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.emptyTitle}</strong>
+            <p>{t.emptyText}</p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

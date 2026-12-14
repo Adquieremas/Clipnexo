@@ -22,6 +22,7 @@ const strings = {
     fullTextLabel: "Texto completo de divulgación",
     copy: "Copiar",
     copied: "Copiado",
+    previewLabel: "Vista previa",
   },
   en: {
     typeLabel: "Type of relationship with the brand",
@@ -34,6 +35,7 @@ const strings = {
     fullTextLabel: "Full disclosure text",
     copy: "Copy",
     copied: "Copied",
+    previewLabel: "Preview",
   },
   pt: {
     typeLabel: "Tipo de relação com a marca",
@@ -46,6 +48,7 @@ const strings = {
     fullTextLabel: "Texto completo de divulgação",
     copy: "Copiar",
     copied: "Copiado",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -128,64 +131,71 @@ export default function SponsoredDisclosureGenerator({ lang }: Props) {
   const { shortTag, fullText } = useMemo(() => buildContent(type, brand, lang), [type, brand, lang]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field">
-          <span>{t.typeLabel}</span>
-          <select value={type} onChange={(e) => setType(e.target.value as RelationType)}>
-            <option value="paid">{t.typePaid}</option>
-            <option value="gifted">{t.typeGifted}</option>
-            <option value="affiliate">{t.typeAffiliate}</option>
-          </select>
-        </label>
-
-        {type !== "affiliate" && (
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
           <label className="tool-field">
-            <span>{t.brandLabel}</span>
-            <input type="text" value={brand} onChange={(e) => setBrand(e.target.value)} placeholder={t.brandPlaceholder} />
+            <span>{t.typeLabel}</span>
+            <select value={type} onChange={(e) => setType(e.target.value as RelationType)}>
+              <option value="paid">{t.typePaid}</option>
+              <option value="gifted">{t.typeGifted}</option>
+              <option value="affiliate">{t.typeAffiliate}</option>
+            </select>
           </label>
-        )}
+
+          {type !== "affiliate" && (
+            <label className="tool-field">
+              <span>{t.brandLabel}</span>
+              <input type="text" value={brand} onChange={(e) => setBrand(e.target.value)} placeholder={t.brandPlaceholder} />
+            </label>
+          )}
+        </div>
       </div>
 
-      <div className="tool-combined-results">
-        <section>
-          <div className="flex justify-between items-center mb-2">
-            <h3 className="m-0 text-xl font-bold text-gray-800">{t.shortTagLabel}</h3>
-            <CopyButton text={shortTag} label={t.copy} copiedLabel={t.copied} />
-          </div>
-          <p
-            style={{
-              margin: 0,
-              padding: "12px 16px",
-              borderRadius: "8px",
-              background: "var(--surface)",
-              border: "1px solid var(--border)",
-              fontSize: "15px",
-            }}
-          >
-            {shortTag}
-          </p>
-        </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
+        <div className="tool-combined-results">
+          <section>
+            <div className="flex justify-between items-center mb-2">
+              <h3 className="m-0 text-xl font-bold text-gray-800">{t.shortTagLabel}</h3>
+              <CopyButton text={shortTag} label={t.copy} copiedLabel={t.copied} />
+            </div>
+            <p
+              style={{
+                margin: 0,
+                padding: "12px 16px",
+                borderRadius: "8px",
+                background: "var(--surface)",
+                border: "1px solid var(--border)",
+                fontSize: "15px",
+              }}
+            >
+              {shortTag}
+            </p>
+          </section>
 
-        <section>
-          <div className="flex justify-between items-center mb-2">
-            <h3 className="m-0 text-xl font-bold text-gray-800">{t.fullTextLabel}</h3>
-            <CopyButton text={fullText} label={t.copy} copiedLabel={t.copied} />
-          </div>
-          <p
-            style={{
-              margin: 0,
-              padding: "14px 16px",
-              borderRadius: "8px",
-              background: "var(--surface)",
-              border: "1px solid var(--border)",
-              fontSize: "15px",
-              lineHeight: 1.5,
-            }}
-          >
-            {fullText}
-          </p>
-        </section>
+          <section>
+            <div className="flex justify-between items-center mb-2">
+              <h3 className="m-0 text-xl font-bold text-gray-800">{t.fullTextLabel}</h3>
+              <CopyButton text={fullText} label={t.copy} copiedLabel={t.copied} />
+            </div>
+            <p
+              style={{
+                margin: 0,
+                padding: "14px 16px",
+                borderRadius: "8px",
+                background: "var(--surface)",
+                border: "1px solid var(--border)",
+                fontSize: "15px",
+                lineHeight: 1.5,
+              }}
+            >
+              {fullText}
+            </p>
+          </section>
+        </div>
       </div>
     </div>
   );

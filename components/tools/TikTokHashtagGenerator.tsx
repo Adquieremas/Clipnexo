@@ -29,6 +29,7 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Tus hashtags aparecerán aquí",
     emptyText: "Escribe un tema y selecciona cuántas etiquetas necesitas.",
+    previewLabel: "Vista previa",
     fallback: "contenido",
     extras: [
       "tiktok",
@@ -74,6 +75,7 @@ const copy = {
     copied: "Copied",
     emptyTitle: "Your hashtags will appear here",
     emptyText: "Enter a topic and choose how many tags you need.",
+    previewLabel: "Preview",
     fallback: "content",
     extras: [
       "tiktok",
@@ -119,6 +121,7 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Suas hashtags aparecerão aqui",
     emptyText: "Digite um tema e escolha quantas etiquetas precisa.",
+    previewLabel: "Visualização",
     fallback: "conteudo",
     extras: [
       "tiktok",
@@ -177,7 +180,8 @@ export default function TikTokHashtagGenerator({ lang }: Props) {
   const allText = results.join(" ");
 
   return (
-    <div className="tool-card">
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
       <div className="tool-grid">
         <label className="tool-field">
           <span>{t.topic}</span>
@@ -220,7 +224,12 @@ export default function TikTokHashtagGenerator({ lang }: Props) {
           {t.clear}
         </button>
       </div>
+      </div>
 
+      <div className="tool-preview-col">
+      <div className="tool-preview-label">
+        <span>{t.previewLabel}</span>
+      </div>
       {results.length ? (
         <div className="hashtag-list">
           {results.map((hashtag) => (
@@ -233,6 +242,7 @@ export default function TikTokHashtagGenerator({ lang }: Props) {
           <p>{t.emptyText}</p>
         </div>
       )}
+      </div>
     </div>
   );
 }

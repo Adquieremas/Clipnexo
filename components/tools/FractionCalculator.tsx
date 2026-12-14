@@ -23,6 +23,7 @@ const COPY = {
     resultLabel: "Resultado",
     decimalLabel: "Valor decimal",
     invalid: "Introduce numeradores y denominadores válidos (el denominador no puede ser cero).",
+    previewLabel: "Vista previa",
   },
   en: {
     fraction1: "First fraction",
@@ -37,6 +38,7 @@ const COPY = {
     resultLabel: "Result",
     decimalLabel: "Decimal value",
     invalid: "Enter valid numerators and denominators (the denominator can't be zero).",
+    previewLabel: "Preview",
   },
   pt: {
     fraction1: "Primeira fração",
@@ -51,6 +53,7 @@ const COPY = {
     resultLabel: "Resultado",
     decimalLabel: "Valor decimal",
     invalid: "Informe numeradores e denominadores válidos (o denominador não pode ser zero).",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -116,52 +119,59 @@ export default function FractionCalculator({ lang }: Props) {
   }, [n1, d1, operation, n2, d2]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field">
-          <span>{t.fraction1} — {t.numerator}</span>
-          <input type="number" value={n1} onChange={(e) => setN1(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.fraction1} — {t.denominator}</span>
-          <input type="number" value={d1} onChange={(e) => setD1(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.operationLabel}</span>
-          <select value={operation} onChange={(e) => setOperation(e.target.value as Operation)}>
-            <option value="add">{t.add}</option>
-            <option value="subtract">{t.subtract}</option>
-            <option value="multiply">{t.multiply}</option>
-            <option value="divide">{t.divide}</option>
-          </select>
-        </label>
-        <label className="tool-field">
-          <span>{t.fraction2} — {t.numerator}</span>
-          <input type="number" value={n2} onChange={(e) => setN2(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.fraction2} — {t.denominator}</span>
-          <input type="number" value={d2} onChange={(e) => setD2(e.target.value)} />
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field">
+            <span>{t.fraction1} — {t.numerator}</span>
+            <input type="number" value={n1} onChange={(e) => setN1(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.fraction1} — {t.denominator}</span>
+            <input type="number" value={d1} onChange={(e) => setD1(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.operationLabel}</span>
+            <select value={operation} onChange={(e) => setOperation(e.target.value as Operation)}>
+              <option value="add">{t.add}</option>
+              <option value="subtract">{t.subtract}</option>
+              <option value="multiply">{t.multiply}</option>
+              <option value="divide">{t.divide}</option>
+            </select>
+          </label>
+          <label className="tool-field">
+            <span>{t.fraction2} — {t.numerator}</span>
+            <input type="number" value={n2} onChange={(e) => setN2(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.fraction2} — {t.denominator}</span>
+            <input type="number" value={d2} onChange={(e) => setD2(e.target.value)} />
+          </label>
+        </div>
       </div>
 
-      {result ? (
-        <div className="tool-combined-results">
-          <section>
-            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">
-              {result.simplifiedNum} / {result.simplifiedDen}
-            </h3>
-            <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.resultLabel}</p>
-            <p style={{ margin: 0 }}>
-              <strong>{t.decimalLabel}:</strong> {(Math.round(result.decimal * 10000) / 10000).toString()}
-            </p>
-          </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
-        </div>
-      )}
+        {result ? (
+          <div className="tool-combined-results">
+            <section>
+              <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">
+                {result.simplifiedNum} / {result.simplifiedDen}
+              </h3>
+              <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.resultLabel}</p>
+              <p style={{ margin: 0 }}>
+                <strong>{t.decimalLabel}:</strong> {(Math.round(result.decimal * 10000) / 10000).toString()}
+              </p>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

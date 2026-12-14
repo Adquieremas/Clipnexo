@@ -14,6 +14,7 @@ const COPY = {
     commissionResult: "Comisión",
     netResult: "Neto para el vendedor",
     invalid: "Introduce un monto de venta y porcentaje de comisión válidos.",
+    previewLabel: "Vista previa",
   },
   en: {
     saleLabel: "Sale amount",
@@ -21,6 +22,7 @@ const COPY = {
     commissionResult: "Commission",
     netResult: "Net to the seller",
     invalid: "Enter a valid sale amount and commission percentage.",
+    previewLabel: "Preview",
   },
   pt: {
     saleLabel: "Valor da venda",
@@ -28,6 +30,7 @@ const COPY = {
     commissionResult: "Comissão",
     netResult: "Líquido para o vendedor",
     invalid: "Informe um valor de venda e percentual de comissão válidos.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -54,33 +57,40 @@ export default function CommissionCalculator({ lang }: Props) {
   }, [sale, rate]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field">
-          <span>{t.saleLabel}</span>
-          <input type="number" value={sale} onChange={(e) => setSale(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.rateLabel}</span>
-          <input type="number" value={rate} onChange={(e) => setRate(e.target.value)} />
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field">
+            <span>{t.saleLabel}</span>
+            <input type="number" value={sale} onChange={(e) => setSale(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.rateLabel}</span>
+            <input type="number" value={rate} onChange={(e) => setRate(e.target.value)} />
+          </label>
+        </div>
       </div>
 
-      {result ? (
-        <div className="tool-combined-results">
-          <section>
-            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmt(result.commission)}</h3>
-            <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.commissionResult}</p>
-            <p style={{ margin: 0 }}>
-              <strong>{t.netResult}:</strong> {fmt(result.net)}
-            </p>
-          </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
-        </div>
-      )}
+        {result ? (
+          <div className="tool-combined-results">
+            <section>
+              <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmt(result.commission)}</h3>
+              <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.commissionResult}</p>
+              <p style={{ margin: 0 }}>
+                <strong>{t.netResult}:</strong> {fmt(result.net)}
+              </p>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

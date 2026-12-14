@@ -28,6 +28,7 @@ const strings = {
       detailed: "Detallado",
     },
     noTopic: "Por favor ingresa un tema para generar un esquema.",
+    previewLabel: "Vista previa",
   },
   en: {
     title: "Outline Generator",
@@ -49,6 +50,7 @@ const strings = {
       detailed: "Detailed",
     },
     noTopic: "Please enter a topic to generate an outline.",
+    previewLabel: "Preview",
   },
   pt: {
     title: "Gerador de esquemas",
@@ -70,6 +72,7 @@ const strings = {
       detailed: "Detalhado",
     },
     noTopic: "Por favor, insira um tópico para gerar um esquema.",
+    previewLabel: "Visualização",
   },
 };
 
@@ -306,8 +309,8 @@ export default function OutlineGenerator({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card">
-      <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
         <div className="tool-grid">
           <label className="tool-field" style={{ gridColumn: "span 2" }}>
             <span>{t.topicLabel}</span>
@@ -376,6 +379,7 @@ export default function OutlineGenerator({ lang }: Props) {
         {error && (
           <div
             style={{
+              marginTop: "20px",
               padding: "12px",
               backgroundColor: "#3d1414",
               borderRadius: "8px",
@@ -397,8 +401,13 @@ export default function OutlineGenerator({ lang }: Props) {
             {t.generate}
           </button>
         </div>
+      </div>
 
-        {outline && (
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
+        {outline ? (
           <div
             style={{
               padding: "20px",
@@ -430,6 +439,10 @@ export default function OutlineGenerator({ lang }: Props) {
             >
               {outline}
             </pre>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.noTopic}</strong>
           </div>
         )}
       </div>

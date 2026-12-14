@@ -158,6 +158,7 @@ const COPY = {
     copied: "Copiado",
     emptyTitle: "Tu texto normal aparecerá aquí",
     emptyText: "Pega un texto estilizado con Unicode para convertirlo de vuelta a letras normales.",
+    previewLabel: "Vista previa",
   },
   en: {
     inputLabel: "Fancy text",
@@ -168,6 +169,7 @@ const COPY = {
     copied: "Copied",
     emptyTitle: "Your plain text will appear here",
     emptyText: "Paste Unicode-styled text to convert it back into normal letters.",
+    previewLabel: "Preview",
   },
   pt: {
     inputLabel: "Texto estiloso",
@@ -178,6 +180,7 @@ const COPY = {
     copied: "Copiado",
     emptyTitle: "Seu texto normal aparecerá aqui",
     emptyText: "Cole um texto estilizado com Unicode para convertê-lo de volta em letras normais.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -192,48 +195,55 @@ export default function FancyTextToPlain({ lang }: Props) {
   }, [input, isUpsideDown]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-          <span>{t.inputLabel}</span>
-          <textarea
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder={t.inputPlaceholder}
-            className="w-full h-40 p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none resize-none"
-          />
-        </label>
-        <label className="tool-field tool-checkbox-field">
-          <input type="checkbox" checked={isUpsideDown} onChange={(e) => setIsUpsideDown(e.target.checked)} />
-          <span>{t.upsideDownToggle}</span>
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+            <span>{t.inputLabel}</span>
+            <textarea
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder={t.inputPlaceholder}
+              className="w-full h-40 p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none resize-none"
+            />
+          </label>
+          <label className="tool-field tool-checkbox-field">
+            <input type="checkbox" checked={isUpsideDown} onChange={(e) => setIsUpsideDown(e.target.checked)} />
+            <span>{t.upsideDownToggle}</span>
+          </label>
+        </div>
       </div>
 
-      {input.trim() ? (
-        <div className="tool-combined-results">
-          <section style={{ gridColumn: "1 / -1" }}>
-            <div className="flex justify-between items-center mb-2">
-              <h3 className="m-0 text-base font-bold text-gray-800">{t.resultLabel}</h3>
-              <CopyButton text={output} label={t.copy} copiedLabel={t.copied} />
-            </div>
-            <div
-              style={{
-                padding: "16px",
-                borderRadius: "12px",
-                background: "var(--surface)",
-                border: "1px solid var(--border)",
-              }}
-            >
-              <p style={{ margin: 0, fontSize: "15px", whiteSpace: "pre-wrap" }}>{output}</p>
-            </div>
-          </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.emptyTitle}</strong>
-          <p>{t.emptyText}</p>
-        </div>
-      )}
+        {input.trim() ? (
+          <div className="tool-combined-results">
+            <section style={{ gridColumn: "1 / -1" }}>
+              <div className="flex justify-between items-center mb-2">
+                <h3 className="m-0 text-base font-bold text-gray-800">{t.resultLabel}</h3>
+                <CopyButton text={output} label={t.copy} copiedLabel={t.copied} />
+              </div>
+              <div
+                style={{
+                  padding: "16px",
+                  borderRadius: "12px",
+                  background: "var(--surface)",
+                  border: "1px solid var(--border)",
+                }}
+              >
+                <p style={{ margin: 0, fontSize: "15px", whiteSpace: "pre-wrap" }}>{output}</p>
+              </div>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.emptyTitle}</strong>
+            <p>{t.emptyText}</p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

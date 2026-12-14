@@ -15,6 +15,7 @@ const COPY = {
     visitorsPerConversion: "Visitantes por conversión",
     formulaNote: "Tasa de conversión = conversiones ÷ visitantes",
     invalid: "Introduce visitantes y conversiones válidos.",
+    previewLabel: "Vista previa",
   },
   en: {
     visitorsLabel: "Visitors",
@@ -23,6 +24,7 @@ const COPY = {
     visitorsPerConversion: "Visitors per conversion",
     formulaNote: "Conversion rate = conversions ÷ visitors",
     invalid: "Enter valid visitors and conversions.",
+    previewLabel: "Preview",
   },
   pt: {
     visitorsLabel: "Visitantes",
@@ -31,6 +33,7 @@ const COPY = {
     visitorsPerConversion: "Visitantes por conversão",
     formulaNote: "Taxa de conversão = conversões ÷ visitantes",
     invalid: "Informe visitantes e conversões válidos.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -59,36 +62,43 @@ export default function ConversionRateCalculator({ lang }: Props) {
   }, [visitors, conversions]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field">
-          <span>{t.visitorsLabel}</span>
-          <input type="number" value={visitors} onChange={(e) => setVisitors(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.conversionsLabel}</span>
-          <input type="number" value={conversions} onChange={(e) => setConversions(e.target.value)} />
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field">
+            <span>{t.visitorsLabel}</span>
+            <input type="number" value={visitors} onChange={(e) => setVisitors(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.conversionsLabel}</span>
+            <input type="number" value={conversions} onChange={(e) => setConversions(e.target.value)} />
+          </label>
+        </div>
       </div>
 
-      {result ? (
-        <div className="tool-combined-results">
-          <section>
-            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmtPercent(result.rate)}%</h3>
-            <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.conversionRate}</p>
-            {result.visitorsPerConversion !== null && (
-              <p style={{ margin: 0 }}>
-                <strong>{t.visitorsPerConversion}:</strong> {fmtRatio(result.visitorsPerConversion)}
-              </p>
-            )}
-            <p style={{ margin: "16px 0 0", fontSize: "12px", color: "var(--text-secondary)" }}>{t.formulaNote}</p>
-          </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
-        </div>
-      )}
+        {result ? (
+          <div className="tool-combined-results">
+            <section>
+              <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmtPercent(result.rate)}%</h3>
+              <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.conversionRate}</p>
+              {result.visitorsPerConversion !== null && (
+                <p style={{ margin: 0 }}>
+                  <strong>{t.visitorsPerConversion}:</strong> {fmtRatio(result.visitorsPerConversion)}
+                </p>
+              )}
+              <p style={{ margin: "16px 0 0", fontSize: "12px", color: "var(--text-secondary)" }}>{t.formulaNote}</p>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

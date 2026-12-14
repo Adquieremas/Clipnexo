@@ -45,6 +45,7 @@ const strings = {
     copied: "Calendario copiado",
     downloaded: "Calendario descargado",
     privacy: "La generación se realiza en tu navegador. No se guardan datos.",
+    previewLabel: "Vista previa",
   },
   en: {
     nicheLabel: "Niche or topic",
@@ -72,6 +73,7 @@ const strings = {
     copied: "Calendar copied",
     downloaded: "Calendar downloaded",
     privacy: "Generation is done in your browser. No data is stored.",
+    previewLabel: "Preview",
   },
   pt: {
     nicheLabel: "Nicho ou tema",
@@ -99,6 +101,7 @@ const strings = {
     copied: "Calendário copiado",
     downloaded: "Calendário baixado",
     privacy: "A geração é feita no seu navegador. Nenhum dado é armazenado.",
+    previewLabel: "Visualização",
   },
 };
 
@@ -377,8 +380,8 @@ export default function ContentCalendarGenerator({ lang }: Props) {
   ];
 
   return (
-    <div className="tool-card">
-      <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
         {/* Niche input */}
         <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
           <label
@@ -534,6 +537,26 @@ export default function ContentCalendarGenerator({ lang }: Props) {
           </div>
         )}
 
+        {/* Privacy notice */}
+        <div
+          style={{
+            padding: "12px 16px",
+            borderRadius: "8px",
+            backgroundColor: "var(--surface)",
+            border: "1px solid var(--border)",
+            fontSize: "13px",
+            color: "var(--text-secondary)",
+            lineHeight: "1.5",
+          }}
+        >
+          {t.privacy}
+        </div>
+      </div>
+
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
         {/* Calendar output */}
         {calendar.length > 0 && (
           <div
@@ -616,21 +639,6 @@ export default function ContentCalendarGenerator({ lang }: Props) {
             </div>
           </div>
         )}
-
-        {/* Privacy notice */}
-        <div
-          style={{
-            padding: "12px 16px",
-            borderRadius: "8px",
-            backgroundColor: "var(--surface)",
-            border: "1px solid var(--border)",
-            fontSize: "13px",
-            color: "var(--text-secondary)",
-            lineHeight: "1.5",
-          }}
-        >
-          {t.privacy}
-        </div>
       </div>
     </div>
   );

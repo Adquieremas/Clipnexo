@@ -17,6 +17,7 @@ const COPY = {
     contributionResult: "Margen de contribución por unidad",
     contributionRatioResult: "Margen de contribución (%)",
     invalid: "Introduce costos fijos, precio y costo variable válidos (el precio debe ser mayor que el costo variable).",
+    previewLabel: "Vista previa",
   },
   en: {
     fixedCostsLabel: "Total fixed costs",
@@ -27,6 +28,7 @@ const COPY = {
     contributionResult: "Contribution margin per unit",
     contributionRatioResult: "Contribution margin (%)",
     invalid: "Enter valid fixed costs, price, and variable cost (price must be higher than the variable cost).",
+    previewLabel: "Preview",
   },
   pt: {
     fixedCostsLabel: "Custos fixos totais",
@@ -37,6 +39,7 @@ const COPY = {
     contributionResult: "Margem de contribuição por unidade",
     contributionRatioResult: "Margem de contribuição (%)",
     invalid: "Informe custos fixos, preço e custo variável válidos (o preço deve ser maior que o custo variável).",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -69,43 +72,50 @@ export default function BreakEvenCalculator({ lang }: Props) {
   }, [fixedCosts, price, variableCost]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field">
-          <span>{t.fixedCostsLabel}</span>
-          <input type="number" value={fixedCosts} onChange={(e) => setFixedCosts(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.priceLabel}</span>
-          <input type="number" value={price} onChange={(e) => setPrice(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.variableCostLabel}</span>
-          <input type="number" value={variableCost} onChange={(e) => setVariableCost(e.target.value)} />
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field">
+            <span>{t.fixedCostsLabel}</span>
+            <input type="number" value={fixedCosts} onChange={(e) => setFixedCosts(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.priceLabel}</span>
+            <input type="number" value={price} onChange={(e) => setPrice(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.variableCostLabel}</span>
+            <input type="number" value={variableCost} onChange={(e) => setVariableCost(e.target.value)} />
+          </label>
+        </div>
       </div>
 
-      {result ? (
-        <div className="tool-combined-results">
-          <section>
-            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmt(result.units)}</h3>
-            <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.unitsResult}</p>
-            <p style={{ margin: 0 }}>
-              <strong>{t.revenueResult}:</strong> {fmt(result.revenue)}
-            </p>
-            <p style={{ margin: "4px 0 0" }}>
-              <strong>{t.contributionResult}:</strong> {fmt(result.contribution)}
-            </p>
-            <p style={{ margin: "4px 0 0" }}>
-              <strong>{t.contributionRatioResult}:</strong> {fmt(result.contributionRatio)}%
-            </p>
-          </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
-        </div>
-      )}
+        {result ? (
+          <div className="tool-combined-results">
+            <section>
+              <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmt(result.units)}</h3>
+              <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.unitsResult}</p>
+              <p style={{ margin: 0 }}>
+                <strong>{t.revenueResult}:</strong> {fmt(result.revenue)}
+              </p>
+              <p style={{ margin: "4px 0 0" }}>
+                <strong>{t.contributionResult}:</strong> {fmt(result.contribution)}
+              </p>
+              <p style={{ margin: "4px 0 0" }}>
+                <strong>{t.contributionRatioResult}:</strong> {fmt(result.contributionRatio)}%
+              </p>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

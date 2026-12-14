@@ -15,6 +15,7 @@ const COPY = {
     ctrNote: "Tasa de clics",
     formulaNote: "CTR = clics ÷ impresiones",
     invalid: "Introduce impresiones y clics válidos.",
+    previewLabel: "Vista previa",
   },
   en: {
     impressionsLabel: "Impressions",
@@ -23,6 +24,7 @@ const COPY = {
     ctrNote: "Click-through rate",
     formulaNote: "CTR = clicks ÷ impressions",
     invalid: "Enter valid impressions and clicks.",
+    previewLabel: "Preview",
   },
   pt: {
     impressionsLabel: "Impressões",
@@ -31,6 +33,7 @@ const COPY = {
     ctrNote: "Taxa de cliques",
     formulaNote: "CTR = cliques ÷ impressões",
     invalid: "Informe impressões e cliques válidos.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -52,31 +55,38 @@ export default function CtrCalculator({ lang }: Props) {
   }, [impressions, clicks]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field">
-          <span>{t.impressionsLabel}</span>
-          <input type="number" value={impressions} onChange={(e) => setImpressions(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.clicksLabel}</span>
-          <input type="number" value={clicks} onChange={(e) => setClicks(e.target.value)} />
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field">
+            <span>{t.impressionsLabel}</span>
+            <input type="number" value={impressions} onChange={(e) => setImpressions(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.clicksLabel}</span>
+            <input type="number" value={clicks} onChange={(e) => setClicks(e.target.value)} />
+          </label>
+        </div>
       </div>
 
-      {result !== null ? (
-        <div className="tool-combined-results">
-          <section>
-            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmtPercent(result)}%</h3>
-            <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.ctrNote}</p>
-            <p style={{ margin: "16px 0 0", fontSize: "12px", color: "var(--text-secondary)" }}>{t.formulaNote}</p>
-          </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
-        </div>
-      )}
+        {result !== null ? (
+          <div className="tool-combined-results">
+            <section>
+              <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmtPercent(result)}%</h3>
+              <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.ctrNote}</p>
+              <p style={{ margin: "16px 0 0", fontSize: "12px", color: "var(--text-secondary)" }}>{t.formulaNote}</p>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

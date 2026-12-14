@@ -15,6 +15,7 @@ const COPY = {
     lcmLabel: "MCM (mínimo común múltiplo)",
     numbersUsed: "Números usados",
     invalid: "Escribe al menos dos números enteros positivos separados por comas.",
+    previewLabel: "Vista previa",
   },
   en: {
     numbersLabel: "Numbers (comma-separated)",
@@ -23,6 +24,7 @@ const COPY = {
     lcmLabel: "LCM (least common multiple)",
     numbersUsed: "Numbers used",
     invalid: "Type at least two positive whole numbers separated by commas.",
+    previewLabel: "Preview",
   },
   pt: {
     numbersLabel: "Números (separados por vírgulas)",
@@ -31,6 +33,7 @@ const COPY = {
     lcmLabel: "MMC (mínimo múltiplo comum)",
     numbersUsed: "Números usados",
     invalid: "Digite ao menos dois números inteiros positivos separados por vírgulas.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -66,34 +69,41 @@ export default function GcdLcmCalculator({ lang }: Props) {
   }, [input]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-          <span>{t.numbersLabel}</span>
-          <input type="text" value={input} onChange={(e) => setInput(e.target.value)} placeholder={t.placeholder} />
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+            <span>{t.numbersLabel}</span>
+            <input type="text" value={input} onChange={(e) => setInput(e.target.value)} placeholder={t.placeholder} />
+          </label>
+        </div>
       </div>
 
-      {result ? (
-        <div className="tool-combined-results">
-          <section>
-            <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>
-              {t.numbersUsed}: {result.numbers.join(", ")}
-            </p>
-            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800" style={{ marginTop: "10px" }}>
-              {result.gcdResult}
-            </h3>
-            <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.gcdLabel}</p>
-            <p style={{ margin: 0 }}>
-              <strong>{t.lcmLabel}:</strong> {result.lcmResult.toLocaleString()}
-            </p>
-          </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
-        </div>
-      )}
+        {result ? (
+          <div className="tool-combined-results">
+            <section>
+              <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>
+                {t.numbersUsed}: {result.numbers.join(", ")}
+              </p>
+              <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800" style={{ marginTop: "10px" }}>
+                {result.gcdResult}
+              </h3>
+              <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.gcdLabel}</p>
+              <p style={{ margin: 0 }}>
+                <strong>{t.lcmLabel}:</strong> {result.lcmResult.toLocaleString()}
+              </p>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

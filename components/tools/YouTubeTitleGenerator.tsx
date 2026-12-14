@@ -21,6 +21,7 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Tus títulos aparecerán aquí",
     emptyText: "Escribe un tema para generar títulos llamativos para tus videos de YouTube.",
+    previewLabel: "Vista previa",
     styles: {
       tutorial: "Tutorial",
       lista: "Lista / Top",
@@ -39,6 +40,7 @@ const copy = {
     copied: "Copied",
     emptyTitle: "Your titles will appear here",
     emptyText: "Enter a topic to generate catchy titles for your YouTube videos.",
+    previewLabel: "Preview",
     styles: {
       tutorial: "Tutorial",
       lista: "List / Top",
@@ -57,6 +59,7 @@ const copy = {
     copied: "Copiado",
     emptyTitle: "Seus títulos aparecerão aqui",
     emptyText: "Digite um tema para gerar títulos chamativos para seus vídeos do YouTube.",
+    previewLabel: "Visualização",
     styles: {
       tutorial: "Tutorial",
       lista: "Lista / Top",
@@ -95,57 +98,64 @@ export default function YouTubeTitleGenerator({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-          <span>{t.topic}</span>
-          <input
-            type="text"
-            value={topic}
-            onChange={(e) => setTopic(e.target.value)}
-            placeholder={t.topicPlaceholder}
-          />
-        </label>
-        <label className="tool-field">
-          <span>{t.style}</span>
-          <select value={style} onChange={(e) => setStyle(e.target.value)}>
-            <option value="tutorial">{t.styles.tutorial}</option>
-            <option value="lista">{t.styles.lista}</option>
-            <option value="viral">{t.styles.viral}</option>
-            <option value="educativo">{t.styles.educativo}</option>
-          </select>
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+            <span>{t.topic}</span>
+            <input
+              type="text"
+              value={topic}
+              onChange={(e) => setTopic(e.target.value)}
+              placeholder={t.topicPlaceholder}
+            />
+          </label>
+          <label className="tool-field">
+            <span>{t.style}</span>
+            <select value={style} onChange={(e) => setStyle(e.target.value)}>
+              <option value="tutorial">{t.styles.tutorial}</option>
+              <option value="lista">{t.styles.lista}</option>
+              <option value="viral">{t.styles.viral}</option>
+              <option value="educativo">{t.styles.educativo}</option>
+            </select>
+          </label>
+        </div>
+
+        <div className="tool-actions">
+          <button type="button" className="tool-button" onClick={handleGenerate}>
+            {t.generate}
+          </button>
+          <button type="button" className="tool-button-secondary" onClick={handleClear}>
+            {t.clear}
+          </button>
+        </div>
       </div>
 
-      <div className="tool-actions">
-        <button type="button" className="tool-button" onClick={handleGenerate}>
-          {t.generate}
-        </button>
-        <button type="button" className="tool-button-secondary" onClick={handleClear}>
-          {t.clear}
-        </button>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
+        {results.length > 0 ? (
+          <div className="tool-combined-results">
+            <section>
+              <div className="flex justify-between items-center mb-2">
+                <h3 className="m-0 text-xl font-bold text-gray-800">{t.resultsHeading}</h3>
+                <CopyButton text={results.join("\n")} label={t.copyAll} copiedLabel={t.copied} />
+              </div>
+              <div className="tool-results">
+                {results.map((r, i) => (
+                  <ResultCard key={i} text={r} copiedLabel={t.copied} />
+                ))}
+              </div>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.emptyTitle}</strong>
+            <p>{t.emptyText}</p>
+          </div>
+        )}
       </div>
-
-      {results.length > 0 ? (
-        <div className="tool-combined-results">
-          <section>
-            <div className="flex justify-between items-center mb-2">
-              <h3 className="m-0 text-xl font-bold text-gray-800">{t.resultsHeading}</h3>
-              <CopyButton text={results.join("\n")} label={t.copyAll} copiedLabel={t.copied} />
-            </div>
-            <div className="tool-results">
-              {results.map((r, i) => (
-                <ResultCard key={i} text={r} copiedLabel={t.copied} />
-              ))}
-            </div>
-          </section>
-        </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.emptyTitle}</strong>
-          <p>{t.emptyText}</p>
-        </div>
-      )}
     </div>
   );
 }

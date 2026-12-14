@@ -28,6 +28,7 @@ const strings = {
       "4-5": "4:5 — Instagram vertical",
       "4-3": "4:3 — Clásico",
     },
+    previewLabel: "Vista previa",
   },
   en: {
     presetLabel: "Format",
@@ -47,6 +48,7 @@ const strings = {
       "4-5": "4:5 — Instagram vertical",
       "4-3": "4:3 — Classic",
     },
+    previewLabel: "Preview",
   },
   pt: {
     presetLabel: "Formato",
@@ -66,6 +68,7 @@ const strings = {
       "4-5": "4:5 — Instagram vertical",
       "4-3": "4:3 — Clássico",
     },
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -140,80 +143,87 @@ export default function AspectRatioCalculator({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field">
-          <span>{t.presetLabel}</span>
-          <select value={presetId} onChange={(e) => handlePreset(e.target.value)}>
-            <option value="custom">{t.custom}</option>
-            {PRESETS.map((p) => (
-              <option key={p.id} value={p.id}>
-                {t.presetLabels[p.id as keyof typeof t.presetLabels]}
-              </option>
-            ))}
-          </select>
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field">
+            <span>{t.presetLabel}</span>
+            <select value={presetId} onChange={(e) => handlePreset(e.target.value)}>
+              <option value="custom">{t.custom}</option>
+              {PRESETS.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {t.presetLabels[p.id as keyof typeof t.presetLabels]}
+                </option>
+              ))}
+            </select>
+          </label>
 
-        <label className="tool-field">
-          <span>{t.widthLabel}</span>
-          <input
-            type="number"
-            min={1}
-            value={baseWidth}
-            onChange={(e) => {
-              setPresetId("custom");
-              setBaseWidth(e.target.value);
-              setTargetWidth("");
-              setTargetHeight("");
-            }}
-          />
-        </label>
+          <label className="tool-field">
+            <span>{t.widthLabel}</span>
+            <input
+              type="number"
+              min={1}
+              value={baseWidth}
+              onChange={(e) => {
+                setPresetId("custom");
+                setBaseWidth(e.target.value);
+                setTargetWidth("");
+                setTargetHeight("");
+              }}
+            />
+          </label>
 
-        <label className="tool-field">
-          <span>{t.heightLabel}</span>
-          <input
-            type="number"
-            min={1}
-            value={baseHeight}
-            onChange={(e) => {
-              setPresetId("custom");
-              setBaseHeight(e.target.value);
-              setTargetWidth("");
-              setTargetHeight("");
-            }}
-          />
-        </label>
+          <label className="tool-field">
+            <span>{t.heightLabel}</span>
+            <input
+              type="number"
+              min={1}
+              value={baseHeight}
+              onChange={(e) => {
+                setPresetId("custom");
+                setBaseHeight(e.target.value);
+                setTargetWidth("");
+                setTargetHeight("");
+              }}
+            />
+          </label>
+        </div>
       </div>
 
-      {validBase ? (
-        <>
-          <div className="tool-combined-results">
-            <section style={{ textAlign: "center" }}>
-              <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>{t.ratioLabel}</p>
-              <p style={{ margin: "4px 0", fontSize: "34px", fontWeight: 800, color: "var(--accent-text)" }}>
-                {simplifiedRatio}
-              </p>
-            </section>
-          </div>
-
-          <h3 style={{ fontSize: "16px", fontWeight: 700, margin: "20px 0 4px" }}>{t.scaleTitle}</h3>
-          <p style={{ fontSize: "12px", color: "var(--text-secondary)", marginTop: 0 }}>{t.scaleHint}</p>
-          <div className="tool-grid">
-            <label className="tool-field">
-              <span>{t.targetWidthLabel}</span>
-              <input type="number" min={0} value={targetWidth} onChange={(e) => handleTargetWidth(e.target.value)} />
-            </label>
-            <label className="tool-field">
-              <span>{t.targetHeightLabel}</span>
-              <input type="number" min={0} value={targetHeight} onChange={(e) => handleTargetHeight(e.target.value)} />
-            </label>
-          </div>
-        </>
-      ) : (
-        <div className="tool-empty">
-          <p>{t.invalidBase}</p>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      )}
+        {validBase ? (
+          <>
+            <div className="tool-combined-results">
+              <section style={{ textAlign: "center" }}>
+                <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>{t.ratioLabel}</p>
+                <p style={{ margin: "4px 0", fontSize: "34px", fontWeight: 800, color: "var(--accent-text)" }}>
+                  {simplifiedRatio}
+                </p>
+              </section>
+            </div>
+
+            <h3 style={{ fontSize: "16px", fontWeight: 700, margin: "20px 0 4px" }}>{t.scaleTitle}</h3>
+            <p style={{ fontSize: "12px", color: "var(--text-secondary)", marginTop: 0 }}>{t.scaleHint}</p>
+            <div className="tool-grid">
+              <label className="tool-field">
+                <span>{t.targetWidthLabel}</span>
+                <input type="number" min={0} value={targetWidth} onChange={(e) => handleTargetWidth(e.target.value)} />
+              </label>
+              <label className="tool-field">
+                <span>{t.targetHeightLabel}</span>
+                <input type="number" min={0} value={targetHeight} onChange={(e) => handleTargetHeight(e.target.value)} />
+              </label>
+            </div>
+          </>
+        ) : (
+          <div className="tool-empty">
+            <p>{t.invalidBase}</p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

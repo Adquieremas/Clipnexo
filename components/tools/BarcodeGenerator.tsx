@@ -17,6 +17,7 @@ const COPY = {
     downloadSvg: "Descargar SVG",
     invalid: "Solo se admiten letras, números y símbolos ASCII estándar (sin acentos ni emojis).",
     empty: "Escribe un texto para generar el código de barras.",
+    previewLabel: "Vista previa",
   },
   en: {
     textLabel: "Text or code",
@@ -27,6 +28,7 @@ const COPY = {
     downloadSvg: "Download SVG",
     invalid: "Only letters, numbers, and standard ASCII symbols are supported (no accents or emoji).",
     empty: "Type a text to generate the barcode.",
+    previewLabel: "Preview",
   },
   pt: {
     textLabel: "Texto ou código",
@@ -37,6 +39,7 @@ const COPY = {
     downloadSvg: "Baixar SVG",
     invalid: "Apenas letras, números e símbolos ASCII padrão são aceitos (sem acentos ou emoji).",
     empty: "Digite um texto para gerar o código de barras.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -162,59 +165,66 @@ export default function BarcodeGenerator({ lang }: Props) {
   };
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-          <span>{t.textLabel}</span>
-          <input type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder={t.placeholder} />
-        </label>
-        <label className="tool-field">
-          <span>{t.moduleWidthLabel}</span>
-          <input
-            type="range"
-            min={1}
-            max={6}
-            step={1}
-            value={moduleWidth}
-            onChange={(e) => setModuleWidth(Number(e.target.value))}
-          />
-        </label>
-        <label className="tool-field">
-          <span>{t.heightLabel}</span>
-          <input
-            type="range"
-            min={40}
-            max={240}
-            step={10}
-            value={height}
-            onChange={(e) => setHeight(Number(e.target.value))}
-          />
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+            <span>{t.textLabel}</span>
+            <input type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder={t.placeholder} />
+          </label>
+          <label className="tool-field">
+            <span>{t.moduleWidthLabel}</span>
+            <input
+              type="range"
+              min={1}
+              max={6}
+              step={1}
+              value={moduleWidth}
+              onChange={(e) => setModuleWidth(Number(e.target.value))}
+            />
+          </label>
+          <label className="tool-field">
+            <span>{t.heightLabel}</span>
+            <input
+              type="range"
+              min={40}
+              max={240}
+              step={10}
+              value={height}
+              onChange={(e) => setHeight(Number(e.target.value))}
+            />
+          </label>
+        </div>
       </div>
 
-      {!isValid ? (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : modules ? (
-        <div className="tool-combined-results">
-          <section style={{ textAlign: "center" }}>
-            <canvas ref={canvasRef} style={{ maxWidth: "100%", background: "#fff" }} />
-            <div className="tool-actions" style={{ justifyContent: "center", marginTop: "12px" }}>
-              <button type="button" className="tool-button-secondary" onClick={handleDownloadPng}>
-                {t.downloadPng}
-              </button>
-              <button type="button" className="tool-button-secondary" onClick={handleDownloadSvg}>
-                {t.downloadSvg}
-              </button>
-            </div>
-          </section>
-        </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.empty}</strong>
-        </div>
-      )}
+        {!isValid ? (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        ) : modules ? (
+          <div className="tool-combined-results">
+            <section style={{ textAlign: "center" }}>
+              <canvas ref={canvasRef} style={{ maxWidth: "100%", background: "#fff" }} />
+              <div className="tool-actions" style={{ justifyContent: "center", marginTop: "12px" }}>
+                <button type="button" className="tool-button-secondary" onClick={handleDownloadPng}>
+                  {t.downloadPng}
+                </button>
+                <button type="button" className="tool-button-secondary" onClick={handleDownloadSvg}>
+                  {t.downloadSvg}
+                </button>
+              </div>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.empty}</strong>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

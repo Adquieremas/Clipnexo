@@ -45,6 +45,7 @@ const COPY = {
     found: (n: number) => `${n} ${n === 1 ? "elemento redactado" : "elementos redactados"}`,
     emptyTitle: "Tu texto redactado aparecerá aquí",
     emptyText: "Pega un texto para ocultar correos, teléfonos, tarjetas, IPs, URLs o nombres antes de compartirlo.",
+    previewLabel: "Vista previa",
   },
   en: {
     inputLabel: "Original text",
@@ -66,6 +67,7 @@ const COPY = {
     found: (n: number) => `${n} item${n === 1 ? "" : "s"} redacted`,
     emptyTitle: "Your redacted text will appear here",
     emptyText: "Paste a text to hide emails, phones, cards, IPs, URLs or names before sharing it.",
+    previewLabel: "Preview",
   },
   pt: {
     inputLabel: "Texto original",
@@ -87,6 +89,7 @@ const COPY = {
     found: (n: number) => `${n} ${n === 1 ? "item redigido" : "itens redigidos"}`,
     emptyTitle: "Seu texto redigido aparecerá aqui",
     emptyText: "Cole um texto para ocultar e-mails, telefones, cartões, IPs, URLs ou nomes antes de compartilhá-lo.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -170,7 +173,8 @@ export default function TextRedactor({ lang }: Props) {
   }, [input, enabled, names, style]);
 
   return (
-    <div className="tool-card">
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
       <div className="tool-grid">
         <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
           <span>{t.inputLabel}</span>
@@ -245,7 +249,12 @@ export default function TextRedactor({ lang }: Props) {
           </select>
         </label>
       </div>
+      </div>
 
+      <div className="tool-preview-col">
+      <div className="tool-preview-label">
+        <span>{t.previewLabel}</span>
+      </div>
       {result ? (
         <div className="tool-combined-results">
           <section style={{ gridColumn: "1 / -1" }}>
@@ -274,6 +283,7 @@ export default function TextRedactor({ lang }: Props) {
           <p>{t.emptyText}</p>
         </div>
       )}
+      </div>
     </div>
   );
 }

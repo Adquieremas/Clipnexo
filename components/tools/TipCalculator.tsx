@@ -21,6 +21,7 @@ const COPY = {
     total: "Total con propina",
     perPersonSuffix: "por persona",
     invalid: "Introduce un importe y un número de personas válidos.",
+    previewLabel: "Vista previa",
   },
   en: {
     billLabel: "Bill amount",
@@ -33,6 +34,7 @@ const COPY = {
     total: "Total with tip",
     perPersonSuffix: "per person",
     invalid: "Enter a valid bill amount and number of people.",
+    previewLabel: "Preview",
   },
   pt: {
     billLabel: "Valor da conta",
@@ -45,6 +47,7 @@ const COPY = {
     total: "Total com gorjeta",
     perPersonSuffix: "por pessoa",
     invalid: "Informe um valor e um número de pessoas válidos.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -82,76 +85,83 @@ export default function TipCalculator({ lang }: Props) {
   }, [bill, effectiveTipPercent, people, roundUp]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field">
-          <span>{t.billLabel}</span>
-          <input type="number" value={bill} onChange={(e) => setBill(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.tipLabel}</span>
-          <select
-            value={isCustom ? "custom" : String(tipPercent)}
-            onChange={(e) => {
-              if (e.target.value === "custom") {
-                setIsCustom(true);
-              } else {
-                setIsCustom(false);
-                setTipPercent(Number(e.target.value));
-              }
-            }}
-          >
-            {TIP_PRESETS.map((p) => (
-              <option key={p} value={p}>
-                {p}%
-              </option>
-            ))}
-            <option value="custom">{t.customLabel}</option>
-          </select>
-        </label>
-        {isCustom && (
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
           <label className="tool-field">
-            <span>{t.customLabel}</span>
-            <input type="number" value={customPercent} onChange={(e) => setCustomPercent(e.target.value)} />
+            <span>{t.billLabel}</span>
+            <input type="number" value={bill} onChange={(e) => setBill(e.target.value)} />
           </label>
-        )}
-        <label className="tool-field">
-          <span>{t.peopleLabel}</span>
-          <input
-            type="number"
-            min={1}
-            value={people}
-            onChange={(e) => setPeople(Math.max(1, Number(e.target.value) || 1))}
-          />
+          <label className="tool-field">
+            <span>{t.tipLabel}</span>
+            <select
+              value={isCustom ? "custom" : String(tipPercent)}
+              onChange={(e) => {
+                if (e.target.value === "custom") {
+                  setIsCustom(true);
+                } else {
+                  setIsCustom(false);
+                  setTipPercent(Number(e.target.value));
+                }
+              }}
+            >
+              {TIP_PRESETS.map((p) => (
+                <option key={p} value={p}>
+                  {p}%
+                </option>
+              ))}
+              <option value="custom">{t.customLabel}</option>
+            </select>
+          </label>
+          {isCustom && (
+            <label className="tool-field">
+              <span>{t.customLabel}</span>
+              <input type="number" value={customPercent} onChange={(e) => setCustomPercent(e.target.value)} />
+            </label>
+          )}
+          <label className="tool-field">
+            <span>{t.peopleLabel}</span>
+            <input
+              type="number"
+              min={1}
+              value={people}
+              onChange={(e) => setPeople(Math.max(1, Number(e.target.value) || 1))}
+            />
+          </label>
+        </div>
+
+        <label className="tool-field tool-checkbox-field" style={{ marginTop: "16px", flexDirection: "row", alignItems: "center" }}>
+          <input type="checkbox" checked={roundUp} onChange={(e) => setRoundUp(e.target.checked)} />
+          <span>{t.roundUpLabel}</span>
         </label>
       </div>
 
-      <label className="tool-field tool-checkbox-field" style={{ marginTop: "16px", flexDirection: "row", alignItems: "center" }}>
-        <input type="checkbox" checked={roundUp} onChange={(e) => setRoundUp(e.target.checked)} />
-        <span>{t.roundUpLabel}</span>
-      </label>
-
-      {result ? (
-        <div className="tool-combined-results">
-          <section>
-            <h3 className="m-0 mb-1 text-2xl font-bold text-gray-800">{fmt(result.perPerson)}</h3>
-            <p style={{ margin: "0 0 14px", fontSize: "14px", color: "var(--text-secondary)" }}>{t.perPersonSuffix}</p>
-            <p style={{ margin: 0 }}>
-              <strong>{t.perPerson}:</strong> {fmt(result.perPerson)}
-            </p>
-            <p style={{ margin: "4px 0 0" }}>
-              <strong>{t.tip}:</strong> {fmt(result.tipAmount)}
-            </p>
-            <p style={{ margin: "4px 0 0" }}>
-              <strong>{t.total}:</strong> {fmt(result.total)}
-            </p>
-          </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
-        </div>
-      )}
+        {result ? (
+          <div className="tool-combined-results">
+            <section>
+              <h3 className="m-0 mb-1 text-2xl font-bold text-gray-800">{fmt(result.perPerson)}</h3>
+              <p style={{ margin: "0 0 14px", fontSize: "14px", color: "var(--text-secondary)" }}>{t.perPersonSuffix}</p>
+              <p style={{ margin: 0 }}>
+                <strong>{t.perPerson}:</strong> {fmt(result.perPerson)}
+              </p>
+              <p style={{ margin: "4px 0 0" }}>
+                <strong>{t.tip}:</strong> {fmt(result.tipAmount)}
+              </p>
+              <p style={{ margin: "4px 0 0" }}>
+                <strong>{t.total}:</strong> {fmt(result.total)}
+              </p>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

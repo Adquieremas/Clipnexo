@@ -38,6 +38,9 @@ const strings = {
     privacy: "La imagen y el audio se procesan en tu navegador. No se suben a ningún servidor.",
     soundsCta: "Buscar sonidos gratis",
     memesCta: "Buscar memes gratis",
+    previewLabel: "Vista previa",
+    emptyTitle: "Tu sticker aparecerá aquí",
+    emptyText: "Sube una imagen y un audio, elige el recorte y genera tu sticker con sonido.",
   },
   en: {
     imagePreviewAlt: "Preview of the selected image",
@@ -64,6 +67,9 @@ const strings = {
     privacy: "The image and audio are processed in your browser. Nothing is uploaded to any server.",
     soundsCta: "Browse free sounds",
     memesCta: "Browse free memes",
+    previewLabel: "Preview",
+    emptyTitle: "Your sticker will appear here",
+    emptyText: "Upload an image and audio, choose the clip, and generate your sound sticker.",
   },
   pt: {
     imagePreviewAlt: "Pré-visualização da imagem selecionada",
@@ -90,6 +96,9 @@ const strings = {
     privacy: "A imagem e o áudio são processados no seu navegador. Nada é enviado a nenhum servidor.",
     soundsCta: "Buscar sons grátis",
     memesCta: "Buscar memes grátis",
+    previewLabel: "Visualização",
+    emptyTitle: "Sua figurinha aparecerá aqui",
+    emptyText: "Envie uma imagem e um áudio, escolha o corte e gere sua figurinha com som.",
   },
 };
 
@@ -327,8 +336,8 @@ export default function SoundStickerGenerator({ lang }: Props) {
   const maxStart = Math.max(0, audioDuration - 0.5);
 
   return (
-    <div className="tool-card">
-      <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
         {!mimeType && (
           <div style={{ padding: "12px 16px", borderRadius: "8px", background: "var(--surface)", border: "1px solid var(--border)", color: "var(--text-secondary)", fontSize: "13px" }}>
             {t.notSupported}
@@ -477,7 +486,19 @@ export default function SoundStickerGenerator({ lang }: Props) {
           </button>
         </div>
 
-        {resultUrl && (
+        <div style={{ padding: "12px 16px", borderRadius: "8px", background: "var(--surface)", border: "1px solid var(--border)", fontSize: "13px", color: "var(--text-secondary)", lineHeight: "1.5" }}>
+          {t.legal}
+        </div>
+        <div style={{ padding: "12px 16px", borderRadius: "8px", background: "var(--surface)", border: "1px solid var(--border)", fontSize: "13px", color: "var(--text-secondary)", lineHeight: "1.5" }}>
+          {t.privacy}
+        </div>
+      </div>
+
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
+        {resultUrl ? (
           <div style={{ padding: "20px", background: "var(--surface)", borderRadius: "12px", border: "1px solid var(--border)", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
             <h3 style={{ fontSize: "16px", fontWeight: 700, color: "var(--text-primary)", margin: 0 }}>{t.resultTitle}</h3>
             <video src={resultUrl} controls style={{ maxWidth: "260px", borderRadius: "8px" }} />
@@ -485,14 +506,12 @@ export default function SoundStickerGenerator({ lang }: Props) {
               {t.download}
             </a>
           </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.emptyTitle}</strong>
+            <p>{t.emptyText}</p>
+          </div>
         )}
-
-        <div style={{ padding: "12px 16px", borderRadius: "8px", background: "var(--surface)", border: "1px solid var(--border)", fontSize: "13px", color: "var(--text-secondary)", lineHeight: "1.5" }}>
-          {t.legal}
-        </div>
-        <div style={{ padding: "12px 16px", borderRadius: "8px", background: "var(--surface)", border: "1px solid var(--border)", fontSize: "13px", color: "var(--text-secondary)", lineHeight: "1.5" }}>
-          {t.privacy}
-        </div>
       </div>
     </div>
   );

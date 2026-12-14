@@ -28,6 +28,7 @@ const COPY = {
     geoHarmonic: "Media geométrica · armónica",
     skewCv: "Asimetría · CV",
     invalid: "Introduce al menos dos números válidos.",
+    previewLabel: "Vista previa",
   },
   en: {
     numbersLabel: "Numbers",
@@ -49,6 +50,7 @@ const COPY = {
     geoHarmonic: "Geometric · Harmonic mean",
     skewCv: "Skewness · CV",
     invalid: "Enter at least two valid numbers.",
+    previewLabel: "Preview",
   },
   pt: {
     numbersLabel: "Números",
@@ -70,6 +72,7 @@ const COPY = {
     geoHarmonic: "Média geométrica · harmônica",
     skewCv: "Assimetria · CV",
     invalid: "Informe pelo menos dois números válidos.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -160,18 +163,24 @@ export default function StatisticsCalculator({ lang }: Props) {
   }, [input]);
 
   return (
-    <div className="tool-card">
-      <label className="tool-field" style={{ width: "100%" }}>
-        <span>{t.numbersLabel}</span>
-        <textarea
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          rows={3}
-          style={{ width: "100%", resize: "vertical" }}
-        />
-        <span style={{ fontSize: "12px", color: "var(--text-secondary)" }}>{t.numbersHint}</span>
-      </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <label className="tool-field" style={{ width: "100%" }}>
+          <span>{t.numbersLabel}</span>
+          <textarea
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            rows={3}
+            style={{ width: "100%", resize: "vertical" }}
+          />
+          <span style={{ fontSize: "12px", color: "var(--text-secondary)" }}>{t.numbersHint}</span>
+        </label>
+      </div>
 
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
       {result ? (
         <div className="tool-combined-results">
           <section>
@@ -225,6 +234,7 @@ export default function StatisticsCalculator({ lang }: Props) {
           <strong>{t.invalid}</strong>
         </div>
       )}
+      </div>
     </div>
   );
 }

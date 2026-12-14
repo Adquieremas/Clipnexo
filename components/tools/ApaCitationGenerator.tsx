@@ -41,6 +41,7 @@ const strings = {
     missingFields: "Faltan campos obligatorios: autor, año y título.",
     disclaimer: "Verifica siempre la referencia según la versión APA solicitada por tu institución.",
     citationIntro: "La cita en formato APA es una referencia bibliográfica estándar. Úsala en tu lista de referencias.",
+    previewLabel: "Vista previa",
   },
   en: {
     sourceTypeLabel: "Source type",
@@ -73,6 +74,7 @@ const strings = {
     missingFields: "Required fields missing: author, year, and title.",
     disclaimer: "Always verify the reference according to the APA version required by your institution.",
     citationIntro: "The APA formatted citation is a standard bibliographic reference. Use it in your reference list.",
+    previewLabel: "Preview",
   },
   pt: {
     sourceTypeLabel: "Tipo de fonte",
@@ -105,6 +107,7 @@ const strings = {
     missingFields: "Campos obrigatórios ausentes: autor, ano e título.",
     disclaimer: "Verifique sempre a referência de acordo com a versão APA solicitada por sua instituição.",
     citationIntro: "A citação em formato APA é uma referência bibliográfica padrão. Use-a em sua lista de referências.",
+    previewLabel: "Visualização",
   },
 };
 
@@ -239,8 +242,8 @@ export default function ApaCitationGenerator({ lang }: Props) {
   const canGenerate = author.trim() && year.trim() && title.trim();
 
   return (
-    <div className="tool-card">
-      <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col" style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
         {/* Source type */}
         <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
           <label style={{ fontSize: "12px", fontWeight: 600, color: "#d1d7e1", textTransform: "uppercase", letterSpacing: "0.5px" }}>
@@ -456,6 +459,12 @@ export default function ApaCitationGenerator({ lang }: Props) {
             {t.missingFields}
           </div>
         )}
+      </div>
+
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
 
         {/* Result */}
         {citation && (

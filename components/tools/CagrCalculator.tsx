@@ -15,6 +15,7 @@ const COPY = {
     resultLabel: "CAGR (tasa de crecimiento anual compuesto)",
     totalGrowthLabel: "Crecimiento total",
     invalid: "El valor inicial debe ser mayor que 0 y los años mayores que 0.",
+    previewLabel: "Vista previa",
   },
   en: {
     startValueLabel: "Starting value",
@@ -23,6 +24,7 @@ const COPY = {
     resultLabel: "CAGR (compound annual growth rate)",
     totalGrowthLabel: "Total growth",
     invalid: "The starting value must be greater than 0 and years greater than 0.",
+    previewLabel: "Preview",
   },
   pt: {
     startValueLabel: "Valor inicial",
@@ -31,6 +33,7 @@ const COPY = {
     resultLabel: "CAGR (taxa de crescimento anual composta)",
     totalGrowthLabel: "Crescimento total",
     invalid: "O valor inicial deve ser maior que 0 e os anos maiores que 0.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -58,37 +61,44 @@ export default function CagrCalculator({ lang }: Props) {
   }, [startValue, endValue, years]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field">
-          <span>{t.startValueLabel}</span>
-          <input type="number" value={startValue} onChange={(e) => setStartValue(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.endValueLabel}</span>
-          <input type="number" value={endValue} onChange={(e) => setEndValue(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.yearsLabel}</span>
-          <input type="number" value={years} onChange={(e) => setYears(e.target.value)} />
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field">
+            <span>{t.startValueLabel}</span>
+            <input type="number" value={startValue} onChange={(e) => setStartValue(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.endValueLabel}</span>
+            <input type="number" value={endValue} onChange={(e) => setEndValue(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.yearsLabel}</span>
+            <input type="number" value={years} onChange={(e) => setYears(e.target.value)} />
+          </label>
+        </div>
       </div>
 
-      {result ? (
-        <div className="tool-combined-results">
-          <section>
-            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmtPercent(result.cagr)}%</h3>
-            <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>{t.resultLabel}</p>
-            <p style={{ margin: "12px 0 0", fontSize: "14px" }}>
-              <strong>{t.totalGrowthLabel}:</strong> {fmtPercent(result.totalGrowth)}%
-            </p>
-          </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
-        </div>
-      )}
+        {result ? (
+          <div className="tool-combined-results">
+            <section>
+              <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmtPercent(result.cagr)}%</h3>
+              <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>{t.resultLabel}</p>
+              <p style={{ margin: "12px 0 0", fontSize: "14px" }}>
+                <strong>{t.totalGrowthLabel}:</strong> {fmtPercent(result.totalGrowth)}%
+              </p>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

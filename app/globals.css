@@ -1014,8 +1014,7 @@ input::placeholder, textarea::placeholder {
 
 .tool-hero-copy {
   max-width: 860px;
-  margin: 0 auto;
-  text-align: center;
+  text-align: left;
 }
 
 .tool-hero-copy h1 {
@@ -1028,7 +1027,7 @@ input::placeholder, textarea::placeholder {
 
 .tool-hero-copy p {
   max-width: 780px;
-  margin: 0 auto;
+  margin: 0;
   color: var(--text-primary);
   font-size: clamp(17px, 2vw, 20px);
   line-height: 1.65;
@@ -1036,8 +1035,6 @@ input::placeholder, textarea::placeholder {
 
 .tool-card {
   width: 100%;
-  max-width: 980px;
-  margin: 0 auto;
   padding: 26px;
   border: 1px solid var(--border);
   border-radius: 18px;
@@ -1387,7 +1384,7 @@ input::placeholder, textarea::placeholder {
 
 .tool-content {
   max-width: 900px;
-  margin: 52px auto 0;
+  margin: 52px 0 0;
 }
 
 .tool-section {
@@ -1744,7 +1741,7 @@ input::placeholder, textarea::placeholder {
 
 .tool-breadcrumbs {
   margin-bottom: 16px;
-  text-align: center;
+  text-align: left;
 }
 
 .blog-breadcrumb-link {

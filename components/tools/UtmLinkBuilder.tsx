@@ -30,6 +30,7 @@ const strings = {
     emptyTitle: "Tu enlace con UTM aparecerá aquí",
     emptyText: "Completa la URL, el origen, el medio y la campaña para generar el enlace rastreable.",
     invalidUrl: "Escribe una URL válida, por ejemplo https://tusitio.com",
+    previewLabel: "Vista previa",
   },
   en: {
     urlLabel: "Website URL",
@@ -52,6 +53,7 @@ const strings = {
     emptyTitle: "Your UTM link will appear here",
     emptyText: "Fill in the URL, source, medium and campaign to generate the trackable link.",
     invalidUrl: "Type a valid URL, for example https://yoursite.com",
+    previewLabel: "Preview",
   },
   pt: {
     urlLabel: "URL do site",
@@ -74,6 +76,7 @@ const strings = {
     emptyTitle: "Seu link com UTM aparecerá aqui",
     emptyText: "Preencha a URL, a origem, o meio e a campanha para gerar o link rastreável.",
     invalidUrl: "Digite uma URL válida, por exemplo https://seusite.com",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -124,73 +127,80 @@ export default function UtmLinkBuilder({ lang }: Props) {
   const hasAttempted = url.trim() || source.trim() || medium.trim() || campaign.trim();
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-          <span>{t.urlLabel}</span>
-          <input type="text" value={url} onChange={(e) => setUrl(e.target.value)} placeholder={t.urlPlaceholder} />
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+            <span>{t.urlLabel}</span>
+            <input type="text" value={url} onChange={(e) => setUrl(e.target.value)} placeholder={t.urlPlaceholder} />
+          </label>
 
-        <label className="tool-field">
-          <span>{t.sourceLabel}</span>
-          <input type="text" value={source} onChange={(e) => setSource(e.target.value)} placeholder={t.sourcePlaceholder} />
-        </label>
+          <label className="tool-field">
+            <span>{t.sourceLabel}</span>
+            <input type="text" value={source} onChange={(e) => setSource(e.target.value)} placeholder={t.sourcePlaceholder} />
+          </label>
 
-        <label className="tool-field">
-          <span>{t.mediumLabel}</span>
-          <input type="text" value={medium} onChange={(e) => setMedium(e.target.value)} placeholder={t.mediumPlaceholder} />
-        </label>
+          <label className="tool-field">
+            <span>{t.mediumLabel}</span>
+            <input type="text" value={medium} onChange={(e) => setMedium(e.target.value)} placeholder={t.mediumPlaceholder} />
+          </label>
 
-        <label className="tool-field">
-          <span>{t.campaignLabel}</span>
-          <input type="text" value={campaign} onChange={(e) => setCampaign(e.target.value)} placeholder={t.campaignPlaceholder} />
-        </label>
+          <label className="tool-field">
+            <span>{t.campaignLabel}</span>
+            <input type="text" value={campaign} onChange={(e) => setCampaign(e.target.value)} placeholder={t.campaignPlaceholder} />
+          </label>
 
-        <label className="tool-field">
-          <span>{t.idLabel}</span>
-          <input type="text" value={campaignId} onChange={(e) => setCampaignId(e.target.value)} placeholder={t.idPlaceholder} />
-        </label>
+          <label className="tool-field">
+            <span>{t.idLabel}</span>
+            <input type="text" value={campaignId} onChange={(e) => setCampaignId(e.target.value)} placeholder={t.idPlaceholder} />
+          </label>
 
-        <label className="tool-field">
-          <span>{t.termLabel}</span>
-          <input type="text" value={term} onChange={(e) => setTerm(e.target.value)} placeholder={t.termPlaceholder} />
-        </label>
+          <label className="tool-field">
+            <span>{t.termLabel}</span>
+            <input type="text" value={term} onChange={(e) => setTerm(e.target.value)} placeholder={t.termPlaceholder} />
+          </label>
 
-        <label className="tool-field">
-          <span>{t.contentLabel}</span>
-          <input type="text" value={content} onChange={(e) => setContent(e.target.value)} placeholder={t.contentPlaceholder} />
-        </label>
+          <label className="tool-field">
+            <span>{t.contentLabel}</span>
+            <input type="text" value={content} onChange={(e) => setContent(e.target.value)} placeholder={t.contentPlaceholder} />
+          </label>
+        </div>
       </div>
 
-      {result.ok ? (
-        <div className="tool-combined-results">
-          <section>
-            <div className="flex justify-between items-center mb-2">
-              <h3 className="m-0 text-xl font-bold text-gray-800">{t.resultLabel}</h3>
-              <CopyButton text={result.link} label={t.copy} copiedLabel={t.copied} />
-            </div>
-            <p
-              style={{
-                margin: 0,
-                padding: "14px 16px",
-                borderRadius: "8px",
-                background: "var(--surface)",
-                border: "1px solid var(--border)",
-                fontFamily: "monospace",
-                fontSize: "14px",
-                wordBreak: "break-all",
-              }}
-            >
-              {result.link}
-            </p>
-          </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.emptyTitle}</strong>
-          <p>{hasAttempted && url.trim() ? t.invalidUrl : t.emptyText}</p>
-        </div>
-      )}
+        {result.ok ? (
+          <div className="tool-combined-results">
+            <section>
+              <div className="flex justify-between items-center mb-2">
+                <h3 className="m-0 text-xl font-bold text-gray-800">{t.resultLabel}</h3>
+                <CopyButton text={result.link} label={t.copy} copiedLabel={t.copied} />
+              </div>
+              <p
+                style={{
+                  margin: 0,
+                  padding: "14px 16px",
+                  borderRadius: "8px",
+                  background: "var(--surface)",
+                  border: "1px solid var(--border)",
+                  fontFamily: "monospace",
+                  fontSize: "14px",
+                  wordBreak: "break-all",
+                }}
+              >
+                {result.link}
+              </p>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.emptyTitle}</strong>
+            <p>{hasAttempted && url.trim() ? t.invalidUrl : t.emptyText}</p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

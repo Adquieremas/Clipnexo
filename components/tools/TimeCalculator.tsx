@@ -30,6 +30,7 @@ const COPY = {
     decimalLabel: "En horas decimales",
     minutesDecimalLabel: "En minutos decimales",
     negativeNote: "El resultado es negativo.",
+    previewLabel: "Vista previa",
   },
   en: {
     hoursLabel: "Hours",
@@ -43,6 +44,7 @@ const COPY = {
     decimalLabel: "In decimal hours",
     minutesDecimalLabel: "In decimal minutes",
     negativeNote: "The result is negative.",
+    previewLabel: "Preview",
   },
   pt: {
     hoursLabel: "Horas",
@@ -56,6 +58,7 @@ const COPY = {
     decimalLabel: "Em horas decimais",
     minutesDecimalLabel: "Em minutos decimais",
     negativeNote: "O resultado é negativo.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -103,58 +106,65 @@ export default function TimeCalculator({ lang }: Props) {
   const decimalMinutes = (totalSeconds / 60).toFixed(2);
 
   return (
-    <div className="tool-card">
-      {blocks.map((b, idx) => (
-        <div key={b.id} className="tool-grid" style={{ marginBottom: "10px", alignItems: "end" }}>
-          {idx > 0 && (
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        {blocks.map((b, idx) => (
+          <div key={b.id} className="tool-grid" style={{ marginBottom: "10px", alignItems: "end" }}>
+            {idx > 0 && (
+              <label className="tool-field">
+                <span>&nbsp;</span>
+                <select value={b.op} onChange={(e) => updateBlock(b.id, { op: e.target.value as Op })}>
+                  <option value="add">{t.add}</option>
+                  <option value="subtract">{t.subtract}</option>
+                </select>
+              </label>
+            )}
             <label className="tool-field">
-              <span>&nbsp;</span>
-              <select value={b.op} onChange={(e) => updateBlock(b.id, { op: e.target.value as Op })}>
-                <option value="add">{t.add}</option>
-                <option value="subtract">{t.subtract}</option>
-              </select>
+              <span>{t.hoursLabel}</span>
+              <input type="number" value={b.hours} onChange={(e) => updateBlock(b.id, { hours: e.target.value })} />
             </label>
-          )}
-          <label className="tool-field">
-            <span>{t.hoursLabel}</span>
-            <input type="number" value={b.hours} onChange={(e) => updateBlock(b.id, { hours: e.target.value })} />
-          </label>
-          <label className="tool-field">
-            <span>{t.minutesLabel}</span>
-            <input type="number" value={b.minutes} onChange={(e) => updateBlock(b.id, { minutes: e.target.value })} />
-          </label>
-          <label className="tool-field">
-            <span>{t.secondsLabel}</span>
-            <input type="number" value={b.seconds} onChange={(e) => updateBlock(b.id, { seconds: e.target.value })} />
-          </label>
-          {blocks.length > 1 && (
-            <button type="button" className="tool-button-secondary" onClick={() => removeBlock(b.id)}>
-              {t.remove}
-            </button>
-          )}
+            <label className="tool-field">
+              <span>{t.minutesLabel}</span>
+              <input type="number" value={b.minutes} onChange={(e) => updateBlock(b.id, { minutes: e.target.value })} />
+            </label>
+            <label className="tool-field">
+              <span>{t.secondsLabel}</span>
+              <input type="number" value={b.seconds} onChange={(e) => updateBlock(b.id, { seconds: e.target.value })} />
+            </label>
+            {blocks.length > 1 && (
+              <button type="button" className="tool-button-secondary" onClick={() => removeBlock(b.id)}>
+                {t.remove}
+              </button>
+            )}
+          </div>
+        ))}
+
+        <button type="button" className="tool-button-secondary" onClick={addBlock}>
+          {t.addBlock}
+        </button>
+      </div>
+
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ))}
-
-      <button type="button" className="tool-button-secondary" onClick={addBlock}>
-        {t.addBlock}
-      </button>
-
-      <div className="tool-combined-results" style={{ marginTop: "16px" }}>
-        <section>
-          <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">
-            {isNegative ? "-" : ""}{pad(hours)}:{pad(minutes)}:{pad(seconds)}
-          </h3>
-          <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.totalLabel}</p>
-          <p style={{ margin: 0 }}>
-            <strong>{t.decimalLabel}:</strong> {decimalHours}
-          </p>
-          <p style={{ margin: "4px 0 0" }}>
-            <strong>{t.minutesDecimalLabel}:</strong> {decimalMinutes}
-          </p>
-          {isNegative && (
-            <p style={{ margin: "8px 0 0", color: "var(--text-secondary)", fontSize: "13px" }}>{t.negativeNote}</p>
-          )}
-        </section>
+        <div className="tool-combined-results">
+          <section>
+            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">
+              {isNegative ? "-" : ""}{pad(hours)}:{pad(minutes)}:{pad(seconds)}
+            </h3>
+            <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.totalLabel}</p>
+            <p style={{ margin: 0 }}>
+              <strong>{t.decimalLabel}:</strong> {decimalHours}
+            </p>
+            <p style={{ margin: "4px 0 0" }}>
+              <strong>{t.minutesDecimalLabel}:</strong> {decimalMinutes}
+            </p>
+            {isNegative && (
+              <p style={{ margin: "8px 0 0", color: "var(--text-secondary)", fontSize: "13px" }}>{t.negativeNote}</p>
+            )}
+          </section>
+        </div>
       </div>
     </div>
   );

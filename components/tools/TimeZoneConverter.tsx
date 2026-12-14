@@ -14,6 +14,7 @@ const COPY = {
     toLabel: "Zona horaria de destino",
     resultLabel: "Hora convertida",
     invalid: "Elige una fecha y hora válidas.",
+    previewLabel: "Vista previa",
   },
   en: {
     dateTimeLabel: "Date and time",
@@ -21,6 +22,7 @@ const COPY = {
     toLabel: "Target time zone",
     resultLabel: "Converted time",
     invalid: "Choose a valid date and time.",
+    previewLabel: "Preview",
   },
   pt: {
     dateTimeLabel: "Data e hora",
@@ -28,6 +30,7 @@ const COPY = {
     toLabel: "Fuso horário de destino",
     resultLabel: "Horário convertido",
     invalid: "Escolha uma data e hora válidas.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -126,46 +129,53 @@ export default function TimeZoneConverter({ lang }: Props) {
   }, [dateTime, fromTz, toTz, lang]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-          <span>{t.dateTimeLabel}</span>
-          <input type="datetime-local" value={dateTime} onChange={(e) => setDateTime(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.fromLabel}</span>
-          <select value={fromTz} onChange={(e) => setFromTz(e.target.value)}>
-            {TIME_ZONES.map((tz) => (
-              <option key={tz} value={tz}>
-                {tz}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="tool-field">
-          <span>{t.toLabel}</span>
-          <select value={toTz} onChange={(e) => setToTz(e.target.value)}>
-            {TIME_ZONES.map((tz) => (
-              <option key={tz} value={tz}>
-                {tz}
-              </option>
-            ))}
-          </select>
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+            <span>{t.dateTimeLabel}</span>
+            <input type="datetime-local" value={dateTime} onChange={(e) => setDateTime(e.target.value)} />
+          </label>
+          <label className="tool-field">
+            <span>{t.fromLabel}</span>
+            <select value={fromTz} onChange={(e) => setFromTz(e.target.value)}>
+              {TIME_ZONES.map((tz) => (
+                <option key={tz} value={tz}>
+                  {tz}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="tool-field">
+            <span>{t.toLabel}</span>
+            <select value={toTz} onChange={(e) => setToTz(e.target.value)}>
+              {TIME_ZONES.map((tz) => (
+                <option key={tz} value={tz}>
+                  {tz}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
       </div>
 
-      {result ? (
-        <div className="tool-combined-results">
-          <section>
-            <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.resultLabel}</p>
-            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{result.formatted}</h3>
-          </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
-        </div>
-      )}
+        {result ? (
+          <div className="tool-combined-results">
+            <section>
+              <p style={{ margin: "0 0 10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.resultLabel}</p>
+              <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{result.formatted}</h3>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

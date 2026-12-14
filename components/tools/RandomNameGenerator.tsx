@@ -35,6 +35,7 @@ const COPY = {
     footer: "Generado con crypto.getRandomValues en este dispositivo. Son nombres inventados, no corresponden a personas reales.",
     emptyTitle: "Pulsa Generar",
     emptyText: "Elige el tipo de nombre y cuántos quieres generar.",
+    previewLabel: "Vista previa",
   },
   en: {
     modeLabel: "Type",
@@ -48,6 +49,7 @@ const COPY = {
     footer: "Generated with the Web Crypto CSPRNG on this device. These are made-up names, not real people.",
     emptyTitle: "Press Generate",
     emptyText: "Choose the name type and how many you want to generate.",
+    previewLabel: "Preview",
   },
   pt: {
     modeLabel: "Tipo",
@@ -61,6 +63,7 @@ const COPY = {
     footer: "Gerado com o CSPRNG do Web Crypto neste dispositivo. São nomes inventados, não correspondem a pessoas reais.",
     emptyTitle: "Clique em Gerar",
     emptyText: "Escolha o tipo de nome e quantos deseja gerar.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -112,7 +115,8 @@ export default function RandomNameGenerator({ lang }: Props) {
   const resultText = result ? result.join("\n") : "";
 
   return (
-    <div className="tool-card">
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
       <div className="tool-grid">
         <label className="tool-field">
           <span>{t.modeLabel}</span>
@@ -138,7 +142,12 @@ export default function RandomNameGenerator({ lang }: Props) {
           {t.generate}
         </button>
       </div>
+      </div>
 
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
       {result && result.length > 0 ? (
         <div className="tool-combined-results">
           <section>
@@ -163,6 +172,7 @@ export default function RandomNameGenerator({ lang }: Props) {
           <p>{t.emptyText}</p>
         </div>
       )}
+      </div>
     </div>
   );
 }

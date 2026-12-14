@@ -26,6 +26,7 @@ const strings = {
     missingData: "Ingresa tus seguidores y tu tasa de interacción para ver una estimación.",
     zeroBase: "Los seguidores deben ser mayores que cero.",
     disclaimer: "Esta es una referencia calculada con una fórmula simple (seguidores + interacción), no un precio de mercado garantizado. Investiga tarifas de tu nicho y negocia según tu audiencia real.",
+    previewLabel: "Vista previa",
   },
   en: {
     platformLabel: "Platform",
@@ -36,6 +37,7 @@ const strings = {
     missingData: "Enter your followers and engagement rate to see an estimate.",
     zeroBase: "Followers must be greater than zero.",
     disclaimer: "This is a reference calculated with a simple formula (followers + engagement), not a guaranteed market price. Research rates in your niche and negotiate based on your real audience.",
+    previewLabel: "Preview",
   },
   pt: {
     platformLabel: "Plataforma",
@@ -46,6 +48,7 @@ const strings = {
     missingData: "Informe seus seguidores e taxa de engajamento para ver uma estimativa.",
     zeroBase: "Os seguidores devem ser maiores que zero.",
     disclaimer: "Esta é uma referência calculada com uma fórmula simples (seguidores + engajamento), não um preço de mercado garantido. Pesquise tarifas do seu nicho e negocie com base no seu público real.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -84,46 +87,53 @@ export default function SponsoredRateCalculator({ lang }: Props) {
   }, [followers, engagement, platform]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field">
-          <span>{t.platformLabel}</span>
-          <select value={platform} onChange={(e) => setPlatform(e.target.value as Platform)}>
-            {(Object.keys(platformLabels[lang]) as Platform[]).map((p) => (
-              <option key={p} value={p}>
-                {platformLabels[lang][p]}
-              </option>
-            ))}
-          </select>
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field">
+            <span>{t.platformLabel}</span>
+            <select value={platform} onChange={(e) => setPlatform(e.target.value as Platform)}>
+              {(Object.keys(platformLabels[lang]) as Platform[]).map((p) => (
+                <option key={p} value={p}>
+                  {platformLabels[lang][p]}
+                </option>
+              ))}
+            </select>
+          </label>
 
-        <label className="tool-field">
-          <span>{t.followersLabel}</span>
-          <input type="number" min={0} inputMode="numeric" value={followers} onChange={(e) => setFollowers(e.target.value)} />
-        </label>
+          <label className="tool-field">
+            <span>{t.followersLabel}</span>
+            <input type="number" min={0} inputMode="numeric" value={followers} onChange={(e) => setFollowers(e.target.value)} />
+          </label>
 
-        <label className="tool-field">
-          <span>{t.engagementLabel}</span>
-          <input type="number" min={0} step={0.1} inputMode="decimal" value={engagement} onChange={(e) => setEngagement(e.target.value)} />
-          <span style={{ fontSize: "12px", color: "var(--text-tertiary)" }}>{t.engagementHint}</span>
-        </label>
+          <label className="tool-field">
+            <span>{t.engagementLabel}</span>
+            <input type="number" min={0} step={0.1} inputMode="decimal" value={engagement} onChange={(e) => setEngagement(e.target.value)} />
+            <span style={{ fontSize: "12px", color: "var(--text-tertiary)" }}>{t.engagementHint}</span>
+          </label>
+        </div>
       </div>
 
-      {result.state === "ok" ? (
-        <div className="tool-combined-results">
-          <section style={{ textAlign: "center" }}>
-            <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>{t.resultLabel}</p>
-            <p style={{ margin: "4px 0", fontSize: "34px", fontWeight: 800, color: "var(--accent-text)" }}>
-              {formatCurrency(result.low)} – {formatCurrency(result.high)}
-            </p>
-            <p style={{ fontSize: "12px", color: "var(--text-tertiary)", maxWidth: "480px", margin: "14px auto 0" }}>{t.disclaimer}</p>
-          </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <p>{result.state === "zero" ? t.zeroBase : t.missingData}</p>
-        </div>
-      )}
+        {result.state === "ok" ? (
+          <div className="tool-combined-results">
+            <section style={{ textAlign: "center" }}>
+              <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>{t.resultLabel}</p>
+              <p style={{ margin: "4px 0", fontSize: "34px", fontWeight: 800, color: "var(--accent-text)" }}>
+                {formatCurrency(result.low)} – {formatCurrency(result.high)}
+              </p>
+              <p style={{ fontSize: "12px", color: "var(--text-tertiary)", maxWidth: "480px", margin: "14px auto 0" }}>{t.disclaimer}</p>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <p>{result.state === "zero" ? t.zeroBase : t.missingData}</p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

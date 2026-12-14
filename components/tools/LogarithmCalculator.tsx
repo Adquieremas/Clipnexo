@@ -20,6 +20,7 @@ const COPY = {
     baseE: "Natural (ln)",
     baseCustom: "Personalizada",
     invalid: "El número debe ser positivo y la base debe ser positiva y distinta de 1.",
+    previewLabel: "Vista previa",
   },
   en: {
     numberLabel: "Number (argument)",
@@ -31,6 +32,7 @@ const COPY = {
     baseE: "Natural (ln)",
     baseCustom: "Custom",
     invalid: "The number must be positive, and the base must be positive and not equal to 1.",
+    previewLabel: "Preview",
   },
   pt: {
     numberLabel: "Número (argumento)",
@@ -42,6 +44,7 @@ const COPY = {
     baseE: "Natural (ln)",
     baseCustom: "Personalizada",
     invalid: "O número deve ser positivo, e a base deve ser positiva e diferente de 1.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -72,41 +75,48 @@ export default function LogarithmCalculator({ lang }: Props) {
   }, [value, base, customBase]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field">
-          <span>{t.numberLabel}</span>
-          <input type="number" value={value} onChange={(e) => setValue(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.baseLabel}</span>
-          <select value={base} onChange={(e) => setBase(e.target.value as Base)}>
-            <option value="10">{t.base10}</option>
-            <option value="2">{t.base2}</option>
-            <option value="e">{t.baseE}</option>
-            <option value="custom">{t.baseCustom}</option>
-          </select>
-        </label>
-        {base === "custom" && (
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
           <label className="tool-field">
-            <span>{t.customBaseLabel}</span>
-            <input type="number" value={customBase} onChange={(e) => setCustomBase(e.target.value)} />
+            <span>{t.numberLabel}</span>
+            <input type="number" value={value} onChange={(e) => setValue(e.target.value)} />
           </label>
-        )}
+          <label className="tool-field">
+            <span>{t.baseLabel}</span>
+            <select value={base} onChange={(e) => setBase(e.target.value as Base)}>
+              <option value="10">{t.base10}</option>
+              <option value="2">{t.base2}</option>
+              <option value="e">{t.baseE}</option>
+              <option value="custom">{t.baseCustom}</option>
+            </select>
+          </label>
+          {base === "custom" && (
+            <label className="tool-field">
+              <span>{t.customBaseLabel}</span>
+              <input type="number" value={customBase} onChange={(e) => setCustomBase(e.target.value)} />
+            </label>
+          )}
+        </div>
       </div>
 
-      {result ? (
-        <div className="tool-combined-results">
-          <section>
-            <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmt(result.result)}</h3>
-            <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>{t.resultLabel}</p>
-          </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
-        </div>
-      )}
+        {result ? (
+          <div className="tool-combined-results">
+            <section>
+              <h3 className="m-0 mb-1 text-3xl font-bold text-gray-800">{fmt(result.result)}</h3>
+              <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)" }}>{t.resultLabel}</p>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -50,6 +50,7 @@ const strings = {
     percentage: "Porcentaje",
     noWordsYet: "Escribe texto para ver palabras repetidas.",
     privacy: "Tu texto se analiza en tu navegador. No se guarda ni se envía a servidores.",
+    previewLabel: "Vista previa",
   },
   en: {
     placeholder: "Type or paste your text here...",
@@ -91,6 +92,7 @@ const strings = {
     percentage: "Percentage",
     noWordsYet: "Type text to see repeated words.",
     privacy: "Your text is analyzed in your browser. It is not stored or sent to servers.",
+    previewLabel: "Preview",
   },
   pt: {
     placeholder: "Digite ou cole seu texto aqui...",
@@ -132,6 +134,7 @@ const strings = {
     percentage: "Porcentagem",
     noWordsYet: "Digite texto para ver palavras repetidas.",
     privacy: "Seu texto é analisado no navegador. Não é armazenado nem enviado a servidores.",
+    previewLabel: "Visualização",
   },
 };
 
@@ -302,8 +305,8 @@ export default function WordCounter({ lang }: Props) {
   ];
 
   return (
-    <div className="tool-card">
-      <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
         {/* Textarea */}
         <textarea
           ref={textareaRef}
@@ -358,6 +361,73 @@ export default function WordCounter({ lang }: Props) {
             {feedback}
           </div>
         )}
+
+        {/* Custom limit checker config */}
+        <div style={{
+          padding: "20px",
+          backgroundColor: "var(--surface)",
+          borderRadius: "12px",
+          border: "1px solid var(--border)",
+        }}>
+          <h3 style={{ fontSize: "16px", fontWeight: 700, color: "var(--text-primary)", margin: "0 0 12px" }}>
+            {t.checkLimit}
+          </h3>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
+            <select
+              aria-label={t.checkLimit}
+              value={limitType}
+              onChange={(e) => setLimitType(e.target.value as LimitType)}
+              style={{
+                padding: "10px 14px",
+                borderRadius: "8px",
+                border: "1px solid #48505c",
+                fontSize: "14px",
+                backgroundColor: "var(--surface)",
+                cursor: "pointer",
+                minHeight: "44px",
+              }}
+            >
+              <option value="words">{t.limitWords}</option>
+              <option value="characters">{t.limitCharacters}</option>
+            </select>
+            <input
+              type="number"
+              min="1"
+              placeholder={t.limitPlaceholder}
+              value={limitValue}
+              onChange={(e) => setLimitValue(e.target.value)}
+              aria-label={t.limitPlaceholder}
+              style={{
+                padding: "10px 14px",
+                borderRadius: "8px",
+                border: "1px solid #48505c",
+                fontSize: "14px",
+                width: "160px",
+                minHeight: "44px",
+                boxSizing: "border-box",
+              }}
+            />
+          </div>
+        </div>
+
+        {/* Privacy notice */}
+        <div style={{
+          padding: "12px 16px",
+          borderRadius: "8px",
+          backgroundColor: "var(--surface)",
+          border: "1px solid var(--border)",
+          fontSize: "13px",
+          color: "var(--text-secondary)",
+          lineHeight: "1.5",
+        }}>
+          {t.privacy}
+        </div>
+      </div>
+
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
 
         {/* Primary metrics */}
         <div style={{
@@ -418,86 +488,45 @@ export default function WordCounter({ lang }: Props) {
           </div>
         </div>
 
-        {/* Custom limit checker */}
-        <div style={{
-          padding: "20px",
-          backgroundColor: "var(--surface)",
-          borderRadius: "12px",
-          border: "1px solid var(--border)",
-        }}>
-          <h3 style={{ fontSize: "16px", fontWeight: 700, color: "var(--text-primary)", margin: "0 0 12px" }}>
-            {t.checkLimit}
-          </h3>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center", marginBottom: "12px" }}>
-            <select
-              aria-label={t.checkLimit}
-              value={limitType}
-              onChange={(e) => setLimitType(e.target.value as LimitType)}
-              style={{
-                padding: "10px 14px",
-                borderRadius: "8px",
-                border: "1px solid #48505c",
-                fontSize: "14px",
-                backgroundColor: "var(--surface)",
-                cursor: "pointer",
-                minHeight: "44px",
-              }}
-            >
-              <option value="words">{t.limitWords}</option>
-              <option value="characters">{t.limitCharacters}</option>
-            </select>
-            <input
-              type="number"
-              min="1"
-              placeholder={t.limitPlaceholder}
-              value={limitValue}
-              onChange={(e) => setLimitValue(e.target.value)}
-              aria-label={t.limitPlaceholder}
-              style={{
-                padding: "10px 14px",
-                borderRadius: "8px",
-                border: "1px solid #48505c",
-                fontSize: "14px",
-                width: "160px",
-                minHeight: "44px",
-                boxSizing: "border-box",
-              }}
-            />
-          </div>
-          {limitValid && (
-            <div>
-              {/* Progress bar */}
+        {/* Limit checker result */}
+        {limitValid && (
+          <div style={{
+            padding: "20px",
+            backgroundColor: "var(--surface)",
+            borderRadius: "12px",
+            border: "1px solid var(--border)",
+          }}>
+            {/* Progress bar */}
+            <div style={{
+              width: "100%",
+              height: "10px",
+              backgroundColor: "#24272d",
+              borderRadius: "5px",
+              overflow: "hidden",
+              marginBottom: "8px",
+            }}>
               <div style={{
-                width: "100%",
-                height: "10px",
-                backgroundColor: "#24272d",
+                width: `${limitPct}%`,
+                height: "100%",
+                backgroundColor: limitOver ? "#3f1212" : "#12133f",
                 borderRadius: "5px",
-                overflow: "hidden",
-                marginBottom: "8px",
-              }}>
-                <div style={{
-                  width: `${limitPct}%`,
-                  height: "100%",
-                  backgroundColor: limitOver ? "#3f1212" : "#12133f",
-                  borderRadius: "5px",
-                  transition: "width 0.2s",
-                }} />
-              </div>
-              <div style={{ fontSize: "14px", color: limitOver ? "#f6bcbc" : "var(--text-primary)", fontWeight: 500 }}>
-                {limitUsed.toLocaleString()} / {limitNum.toLocaleString()} {limitType === "words" ? t.words.toLowerCase() : t.characters.toLowerCase()} {t.limitUsed}
-                {limitOver ? (
-                  <span style={{ color: "#f7baba", display: "block", marginTop: "4px" }}>
-                    {t.limitExceeded} {limitExceeded.toLocaleString()} {limitType === "words" ? t.words.toLowerCase() : t.characters.toLowerCase()}.
-                  </span>
-                ) : (
-                  <span style={{ color: "#d3d8df", display: "block", marginTop: "4px" }}>
-                    {t.limitRemaining} {limitRemaining.toLocaleString()} {limitType === "words" ? t.words.toLowerCase() : t.characters.toLowerCase()}.
-                  </span>
-                )}
-              </div>
+                transition: "width 0.2s",
+              }} />
             </div>
-          )}
-        </div>
+            <div style={{ fontSize: "14px", color: limitOver ? "#f6bcbc" : "var(--text-primary)", fontWeight: 500 }}>
+              {limitUsed.toLocaleString()} / {limitNum.toLocaleString()} {limitType === "words" ? t.words.toLowerCase() : t.characters.toLowerCase()} {t.limitUsed}
+              {limitOver ? (
+                <span style={{ color: "#f7baba", display: "block", marginTop: "4px" }}>
+                  {t.limitExceeded} {limitExceeded.toLocaleString()} {limitType === "words" ? t.words.toLowerCase() : t.characters.toLowerCase()}.
+                </span>
+              ) : (
+                <span style={{ color: "#d3d8df", display: "block", marginTop: "4px" }}>
+                  {t.limitRemaining} {limitRemaining.toLocaleString()} {limitType === "words" ? t.words.toLowerCase() : t.characters.toLowerCase()}.
+                </span>
+              )}
+            </div>
+          </div>
+        )}
 
         {/* Most repeated words */}
         <div style={{
@@ -535,19 +564,6 @@ export default function WordCounter({ lang }: Props) {
               </table>
             </div>
           )}
-        </div>
-
-        {/* Privacy notice */}
-        <div style={{
-          padding: "12px 16px",
-          borderRadius: "8px",
-          backgroundColor: "var(--surface)",
-          border: "1px solid var(--border)",
-          fontSize: "13px",
-          color: "var(--text-secondary)",
-          lineHeight: "1.5",
-        }}>
-          {t.privacy}
         </div>
       </div>
     </div>

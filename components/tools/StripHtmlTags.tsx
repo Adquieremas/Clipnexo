@@ -18,6 +18,7 @@ const COPY = {
     copied: "Copiado",
     emptyTitle: "Tu texto plano aparecerá aquí",
     emptyText: "Pega HTML copiado de una página web para quitar todas las etiquetas y quedarte solo con el texto.",
+    previewLabel: "Vista previa",
   },
   en: {
     inputLabel: "Input HTML",
@@ -28,6 +29,7 @@ const COPY = {
     copied: "Copied",
     emptyTitle: "Your plain text will appear here",
     emptyText: "Paste HTML copied from a web page to strip every tag and keep only the text.",
+    previewLabel: "Preview",
   },
   pt: {
     inputLabel: "HTML de entrada",
@@ -38,6 +40,7 @@ const COPY = {
     copied: "Copiado",
     emptyTitle: "Seu texto simples aparecerá aqui",
     emptyText: "Cole HTML copiado de uma página da web para remover todas as tags e manter apenas o texto.",
+    previewLabel: "Visualização",
   },
 } as const;
 
@@ -71,48 +74,55 @@ export default function StripHtmlTags({ lang }: Props) {
   const output = useMemo(() => (input.trim() ? stripHtml(input, collapseBlank) : ""), [input, collapseBlank]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-          <span>{t.inputLabel}</span>
-          <textarea
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder={t.inputPlaceholder}
-            className="w-full h-48 p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none resize-none"
-          />
-        </label>
-        <label className="tool-field tool-checkbox-field">
-          <input type="checkbox" checked={collapseBlank} onChange={(e) => setCollapseBlank(e.target.checked)} />
-          <span>{t.collapseBlankLines}</span>
-        </label>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-grid">
+          <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+            <span>{t.inputLabel}</span>
+            <textarea
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder={t.inputPlaceholder}
+              className="w-full h-48 p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none resize-none"
+            />
+          </label>
+          <label className="tool-field tool-checkbox-field">
+            <input type="checkbox" checked={collapseBlank} onChange={(e) => setCollapseBlank(e.target.checked)} />
+            <span>{t.collapseBlankLines}</span>
+          </label>
+        </div>
       </div>
 
-      {input.trim() ? (
-        <div className="tool-combined-results">
-          <section style={{ gridColumn: "1 / -1" }}>
-            <div className="flex justify-between items-center mb-2">
-              <h3 className="m-0 text-base font-bold text-gray-800">{t.resultLabel}</h3>
-              <CopyButton text={output} label={t.copy} copiedLabel={t.copied} />
-            </div>
-            <div
-              style={{
-                padding: "16px",
-                borderRadius: "12px",
-                background: "var(--surface)",
-                border: "1px solid var(--border)",
-              }}
-            >
-              <p style={{ margin: 0, fontSize: "15px", whiteSpace: "pre-wrap" }}>{output}</p>
-            </div>
-          </section>
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.emptyTitle}</strong>
-          <p>{t.emptyText}</p>
-        </div>
-      )}
+        {input.trim() ? (
+          <div className="tool-combined-results">
+            <section style={{ gridColumn: "1 / -1" }}>
+              <div className="flex justify-between items-center mb-2">
+                <h3 className="m-0 text-base font-bold text-gray-800">{t.resultLabel}</h3>
+                <CopyButton text={output} label={t.copy} copiedLabel={t.copied} />
+              </div>
+              <div
+                style={{
+                  padding: "16px",
+                  borderRadius: "12px",
+                  background: "var(--surface)",
+                  border: "1px solid var(--border)",
+                }}
+              >
+                <p style={{ margin: 0, fontSize: "15px", whiteSpace: "pre-wrap" }}>{output}</p>
+              </div>
+            </section>
+          </div>
+        ) : (
+          <div className="tool-empty">
+            <strong>{t.emptyTitle}</strong>
+            <p>{t.emptyText}</p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
