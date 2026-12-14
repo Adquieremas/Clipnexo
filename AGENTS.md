@@ -36,9 +36,6 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - TypeScript target changed from `ES2017` to `ES2022` for modern polyfills.
 - Nav mega-menu column titles clickable links to cluster pages.
 - Performance diagnostics documented.
-- Herramientas index page (`app/[lang]/herramientas/page.tsx`) cards redesigned to match adquieretech.com reference: icon badge + category tag + title + description (reused `lead` content) + CTA, via new `.tool-card-rich-*` CSS.
-- Form + live preview split layout (`.tool-card-split` / `.tool-form-col` / `.tool-preview-col`) rolled out to all tool pages, matching adquieretech.com/herramientas/crear-cv/'s organization: inputs on the left, live-updating results on the right under a "Vista previa"/"Preview"/"Visualização" label. Applied to the 7 document generators (with a white `.tool-preview-paper` document mockup) and ~139 other tool components (reusing each tool's existing dark-themed result markup, just relocated). 6 tools left unconverted because they have no clean form/output split: `PercentageCalculator`, `ScientificCalculator`, `Stopwatch`, `ImageCompressor`, `ExifRemover`, `PdfToTextClient`.
-- Related-tools links (`getMoreToolsLinks` in `lib/tools-content.ts`) made cluster-aware via new `getRelatedToolKeys()` in `lib/cluster-content.ts` — first pass of "Next Steps #1" interlinking.
 
 ### In Progress
 - (none)
@@ -56,10 +53,9 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - Logo recortado para eliminar márgenes transparentes excesivos; served lossy quality 70.
 
 ## Next Steps
-1. Interlinking second pass: related-tools links are now cluster-aware (see Done), but cluster pages themselves and blog posts could still cross-link more deliberately.
+1. Implement interlinking from individual tool pages to cluster pages and related tools (second pass).
 2. Enable Markdown for Agents on Cloudflare dashboard for automatic HTML→markdown conversion on all pages.
 3. Monitor scan results on isitagentready.com for remaining failures.
-4. Consider whether the 6 skipped tools (PercentageCalculator, ScientificCalculator, Stopwatch, ImageCompressor, ExifRemover, PdfToTextClient) need a bespoke layout treatment, or are fine staying single-column.
 
 ## Critical Context
 - `lib/routes.ts`: `RouteKey` union type includes cluster keys and student tool keys; `localizedRoutes` maps them to ES/EN/PT paths; `indexableRouteKeys` includes cluster keys and student tool keys for sitemap.
@@ -71,8 +67,6 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - `.logo-img` CSS: `height: 38px` desktop, `height: 32px` mobile; `object-fit: contain; width: auto;`.
 
 ## Relevant Files
-- `app/globals.css`: `.tool-card-split`/`.tool-form-col`/`.tool-form-group`/`.tool-preview-col`/`.tool-preview-label`/`.tool-preview-paper` — the form+live-preview split layout used across all tool pages; `.tool-card-rich-*` — herramientas index card redesign.
-- `lib/cluster-content.ts`: `getRelatedToolKeys()` for cluster-aware related-tools links.
 - `public/clipnexo-logo.webp`: Logo image (332×80, 12.8 KB, cropped + compressed).
 - `components/Navbar.tsx`: Logo Image with width/height props; mega-menu column title links.
 - `components/Footer.tsx`: Footer logo Image replacing text brand name.
