@@ -3606,4 +3606,68 @@ input::placeholder, textarea::placeholder {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+.tool-card-link:hover .tool-icon-badge {
+  transform: scale(1.06);
+}
+
+/* ===== Rich tool cards (herramientas index, vertical layout) ===== */
+.tool-card-rich {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 22px 22px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.tool-card-rich:hover {
+  border-color: var(--text-tertiary);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.55);
+}
+
+.tool-card-rich:hover .tool-icon-badge {
+  transform: scale(1.06);
+}
+
+.tool-card-rich-title {
+  font-weight: 650;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.tool-card-rich-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-top: auto;
+}
+
+.tool-card-rich-cta svg {
+  transition: transform 0.2s ease;
+}
+
+.tool-card-rich:hover .tool-card-rich-cta {
+  color: var(--accent-text);
+}
+
+.tool-card-rich:hover .tool-card-rich-cta svg {
+  transform: translateX(3px);
+}
+
+.tool-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px;
 }

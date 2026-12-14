@@ -18,6 +18,7 @@ const pageContent = {
     h1: "Herramientas gratuitas para creadores",
     lead: "Explora herramientas online para crear textos, generar hashtags, preparar captions y optimizar contenido para redes sociales.",
     popularTitle: "Herramientas populares",
+    openTool: "Abrir herramienta",
     clusters: {
       tiktok: "Herramientas para TikTok",
       youtube: "Herramientas para YouTube",
@@ -202,6 +203,7 @@ const pageContent = {
     h1: "Free tools for creators",
     lead: "Explore online tools to create texts, generate hashtags, prepare captions and optimize social media content.",
     popularTitle: "Popular tools",
+    openTool: "Open tool",
     clusters: {
       tiktok: "TikTok Tools",
       youtube: "YouTube Tools",
@@ -386,6 +388,7 @@ const pageContent = {
     h1: "Ferramentas gratuitas para criadores",
     lead: "Explore ferramentas online para criar textos, gerar hashtags, preparar legendas e otimizar conteúdo para redes sociais.",
     popularTitle: "Ferramentas populares",
+    openTool: "Abrir ferramenta",
     clusters: {
       tiktok: "Ferramentas para TikTok",
       youtube: "Ferramentas para YouTube",
@@ -830,34 +833,19 @@ export default async function ToolsPage({ params }: PageProps) {
         >
           {t.popularTitle}
         </h2>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
-            gap: "20px",
-          }}
-        >
+        <div className="tool-card-grid">
           {popularTools.map((item) => {
             const meta = TOOL_ICON_MAP[item.key as RouteKey];
             return (
-              <Link
-                key={item.key}
-                href={getLocalizedRoute(item.key, currentLang)}
-                style={{
-                  padding: "16px 20px",
-                  backgroundColor: "var(--surface)",
-                  borderRadius: "12px",
-                  textDecoration: "none",
-                  color: "var(--text-primary)",
-                  fontWeight: 600,
-                  fontSize: "17px",
-                  transition: "transform 0.2s, box-shadow 0.2s, border-color 0.2s",
-                  border: "1px solid var(--border)",
-                }}
-                className="tool-card-link"
-              >
-                {meta && <ToolIconBadge icon={meta.icon} color={meta.color} />}
-                {item.name}
+              <Link key={item.key} href={getLocalizedRoute(item.key, currentLang)} className="tool-card-rich">
+                {meta && <ToolIconBadge icon={meta.icon} color={meta.color} size={48} />}
+                <span className="tool-card-rich-title">{item.name}</span>
+                <span className="tool-card-rich-cta">
+                  {t.openTool}
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
               </Link>
             );
           })}
@@ -878,32 +866,19 @@ export default async function ToolsPage({ params }: PageProps) {
             >
               {cluster.title}
             </h2>
-            <div style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
-              gap: "20px"
-            }}>
+            <div className="tool-card-grid">
               {cluster.items.map((item) => {
                 const meta = TOOL_ICON_MAP[item.key as RouteKey];
                 return (
-                  <Link
-                    key={item.key}
-                    href={getLocalizedRoute(item.key, currentLang)}
-                    style={{
-                      padding: "16px 20px",
-                      backgroundColor: "var(--surface)",
-                      borderRadius: "12px",
-                      textDecoration: "none",
-                      color: "var(--text-primary)",
-                      fontWeight: 600,
-                      fontSize: "17px",
-                      transition: "transform 0.2s, box-shadow 0.2s, border-color 0.2s",
-                      border: "1px solid var(--border)",
-                    }}
-                    className="tool-card-link"
-                  >
-                    {meta && <ToolIconBadge icon={meta.icon} color={meta.color} />}
-                    {item.name}
+                  <Link key={item.key} href={getLocalizedRoute(item.key, currentLang)} className="tool-card-rich">
+                    {meta && <ToolIconBadge icon={meta.icon} color={meta.color} size={48} />}
+                    <span className="tool-card-rich-title">{item.name}</span>
+                    <span className="tool-card-rich-cta">
+                      {t.openTool}
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    </span>
                   </Link>
                 );
               })}
@@ -1022,16 +997,6 @@ export default async function ToolsPage({ params }: PageProps) {
           }),
         }}
       />
-
-      <style dangerouslySetInnerHTML={{
-        __html: `
-          .tool-card-link:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-            border-color: var(--accent);
-          }
-        `
-      }} />
     </main>
   );
 }
