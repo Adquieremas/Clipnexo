@@ -38,6 +38,8 @@ const COPY = {
     invalid: "Agrega al menos un producto o servicio con cantidad y precio válidos.",
     printHint: "Se abrirá una vista de impresión: elige \"Guardar como PDF\" en el diálogo de impresión.",
     privacy: "La cotización se genera en tu navegador. No se envía información a servidores.",
+    previewLabel: "Vista previa",
+    detailsTitle: "Detalles",
   },
   en: {
     fromTitle: "Your details",
@@ -67,6 +69,8 @@ const COPY = {
     invalid: "Add at least one product or service with a valid quantity and price.",
     printHint: "A print view will open: choose \"Save as PDF\" in the print dialog.",
     privacy: "The quote is generated in your browser. No information is sent to servers.",
+    previewLabel: "Preview",
+    detailsTitle: "Details",
   },
   pt: {
     fromTitle: "Seus dados",
@@ -96,6 +100,8 @@ const COPY = {
     invalid: "Adicione ao menos um produto ou serviço com quantidade e preço válidos.",
     printHint: "Uma visualização de impressão será aberta: escolha \"Salvar como PDF\" no diálogo de impressão.",
     privacy: "O orçamento é gerado no seu navegador. Nenhuma informação é enviada a servidores.",
+    previewLabel: "Visualização",
+    detailsTitle: "Detalhes",
   },
 } as const;
 
@@ -152,6 +158,20 @@ export default function PriceQuoteGenerator({ lang }: Props) {
     const total = taxable + taxAmount;
 
     return { validItems, subtotal, discountAmount, taxAmount, total };
+  }, [items, taxRate, discount]);
+
+  const preview = useMemo(() => {
+    const rows = items.map((it) => ({
+      description: it.description,
+      qtyNum: Number(it.qty) || 0,
+      priceNum: Number(it.price) || 0,
+    }));
+    const subtotal = rows.reduce((sum, it) => sum + it.qtyNum * it.priceNum, 0);
+    const discountAmount = subtotal * (Math.max(0, Number(discount) || 0) / 100);
+    const taxable = subtotal - discountAmount;
+    const taxAmount = taxable * (Math.max(0, Number(taxRate) || 0) / 100);
+    const total = taxable + taxAmount;
+    return { rows, subtotal, discountAmount, taxAmount, total };
   }, [items, taxRate, discount]);
 
   const handleGeneratePdf = useCallback(() => {
@@ -230,111 +250,162 @@ export default function PriceQuoteGenerator({ lang }: Props) {
   }, [totals, lang, t, quoteNumber, quoteDate, validUntil, fromName, fromDetails, toName, toDetails, notes]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field">
-          <span>{t.fromName}</span>
-          <input type="text" value={fromName} onChange={(e) => setFromName(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.fromDetails}</span>
-          <input type="text" value={fromDetails} onChange={(e) => setFromDetails(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.toName}</span>
-          <input type="text" value={toName} onChange={(e) => setToName(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.toDetails}</span>
-          <input type="text" value={toDetails} onChange={(e) => setToDetails(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.quoteNumber}</span>
-          <input type="text" value={quoteNumber} onChange={(e) => setQuoteNumber(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.quoteDate}</span>
-          <input type="date" value={quoteDate} onChange={(e) => setQuoteDate(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.validUntil}</span>
-          <input type="date" value={validUntil} onChange={(e) => setValidUntil(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.taxRate}</span>
-          <input type="number" value={taxRate} onChange={(e) => setTaxRate(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.discount}</span>
-          <input type="number" value={discount} onChange={(e) => setDiscount(e.target.value)} />
-        </label>
-      </div>
-
-      <div style={{ marginTop: "20px" }}>
-        <h3 style={{ fontSize: "14px", margin: "0 0 10px" }}>{t.itemsTitle}</h3>
-        <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-          {items.map((item, idx) => (
-            <div key={idx} style={{ display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" }}>
-              <input
-                type="text"
-                value={item.description}
-                onChange={(e) => updateItem(idx, "description", e.target.value)}
-                placeholder={t.description}
-                style={{ flex: "2 1 200px", minHeight: "40px", padding: "8px 10px", borderRadius: "8px", border: "1px solid var(--border)" }}
-              />
-              <input
-                type="number"
-                value={item.qty}
-                onChange={(e) => updateItem(idx, "qty", e.target.value)}
-                placeholder={t.qty}
-                style={{ flex: "0 1 80px", minHeight: "40px", padding: "8px 10px", borderRadius: "8px", border: "1px solid var(--border)" }}
-              />
-              <input
-                type="number"
-                value={item.price}
-                onChange={(e) => updateItem(idx, "price", e.target.value)}
-                placeholder={t.price}
-                style={{ flex: "0 1 100px", minHeight: "40px", padding: "8px 10px", borderRadius: "8px", border: "1px solid var(--border)" }}
-              />
-              <button type="button" className="tool-button-secondary" onClick={() => removeItem(idx)}>
-                {t.removeItem}
-              </button>
-            </div>
-          ))}
-        </div>
-        <button type="button" className="tool-button-secondary" onClick={addItem} style={{ marginTop: "10px" }}>
-          {t.addItem}
-        </button>
-      </div>
-
-      <label className="tool-field" style={{ marginTop: "16px" }}>
-        <span>{t.notes}</span>
-        <textarea value={notes} onChange={(e) => setNotes(e.target.value)} style={{ minHeight: "80px" }} />
-      </label>
-
-      {totals ? (
-        <div className="tool-combined-results">
-          <section>
-            <p style={{ margin: 0 }}><strong>{t.subtotal}:</strong> {fmt(totals.subtotal)}</p>
-            {totals.discountAmount > 0 && <p style={{ margin: "4px 0 0" }}><strong>{t.discountLabel}:</strong> -{fmt(totals.discountAmount)}</p>}
-            {totals.taxAmount > 0 && <p style={{ margin: "4px 0 0" }}><strong>{t.taxLabel}:</strong> {fmt(totals.taxAmount)}</p>}
-            <p style={{ margin: "4px 0 0", fontSize: "18px", fontWeight: 700 }}><strong>{t.total}:</strong> {fmt(totals.total)}</p>
-          </section>
-          <div className="tool-actions" style={{ marginTop: "12px" }}>
-            <button type="button" onClick={handleGeneratePdf} className="tool-button-secondary">
-              {t.generatePdf}
-            </button>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-form-group">
+          <h3 className="tool-form-group-title">{t.detailsTitle}</h3>
+          <div className="tool-grid">
+            <label className="tool-field">
+              <span>{t.fromName}</span>
+              <input type="text" value={fromName} onChange={(e) => setFromName(e.target.value)} />
+            </label>
+            <label className="tool-field">
+              <span>{t.fromDetails}</span>
+              <input type="text" value={fromDetails} onChange={(e) => setFromDetails(e.target.value)} />
+            </label>
+            <label className="tool-field">
+              <span>{t.toName}</span>
+              <input type="text" value={toName} onChange={(e) => setToName(e.target.value)} />
+            </label>
+            <label className="tool-field">
+              <span>{t.toDetails}</span>
+              <input type="text" value={toDetails} onChange={(e) => setToDetails(e.target.value)} />
+            </label>
+            <label className="tool-field">
+              <span>{t.quoteNumber}</span>
+              <input type="text" value={quoteNumber} onChange={(e) => setQuoteNumber(e.target.value)} />
+            </label>
+            <label className="tool-field">
+              <span>{t.quoteDate}</span>
+              <input type="date" value={quoteDate} onChange={(e) => setQuoteDate(e.target.value)} />
+            </label>
+            <label className="tool-field">
+              <span>{t.validUntil}</span>
+              <input type="date" value={validUntil} onChange={(e) => setValidUntil(e.target.value)} />
+            </label>
+            <label className="tool-field">
+              <span>{t.taxRate}</span>
+              <input type="number" value={taxRate} onChange={(e) => setTaxRate(e.target.value)} />
+            </label>
+            <label className="tool-field">
+              <span>{t.discount}</span>
+              <input type="number" value={discount} onChange={(e) => setDiscount(e.target.value)} />
+            </label>
           </div>
-          <p style={{ marginTop: "10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.printHint}</p>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
-        </div>
-      )}
 
-      <div style={{ marginTop: "16px", padding: "12px 16px", borderRadius: "8px", backgroundColor: "var(--surface)", border: "1px solid var(--border)", fontSize: "13px", color: "var(--text-secondary)" }}>
-        {t.privacy}
+        <div className="tool-form-group">
+          <h3 className="tool-form-group-title">{t.itemsTitle}</h3>
+          <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+            {items.map((item, idx) => (
+              <div key={idx} style={{ display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" }}>
+                <input
+                  type="text"
+                  value={item.description}
+                  onChange={(e) => updateItem(idx, "description", e.target.value)}
+                  placeholder={t.description}
+                  style={{ flex: "2 1 200px", minHeight: "40px", padding: "8px 10px", borderRadius: "8px", border: "1px solid var(--border)" }}
+                />
+                <input
+                  type="number"
+                  value={item.qty}
+                  onChange={(e) => updateItem(idx, "qty", e.target.value)}
+                  placeholder={t.qty}
+                  style={{ flex: "0 1 80px", minHeight: "40px", padding: "8px 10px", borderRadius: "8px", border: "1px solid var(--border)" }}
+                />
+                <input
+                  type="number"
+                  value={item.price}
+                  onChange={(e) => updateItem(idx, "price", e.target.value)}
+                  placeholder={t.price}
+                  style={{ flex: "0 1 100px", minHeight: "40px", padding: "8px 10px", borderRadius: "8px", border: "1px solid var(--border)" }}
+                />
+                <button type="button" className="tool-button-secondary" onClick={() => removeItem(idx)}>
+                  {t.removeItem}
+                </button>
+              </div>
+            ))}
+          </div>
+          <button type="button" className="tool-button-secondary" onClick={addItem} style={{ marginTop: "10px" }}>
+            {t.addItem}
+          </button>
+        </div>
+
+        <label className="tool-field">
+          <span>{t.notes}</span>
+          <textarea value={notes} onChange={(e) => setNotes(e.target.value)} style={{ minHeight: "80px" }} />
+        </label>
+
+        {!totals && (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        )}
+
+        <div style={{ padding: "12px 16px", borderRadius: "8px", backgroundColor: "var(--surface)", border: "1px solid var(--border)", fontSize: "13px", color: "var(--text-secondary)" }}>
+          {t.privacy}
+        </div>
+      </div>
+
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
+        <div className="tool-preview-paper">
+          <h4>{t.docTitle}</h4>
+          <div className="tpp-muted">
+            {quoteNumber}
+            {quoteDate ? ` · ${quoteDate}` : ""}
+          </div>
+          {validUntil && (
+            <div style={{ display: "inline-block", marginTop: "8px", padding: "4px 10px", borderRadius: "999px", background: "#fff3cd", color: "#7a5b00", fontSize: "12px", fontWeight: 600 }}>
+              {t.validUntil}: {validUntil}
+            </div>
+          )}
+          <div className="tpp-row">
+            <div className="tpp-col">
+              <h5>{t.fromTitle}</h5>
+              <div>{fromName || t.fromName}</div>
+              <div className="tpp-muted">{fromDetails}</div>
+            </div>
+            <div className="tpp-col">
+              <h5>{t.toTitle}</h5>
+              <div>{toName || t.toName}</div>
+              <div className="tpp-muted">{toDetails}</div>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>{t.description}</th>
+                <th style={{ textAlign: "center" }}>{t.qty}</th>
+                <th style={{ textAlign: "right" }}>{t.price}</th>
+                <th style={{ textAlign: "right" }}>{t.total}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {preview.rows.map((it, idx) => (
+                <tr key={idx}>
+                  <td>{it.description || "—"}</td>
+                  <td style={{ textAlign: "center" }}>{it.qtyNum}</td>
+                  <td style={{ textAlign: "right" }}>{fmt(it.priceNum)}</td>
+                  <td style={{ textAlign: "right" }}>{fmt(it.qtyNum * it.priceNum)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="tpp-totals">
+            <div><span>{t.subtotal}</span><span>{fmt(preview.subtotal)}</span></div>
+            {preview.discountAmount > 0 && <div><span>{t.discountLabel}</span><span>-{fmt(preview.discountAmount)}</span></div>}
+            {preview.taxAmount > 0 && <div><span>{t.taxLabel}</span><span>{fmt(preview.taxAmount)}</span></div>}
+            <div className="tpp-total"><span>{t.total}</span><span>{fmt(preview.total)}</span></div>
+          </div>
+          {notes.trim() && <div className="tpp-notes">{notes}</div>}
+        </div>
+        <button type="button" onClick={handleGeneratePdf} className="tool-button" disabled={!totals} style={{ width: "100%" }}>
+          {t.generatePdf}
+        </button>
+        <p style={{ margin: 0, fontSize: "12px", color: "var(--text-secondary)" }}>{t.printHint}</p>
       </div>
     </div>
   );

@@ -31,6 +31,8 @@ const COPY = {
     printHint: "Se abrirá una vista de impresión: elige \"Guardar como PDF\" en el diálogo de impresión.",
     privacy: "El recibo se genera en tu navegador. No se envía información a servidores.",
     methodPlaceholder: "Efectivo, transferencia, tarjeta...",
+    previewLabel: "Vista previa",
+    detailsTitle: "Detalles",
   },
   en: {
     fromTitle: "Your details",
@@ -53,6 +55,8 @@ const COPY = {
     printHint: "A print view will open: choose \"Save as PDF\" in the print dialog.",
     privacy: "The receipt is generated in your browser. No information is sent to servers.",
     methodPlaceholder: "Cash, bank transfer, card...",
+    previewLabel: "Preview",
+    detailsTitle: "Details",
   },
   pt: {
     fromTitle: "Seus dados",
@@ -75,6 +79,8 @@ const COPY = {
     printHint: "Uma visualização de impressão será aberta: escolha \"Salvar como PDF\" no diálogo de impressão.",
     privacy: "O recibo é gerado no seu navegador. Nenhuma informação é enviada a servidores.",
     methodPlaceholder: "Dinheiro, transferência, cartão...",
+    previewLabel: "Visualização",
+    detailsTitle: "Detalhes",
   },
 } as const;
 
@@ -119,6 +125,12 @@ export default function ReceiptGenerator({ lang }: Props) {
     if (validItems.length === 0) return null;
     const total = validItems.reduce((sum, it) => sum + it.amountNum, 0);
     return { validItems, total };
+  }, [items]);
+
+  const preview = useMemo(() => {
+    const rows = items.map((it) => ({ description: it.description, amountNum: Number(it.amount) || 0 }));
+    const total = rows.reduce((sum, it) => sum + it.amountNum, 0);
+    return { rows, total };
   }, [items]);
 
   const handleGeneratePdf = useCallback(() => {
@@ -188,85 +200,126 @@ export default function ReceiptGenerator({ lang }: Props) {
   }, [totals, lang, t, receiptNumber, receiptDate, paymentMethod, fromName, toName, notes]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field">
-          <span>{t.fromName}</span>
-          <input type="text" value={fromName} onChange={(e) => setFromName(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.toName}</span>
-          <input type="text" value={toName} onChange={(e) => setToName(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.receiptNumber}</span>
-          <input type="text" value={receiptNumber} onChange={(e) => setReceiptNumber(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.receiptDate}</span>
-          <input type="date" value={receiptDate} onChange={(e) => setReceiptDate(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.paymentMethod}</span>
-          <input type="text" value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)} placeholder={t.methodPlaceholder} />
-        </label>
-      </div>
-
-      <div style={{ marginTop: "20px" }}>
-        <h3 style={{ fontSize: "14px", margin: "0 0 10px" }}>{t.itemsTitle}</h3>
-        <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-          {items.map((item, idx) => (
-            <div key={idx} style={{ display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" }}>
-              <input
-                type="text"
-                value={item.description}
-                onChange={(e) => updateItem(idx, "description", e.target.value)}
-                placeholder={t.description}
-                style={{ flex: "2 1 200px", minHeight: "40px", padding: "8px 10px", borderRadius: "8px", border: "1px solid var(--border)" }}
-              />
-              <input
-                type="number"
-                value={item.amount}
-                onChange={(e) => updateItem(idx, "amount", e.target.value)}
-                placeholder={t.amount}
-                style={{ flex: "0 1 120px", minHeight: "40px", padding: "8px 10px", borderRadius: "8px", border: "1px solid var(--border)" }}
-              />
-              <button type="button" className="tool-button-secondary" onClick={() => removeItem(idx)}>
-                {t.removeItem}
-              </button>
-            </div>
-          ))}
-        </div>
-        <button type="button" className="tool-button-secondary" onClick={addItem} style={{ marginTop: "10px" }}>
-          {t.addItem}
-        </button>
-      </div>
-
-      <label className="tool-field" style={{ marginTop: "16px" }}>
-        <span>{t.notes}</span>
-        <textarea value={notes} onChange={(e) => setNotes(e.target.value)} style={{ minHeight: "80px" }} />
-      </label>
-
-      {totals ? (
-        <div className="tool-combined-results">
-          <section>
-            <p style={{ margin: 0, fontSize: "18px", fontWeight: 700 }}><strong>{t.total}:</strong> {fmt(totals.total)}</p>
-          </section>
-          <div className="tool-actions" style={{ marginTop: "12px" }}>
-            <button type="button" onClick={handleGeneratePdf} className="tool-button-secondary">
-              {t.generatePdf}
-            </button>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-form-group">
+          <h3 className="tool-form-group-title">{t.detailsTitle}</h3>
+          <div className="tool-grid">
+            <label className="tool-field">
+              <span>{t.fromName}</span>
+              <input type="text" value={fromName} onChange={(e) => setFromName(e.target.value)} />
+            </label>
+            <label className="tool-field">
+              <span>{t.toName}</span>
+              <input type="text" value={toName} onChange={(e) => setToName(e.target.value)} />
+            </label>
+            <label className="tool-field">
+              <span>{t.receiptNumber}</span>
+              <input type="text" value={receiptNumber} onChange={(e) => setReceiptNumber(e.target.value)} />
+            </label>
+            <label className="tool-field">
+              <span>{t.receiptDate}</span>
+              <input type="date" value={receiptDate} onChange={(e) => setReceiptDate(e.target.value)} />
+            </label>
+            <label className="tool-field">
+              <span>{t.paymentMethod}</span>
+              <input type="text" value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)} placeholder={t.methodPlaceholder} />
+            </label>
           </div>
-          <p style={{ marginTop: "10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.printHint}</p>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
-        </div>
-      )}
 
-      <div style={{ marginTop: "16px", padding: "12px 16px", borderRadius: "8px", backgroundColor: "var(--surface)", border: "1px solid var(--border)", fontSize: "13px", color: "var(--text-secondary)" }}>
-        {t.privacy}
+        <div className="tool-form-group">
+          <h3 className="tool-form-group-title">{t.itemsTitle}</h3>
+          <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+            {items.map((item, idx) => (
+              <div key={idx} style={{ display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" }}>
+                <input
+                  type="text"
+                  value={item.description}
+                  onChange={(e) => updateItem(idx, "description", e.target.value)}
+                  placeholder={t.description}
+                  style={{ flex: "2 1 200px", minHeight: "40px", padding: "8px 10px", borderRadius: "8px", border: "1px solid var(--border)" }}
+                />
+                <input
+                  type="number"
+                  value={item.amount}
+                  onChange={(e) => updateItem(idx, "amount", e.target.value)}
+                  placeholder={t.amount}
+                  style={{ flex: "0 1 120px", minHeight: "40px", padding: "8px 10px", borderRadius: "8px", border: "1px solid var(--border)" }}
+                />
+                <button type="button" className="tool-button-secondary" onClick={() => removeItem(idx)}>
+                  {t.removeItem}
+                </button>
+              </div>
+            ))}
+          </div>
+          <button type="button" className="tool-button-secondary" onClick={addItem} style={{ marginTop: "10px" }}>
+            {t.addItem}
+          </button>
+        </div>
+
+        <label className="tool-field">
+          <span>{t.notes}</span>
+          <textarea value={notes} onChange={(e) => setNotes(e.target.value)} style={{ minHeight: "80px" }} />
+        </label>
+
+        {!totals && (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        )}
+
+        <div style={{ padding: "12px 16px", borderRadius: "8px", backgroundColor: "var(--surface)", border: "1px solid var(--border)", fontSize: "13px", color: "var(--text-secondary)" }}>
+          {t.privacy}
+        </div>
+      </div>
+
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
+        <div className="tool-preview-paper">
+          <h4>{t.docTitle}</h4>
+          <div className="tpp-muted">
+            {receiptNumber}
+            {receiptDate ? ` · ${receiptDate}` : ""}
+            {paymentMethod ? ` · ${paymentMethod}` : ""}
+          </div>
+          <div className="tpp-row">
+            <div className="tpp-col">
+              <h5>{t.fromTitle}</h5>
+              <div>{fromName || t.fromName}</div>
+            </div>
+            <div className="tpp-col">
+              <h5>{t.toTitle}</h5>
+              <div>{toName || t.toName}</div>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>{t.description}</th>
+                <th style={{ textAlign: "right" }}>{t.amount}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {preview.rows.map((it, idx) => (
+                <tr key={idx}>
+                  <td>{it.description || "—"}</td>
+                  <td style={{ textAlign: "right" }}>{fmt(it.amountNum)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="tpp-totals">
+            <div className="tpp-total"><span>{t.total}</span><span>{fmt(preview.total)}</span></div>
+          </div>
+          {notes.trim() && <div className="tpp-notes">{notes}</div>}
+        </div>
+        <button type="button" onClick={handleGeneratePdf} className="tool-button" disabled={!totals} style={{ width: "100%" }}>
+          {t.generatePdf}
+        </button>
+        <p style={{ margin: 0, fontSize: "12px", color: "var(--text-secondary)" }}>{t.printHint}</p>
       </div>
     </div>
   );

@@ -29,6 +29,8 @@ const COPY = {
     invalid: "Agrega al menos un gasto con descripción y monto válidos.",
     printHint: "Se abrirá una vista de impresión: elige \"Guardar como PDF\" en el diálogo de impresión.",
     privacy: "El informe se genera en tu navegador. No se envía información a servidores.",
+    previewLabel: "Vista previa",
+    detailsTitle: "Detalles",
   },
   en: {
     reportTitle: "Report title",
@@ -49,6 +51,8 @@ const COPY = {
     invalid: "Add at least one expense with a valid description and amount.",
     printHint: "A print view will open: choose \"Save as PDF\" in the print dialog.",
     privacy: "The report is generated in your browser. No information is sent to servers.",
+    previewLabel: "Preview",
+    detailsTitle: "Details",
   },
   pt: {
     reportTitle: "Título do relatório",
@@ -69,6 +73,8 @@ const COPY = {
     invalid: "Adicione ao menos uma despesa com descrição e valor válidos.",
     printHint: "Uma visualização de impressão será aberta: escolha \"Salvar como PDF\" no diálogo de impressão.",
     privacy: "O relatório é gerado no seu navegador. Nenhuma informação é enviada a servidores.",
+    previewLabel: "Visualização",
+    detailsTitle: "Detalhes",
   },
 } as const;
 
@@ -118,6 +124,17 @@ export default function ExpenseReportGenerator({ lang }: Props) {
     }
 
     return { validItems, grandTotal, byCategory: Array.from(byCategory.entries()) };
+  }, [expenses]);
+
+  const preview = useMemo(() => {
+    const rows = expenses.map((it) => ({ ...it, amountNum: Number(it.amount) || 0 }));
+    const grandTotal = rows.reduce((sum, it) => sum + it.amountNum, 0);
+    const byCategory = new Map<string, number>();
+    for (const it of rows) {
+      const key = it.category.trim() || "-";
+      byCategory.set(key, (byCategory.get(key) || 0) + it.amountNum);
+    }
+    return { rows, grandTotal, byCategory: Array.from(byCategory.entries()) };
   }, [expenses]);
 
   const handleGeneratePdf = useCallback(() => {
@@ -193,91 +210,129 @@ export default function ExpenseReportGenerator({ lang }: Props) {
   }, [totals, lang, t, reportTitle, submittedBy, period]);
 
   return (
-    <div className="tool-card">
-      <div className="tool-grid">
-        <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
-          <span>{t.reportTitle}</span>
-          <input type="text" value={reportTitle} onChange={(e) => setReportTitle(e.target.value)} placeholder={t.reportTitlePlaceholder} />
-        </label>
-        <label className="tool-field">
-          <span>{t.submittedBy}</span>
-          <input type="text" value={submittedBy} onChange={(e) => setSubmittedBy(e.target.value)} />
-        </label>
-        <label className="tool-field">
-          <span>{t.period}</span>
-          <input type="text" value={period} onChange={(e) => setPeriod(e.target.value)} />
-        </label>
-      </div>
-
-      <div style={{ marginTop: "20px" }}>
-        <h3 style={{ fontSize: "14px", margin: "0 0 10px" }}>{t.itemsTitle}</h3>
-        <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-          {expenses.map((item, idx) => (
-            <div key={idx} style={{ display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" }}>
-              <input
-                type="date"
-                value={item.date}
-                onChange={(e) => updateExpense(idx, "date", e.target.value)}
-                style={{ flex: "0 1 150px", minHeight: "40px", padding: "8px 10px", borderRadius: "8px", border: "1px solid var(--border)" }}
-              />
-              <input
-                type="text"
-                value={item.category}
-                onChange={(e) => updateExpense(idx, "category", e.target.value)}
-                placeholder={t.category}
-                style={{ flex: "1 1 120px", minHeight: "40px", padding: "8px 10px", borderRadius: "8px", border: "1px solid var(--border)" }}
-              />
-              <input
-                type="text"
-                value={item.description}
-                onChange={(e) => updateExpense(idx, "description", e.target.value)}
-                placeholder={t.description}
-                style={{ flex: "2 1 200px", minHeight: "40px", padding: "8px 10px", borderRadius: "8px", border: "1px solid var(--border)" }}
-              />
-              <input
-                type="number"
-                value={item.amount}
-                onChange={(e) => updateExpense(idx, "amount", e.target.value)}
-                placeholder={t.amount}
-                style={{ flex: "0 1 100px", minHeight: "40px", padding: "8px 10px", borderRadius: "8px", border: "1px solid var(--border)" }}
-              />
-              <button type="button" className="tool-button-secondary" onClick={() => removeExpense(idx)}>
-                {t.removeItem}
-              </button>
-            </div>
-          ))}
-        </div>
-        <button type="button" className="tool-button-secondary" onClick={addExpense} style={{ marginTop: "10px" }}>
-          {t.addItem}
-        </button>
-      </div>
-
-      {totals ? (
-        <div className="tool-combined-results">
-          <section>
-            <p style={{ margin: "0 0 6px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.byCategoryTitle}</p>
-            {totals.byCategory.map(([category, amount]) => (
-              <p key={category} style={{ margin: "2px 0" }}>
-                <strong>{category}:</strong> {fmt(amount)}
-              </p>
-            ))}
-            <p style={{ margin: "8px 0 0", fontSize: "18px", fontWeight: 700 }}><strong>{t.total}:</strong> {fmt(totals.grandTotal)}</p>
-          </section>
-          <div className="tool-actions" style={{ marginTop: "12px" }}>
-            <button type="button" onClick={handleGeneratePdf} className="tool-button-secondary">
-              {t.generatePdf}
-            </button>
+    <div className="tool-card tool-card-split">
+      <div className="tool-form-col">
+        <div className="tool-form-group">
+          <h3 className="tool-form-group-title">{t.detailsTitle}</h3>
+          <div className="tool-grid">
+            <label className="tool-field" style={{ gridColumn: "1 / -1" }}>
+              <span>{t.reportTitle}</span>
+              <input type="text" value={reportTitle} onChange={(e) => setReportTitle(e.target.value)} placeholder={t.reportTitlePlaceholder} />
+            </label>
+            <label className="tool-field">
+              <span>{t.submittedBy}</span>
+              <input type="text" value={submittedBy} onChange={(e) => setSubmittedBy(e.target.value)} />
+            </label>
+            <label className="tool-field">
+              <span>{t.period}</span>
+              <input type="text" value={period} onChange={(e) => setPeriod(e.target.value)} />
+            </label>
           </div>
-          <p style={{ marginTop: "10px", fontSize: "13px", color: "var(--text-secondary)" }}>{t.printHint}</p>
         </div>
-      ) : (
-        <div className="tool-empty">
-          <strong>{t.invalid}</strong>
-        </div>
-      )}
 
-      <div style={{ marginTop: "16px", padding: "12px 16px", borderRadius: "8px", backgroundColor: "var(--surface)", border: "1px solid var(--border)", fontSize: "13px", color: "var(--text-secondary)" }}>
-        {t.privacy}
+        <div className="tool-form-group">
+          <h3 className="tool-form-group-title">{t.itemsTitle}</h3>
+          <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+            {expenses.map((item, idx) => (
+              <div key={idx} style={{ display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" }}>
+                <input
+                  type="date"
+                  value={item.date}
+                  onChange={(e) => updateExpense(idx, "date", e.target.value)}
+                  style={{ flex: "0 1 150px", minHeight: "40px", padding: "8px 10px", borderRadius: "8px", border: "1px solid var(--border)" }}
+                />
+                <input
+                  type="text"
+                  value={item.category}
+                  onChange={(e) => updateExpense(idx, "category", e.target.value)}
+                  placeholder={t.category}
+                  style={{ flex: "1 1 120px", minHeight: "40px", padding: "8px 10px", borderRadius: "8px", border: "1px solid var(--border)" }}
+                />
+                <input
+                  type="text"
+                  value={item.description}
+                  onChange={(e) => updateExpense(idx, "description", e.target.value)}
+                  placeholder={t.description}
+                  style={{ flex: "2 1 200px", minHeight: "40px", padding: "8px 10px", borderRadius: "8px", border: "1px solid var(--border)" }}
+                />
+                <input
+                  type="number"
+                  value={item.amount}
+                  onChange={(e) => updateExpense(idx, "amount", e.target.value)}
+                  placeholder={t.amount}
+                  style={{ flex: "0 1 100px", minHeight: "40px", padding: "8px 10px", borderRadius: "8px", border: "1px solid var(--border)" }}
+                />
+                <button type="button" className="tool-button-secondary" onClick={() => removeExpense(idx)}>
+                  {t.removeItem}
+                </button>
+              </div>
+            ))}
+          </div>
+          <button type="button" className="tool-button-secondary" onClick={addExpense} style={{ marginTop: "10px" }}>
+            {t.addItem}
+          </button>
+        </div>
+
+        {!totals && (
+          <div className="tool-empty">
+            <strong>{t.invalid}</strong>
+          </div>
+        )}
+
+        <div style={{ padding: "12px 16px", borderRadius: "8px", backgroundColor: "var(--surface)", border: "1px solid var(--border)", fontSize: "13px", color: "var(--text-secondary)" }}>
+          {t.privacy}
+        </div>
+      </div>
+
+      <div className="tool-preview-col">
+        <div className="tool-preview-label">
+          <span>{t.previewLabel}</span>
+        </div>
+        <div className="tool-preview-paper">
+          <h4>{t.docTitle}</h4>
+          <div className="tpp-muted">{reportTitle}</div>
+          <div className="tpp-row">
+            <div className="tpp-col">
+              <h5>{t.submittedBy}</h5>
+              <div>{submittedBy || "—"}</div>
+            </div>
+            <div className="tpp-col">
+              <h5>{t.period}</h5>
+              <div>{period || "—"}</div>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>{t.date}</th>
+                <th>{t.category}</th>
+                <th>{t.description}</th>
+                <th style={{ textAlign: "right" }}>{t.amount}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {preview.rows.map((it, idx) => (
+                <tr key={idx}>
+                  <td>{it.date || "—"}</td>
+                  <td>{it.category || "—"}</td>
+                  <td>{it.description || "—"}</td>
+                  <td style={{ textAlign: "right" }}>{fmt(it.amountNum)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="tpp-totals">
+            <h5 style={{ marginBottom: "4px" }}>{t.byCategoryTitle}</h5>
+            {preview.byCategory.map(([category, amount]) => (
+              <div key={category}><span>{category}</span><span>{fmt(amount)}</span></div>
+            ))}
+            <div className="tpp-total"><span>{t.total}</span><span>{fmt(preview.grandTotal)}</span></div>
+          </div>
+        </div>
+        <button type="button" onClick={handleGeneratePdf} className="tool-button" disabled={!totals} style={{ width: "100%" }}>
+          {t.generatePdf}
+        </button>
+        <p style={{ margin: 0, fontSize: "12px", color: "var(--text-secondary)" }}>{t.printHint}</p>
       </div>
     </div>
   );
