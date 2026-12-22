@@ -1884,7 +1884,35 @@ input::placeholder, textarea::placeholder {
   height: 24px;
   border-radius: 50%;
   object-fit: cover;
+  object-position: center 20%;
   border: 1px solid var(--border);
+}
+
+.blog-post-author-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.blog-post-author-link:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+
+.blog-post-author-linkedin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  background: var(--surface-raised);
+}
+
+.blog-post-author-linkedin:hover {
+  color: var(--accent-text);
+  border-color: var(--accent);
 }
 
 .blog-post-cover {
@@ -1900,6 +1928,82 @@ input::placeholder, textarea::placeholder {
   height: auto;
 }
 
+.blog-share {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 8px 0 40px;
+  padding: 18px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.blog-share-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.blog-share-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.blog-share-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+}
+
+.blog-share-button:hover {
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.blog-toc {
+  margin: 0 0 32px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.blog-toc-title {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.blog-toc ol {
+  margin: 0;
+  padding: 0 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.blog-toc a {
+  color: var(--accent-text);
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.blog-toc a:hover {
+  text-decoration: underline;
+}
+
 .blog-post-body {
   display: flex;
   flex-direction: column;
@@ -1908,6 +2012,10 @@ input::placeholder, textarea::placeholder {
 
 .blog-post-section {
   margin-bottom: 24px;
+}
+
+.blog-post-section h2 {
+  scroll-margin-top: 90px;
 }
 
 .blog-post-section h2 {
