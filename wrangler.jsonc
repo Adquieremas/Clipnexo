@@ -27,7 +27,10 @@
 		}
 	},
 	"vars": {
-		"NEXT_PUBLIC_MEDIA_URL": "https://media.clipnexo.com"
+		"NEXT_PUBLIC_MEDIA_URL": "https://media.clipnexo.com",
+		// Public Turnstile site key (safe to commit). TURNSTILE_SECRET_KEY must
+		// be set with `wrangler secret put TURNSTILE_SECRET_KEY` instead.
+		"NEXT_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAG9D3_QNYYKLxfDb"
 	},
 	"assets": {
 		"directory": ".open-next/assets",
@@ -64,5 +67,14 @@
 		// Enable image optimization
 		// see https://opennext.js.org/cloudflare/howtos/image
 		"binding": "IMAGES"
-	}
+	},
+	"send_email": [
+		{
+			// Lets the contact form send mail through Cloudflare Email Routing.
+			// hola@clipnexo.com must be a verified destination address in the
+			// Email Routing dashboard for the zone.
+			"name": "SEND_EMAIL",
+			"destination_address": "hola@clipnexo.com"
+		}
+	]
 }

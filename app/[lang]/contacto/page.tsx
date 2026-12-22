@@ -1,15 +1,30 @@
 import type { Metadata } from "next";
 import { legalContent } from "@/lib/legal-content";
 import { buildSeoMetadata } from "@/lib/seo";
+import ContactForm from "@/components/ContactForm";
 
 type ContactContent = {
   metaTitle: string;
   metaDescription: string;
   title: string;
   intro: string;
-  formTitle?: string;
-  formText?: string;
-  updated: string;
+  formNameLabel: string;
+  formNamePlaceholder: string;
+  formEmailLabel: string;
+  formEmailPlaceholder: string;
+  formSubjectLabel: string;
+  formSubjectOptionCollaboration: string;
+  formSubjectOptionProposal: string;
+  formSubjectOptionSponsorship: string;
+  formSubjectOptionOther: string;
+  formMessageLabel: string;
+  formMessagePlaceholder: string;
+  formSubmitButton: string;
+  formSendingButton: string;
+  formSuccessMessage: string;
+  formErrorMessage: string;
+  formValidationError: string;
+  formTurnstileError: string;
 };
 
 type Lang = "es" | "en" | "pt";
@@ -49,54 +64,52 @@ export default async function Page({ params }: PageProps) {
   return (
     <main
       style={{
-        maxWidth: "900px",
-        margin: "40px auto",
+        maxWidth: "640px",
+        margin: "48px auto",
         padding: "20px",
         lineHeight: "1.6",
-        textAlign: "center",
       }}
     >
-      <h1
-        style={{
-          fontSize: "32px",
-          fontWeight: "bold",
-          color: "var(--text-primary)",
-        }}
-      >
-        {t.title}
-      </h1>
-
-      <p style={{ marginTop: "20px", color: "var(--text-primary)" }}>{t.intro}</p>
-
-      <p
-        style={{
-          marginTop: "10px",
-          fontWeight: "bold",
-          color: "var(--text-primary)",
-        }}
-      >
-        hola@clipnexo.com
-      </p>
-
-      <h2 style={{ marginTop: "40px", color: "var(--text-primary)" }}>{t.formTitle ?? "Formulario de contacto"}</h2>
-
-      <p style={{ marginTop: "10px", color: "var(--text-primary)" }}>
-        {t.formText ?? "Si deseas comunicarte con nosotros, puedes usar el siguiente formulario."}
-      </p>
-
-      <div style={{ marginTop: "20px" }}>
-        <iframe
-          src="https://docs.google.com/forms/d/e/1FAIpQLSf34EpOrNMOhIAu9hkyDK5TPUdOtHxYrF-HzkurDruQ9_xvFQ/viewform?embedded=true"
-          width="100%"
-          height="743"
-          style={{ border: "none" }}
-          loading="lazy"
+      <div style={{ textAlign: "center", marginBottom: "32px" }}>
+        <h1
+          style={{
+            fontSize: "32px",
+            fontWeight: "bold",
+            color: "var(--text-primary)",
+            margin: 0,
+          }}
         >
-          Cargando…
-        </iframe>
+          {t.title}
+        </h1>
+
+        <p style={{ marginTop: "12px", color: "var(--text-secondary)", fontSize: "16px" }}>{t.intro}</p>
       </div>
 
-      <p style={{ marginTop: "40px", color: "var(--text-primary)", fontSize: "14px" }}>{t.updated}</p>
+      <div className="tool-card">
+        <ContactForm
+          lang={currentLang}
+          siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ""}
+          content={{
+            formNameLabel: t.formNameLabel,
+            formNamePlaceholder: t.formNamePlaceholder,
+            formEmailLabel: t.formEmailLabel,
+            formEmailPlaceholder: t.formEmailPlaceholder,
+            formSubjectLabel: t.formSubjectLabel,
+            formSubjectOptionCollaboration: t.formSubjectOptionCollaboration,
+            formSubjectOptionProposal: t.formSubjectOptionProposal,
+            formSubjectOptionSponsorship: t.formSubjectOptionSponsorship,
+            formSubjectOptionOther: t.formSubjectOptionOther,
+            formMessageLabel: t.formMessageLabel,
+            formMessagePlaceholder: t.formMessagePlaceholder,
+            formSubmitButton: t.formSubmitButton,
+            formSendingButton: t.formSendingButton,
+            formSuccessMessage: t.formSuccessMessage,
+            formErrorMessage: t.formErrorMessage,
+            formValidationError: t.formValidationError,
+            formTurnstileError: t.formTurnstileError,
+          }}
+        />
+      </div>
     </main>
   );
 }

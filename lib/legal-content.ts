@@ -296,33 +296,25 @@ export const legalContent = {
       metaDescription:
         "Ponte en contacto con Clipnexo para soporte, consultas, sugerencias o reportes relacionados con nuestra herramienta de video y redes sociales hoy mismo.",
       title: "Contacto",
-      intro:
-        "Si tienes alguna consulta, sugerencia, reporte técnico o propuesta relacionada con Clipnexo, puedes escribirnos directamente. Nuestro equipo revisa los mensajes enviados a través del correo y del formulario de contacto.",
-      section1: "Correo electrónico",
-      section1Text: "Puedes escribirnos directamente a: hola@clipnexo.com",
-      section2: "Formulario de contacto",
-      section2Text:
-        "También puedes utilizar el formulario de contacto para enviarnos mensajes, dudas, sugerencias o reportes de manera rápida y ordenada.",
-      formTitle: "Formulario de contacto",
-      formText:
-        "Si deseas escribirnos, puedes hacerlo a través de nuestro correo o mediante el formulario de contacto disponible en esta página.",
-      section3: "Soporte general",
-      section3Text:
-        "Atendemos consultas relacionadas con el funcionamiento del sitio, errores técnicos, sugerencias de mejora y asuntos generales vinculados con Clipnexo.",
-      section4: "Reportes técnicos",
-      section4Text:
-        "Si detectas un problema en la descarga, visualización, idioma, enlaces o compatibilidad del sitio, puedes detallarlo a través del correo o del formulario para que nuestro equipo lo revise.",
-      section5: "Tiempos de respuesta",
-      section5Text:
-        "Intentamos responder en el menor tiempo posible, aunque el plazo puede variar según el volumen de consultas recibidas y la naturaleza del mensaje.",
-      section6: "Uso adecuado del formulario",
-      section6Text:
-        "Solicitamos utilizar los canales de contacto de manera respetuosa, clara y únicamente para asuntos legítimos relacionados con Clipnexo y sus servicios.",
-      section7: "Privacidad del contacto",
-      section7Text:
-        "La información enviada mediante correo electrónico o formulario de contacto será utilizada únicamente para atender tu consulta, responder tu mensaje o brindar soporte relacionado con el servicio.",
-      contact: "Canal principal de contacto",
-      contactText: "Correo oficial: hola@clipnexo.com",
+      intro: "Completa el formulario y te responderemos lo antes posible.",
+      formNameLabel: "Nombre",
+      formNamePlaceholder: "Tu nombre",
+      formEmailLabel: "Correo electrónico",
+      formEmailPlaceholder: "tu@correo.com",
+      formSubjectLabel: "Asunto",
+      formSubjectOptionCollaboration: "Colaboración",
+      formSubjectOptionProposal: "Propuesta",
+      formSubjectOptionSponsorship: "Patrocinio",
+      formSubjectOptionOther: "Otro",
+      formMessageLabel: "Mensaje",
+      formMessagePlaceholder: "Escribe tu mensaje aquí...",
+      formSubmitButton: "Enviar mensaje",
+      formSendingButton: "Enviando...",
+      formSuccessMessage: "¡Gracias! Tu mensaje fue enviado correctamente. Te responderemos pronto.",
+      formErrorMessage:
+        "Ocurrió un error al enviar tu mensaje. Inténtalo de nuevo o escríbenos directamente a hola@clipnexo.com.",
+      formValidationError: "Por favor completa todos los campos antes de enviar.",
+      formTurnstileError: "Por favor verifica que no eres un robot antes de enviar.",
       updated: "Última actualización: 2026",
     },
     en: {
@@ -330,33 +322,25 @@ export const legalContent = {
       metaDescription:
         "Get in touch with Clipnexo for support, questions, suggestions, or reports related to our video and social media tool online for free right now in 2026.",
       title: "Contact",
-      intro:
-        "If you have any questions, suggestions, technical reports, or proposals related to Clipnexo, you can contact us directly. Our team reviews messages sent through email and the contact form.",
-      section1: "Email",
-      section1Text: "You can contact us directly at: hola@clipnexo.com",
-      section2: "Contact form",
-      section2Text:
-        "You can also use the contact form to send us messages, questions, suggestions, or reports in a quick and organized way.",
-      formTitle: "Contact form",
-      formText:
-        "If you want to contact us, you can do so through our email or by using the contact form available on this page.",
-      section3: "General support",
-      section3Text:
-        "We handle questions related to website functionality, technical errors, improvement suggestions, and general matters related to Clipnexo.",
-      section4: "Technical reports",
-      section4Text:
-        "If you detect an issue with downloads, display, language, links, or website compatibility, you can describe it through email or the contact form so our team can review it.",
-      section5: "Response times",
-      section5Text:
-        "We try to respond as quickly as possible, although timing may vary depending on the volume of inquiries received and the nature of the message.",
-      section6: "Proper use of the form",
-      section6Text:
-        "We ask users to use our contact channels respectfully, clearly, and only for legitimate matters related to Clipnexo and its services.",
-      section7: "Contact privacy",
-      section7Text:
-        "Information sent by email or contact form will only be used to address your inquiry, reply to your message, or provide service-related support.",
-      contact: "Main contact channel",
-      contactText: "Official email: hola@clipnexo.com",
+      intro: "Fill out the form and we'll get back to you as soon as possible.",
+      formNameLabel: "Name",
+      formNamePlaceholder: "Your name",
+      formEmailLabel: "Email",
+      formEmailPlaceholder: "you@email.com",
+      formSubjectLabel: "Subject",
+      formSubjectOptionCollaboration: "Collaboration",
+      formSubjectOptionProposal: "Proposal",
+      formSubjectOptionSponsorship: "Sponsorship",
+      formSubjectOptionOther: "Other",
+      formMessageLabel: "Message",
+      formMessagePlaceholder: "Write your message here...",
+      formSubmitButton: "Send message",
+      formSendingButton: "Sending...",
+      formSuccessMessage: "Thank you! Your message was sent successfully. We'll reply soon.",
+      formErrorMessage:
+        "There was an error sending your message. Please try again or email us directly at hola@clipnexo.com.",
+      formValidationError: "Please fill in all fields before submitting.",
+      formTurnstileError: "Please verify you're not a robot before submitting.",
       updated: "Last updated: 2026",
     },
     pt: {
@@ -364,33 +348,25 @@ export const legalContent = {
       metaDescription:
         "Entre em contato com o Clipnexo para suporte, dúvidas, sugestões ou relatórios relacionados à nossa ferramenta de vídeo e redes sociais para você hoje.",
       title: "Contato",
-      intro:
-        "Se você tiver alguma dúvida, sugestão, relatório técnico ou proposta relacionada ao Clipnexo, pode entrar em contato conosco diretamente. Nossa equipe analisa as mensagens enviadas por e-mail e pelo formulário de contato.",
-      section1: "E-mail",
-      section1Text: "Você pode entrar em contato diretamente em: hola@clipnexo.com",
-      section2: "Formulário de contato",
-      section2Text:
-        "Você também pode usar o formulário de contato para enviar mensagens, dúvidas, sugestões ou relatórios de forma rápida e organizada.",
-      formTitle: "Formulário de contato",
-      formText:
-        "Se quiser entrar em contato, você pode nos escrever por e-mail ou usar o formulário de contato disponível nesta página.",
-      section3: "Suporte geral",
-      section3Text:
-        "Atendemos dúvidas relacionadas ao funcionamento do site, erros técnicos, sugestões de melhoria e assuntos gerais ligados ao Clipnexo.",
-      section4: "Relatórios técnicos",
-      section4Text:
-        "Se você identificar algum problema em downloads, visualização, idioma, links ou compatibilidade do site, pode descrevê-lo por e-mail ou pelo formulário para que nossa equipe analise.",
-      section5: "Prazos de resposta",
-      section5Text:
-        "Tentamos responder o mais rápido possível, embora o prazo possa variar de acordo com o volume de mensagens recebidas e a natureza da solicitação.",
-      section6: "Uso adequado do formulário",
-      section6Text:
-        "Pedimos que os canais de contato sejam utilizados de forma respeitosa, clara e apenas para assuntos legítimos relacionados ao Clipnexo e seus serviços.",
-      section7: "Privacidade do contato",
-      section7Text:
-        "As informações enviadas por e-mail ou formulário de contato serão utilizadas apenas para responder à sua solicitação, retornar sua mensagem ou oferecer suporte relacionado ao serviço.",
-      contact: "Canal principal de contato",
-      contactText: "E-mail oficial: hola@clipnexo.com",
+      intro: "Preencha o formulário e responderemos o mais rápido possível.",
+      formNameLabel: "Nome",
+      formNamePlaceholder: "Seu nome",
+      formEmailLabel: "E-mail",
+      formEmailPlaceholder: "voce@email.com",
+      formSubjectLabel: "Assunto",
+      formSubjectOptionCollaboration: "Colaboração",
+      formSubjectOptionProposal: "Proposta",
+      formSubjectOptionSponsorship: "Patrocínio",
+      formSubjectOptionOther: "Outro",
+      formMessageLabel: "Mensagem",
+      formMessagePlaceholder: "Escreva sua mensagem aqui...",
+      formSubmitButton: "Enviar mensagem",
+      formSendingButton: "Enviando...",
+      formSuccessMessage: "Obrigado! Sua mensagem foi enviada com sucesso. Responderemos em breve.",
+      formErrorMessage:
+        "Ocorreu um erro ao enviar sua mensagem. Tente novamente ou escreva diretamente para hola@clipnexo.com.",
+      formValidationError: "Preencha todos os campos antes de enviar.",
+      formTurnstileError: "Verifique que você não é um robô antes de enviar.",
       updated: "Última atualização: 2026",
     },
   },
