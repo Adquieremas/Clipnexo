@@ -57,6 +57,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const data = post.content[currentLang as SupportedLang];
   const canonicalUrl = getAbsoluteUrl(getBlogUrl(post, currentLang));
+  const coverImageUrl = getAbsoluteUrl(post.coverImage);
+  const coverImageAlt = post.coverImageAlt[currentLang as SupportedLang];
 
   return {
     title: data.title,
@@ -82,11 +84,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: "article",
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
+      images: [{ url: coverImageUrl, width: 1200, height: 630, alt: coverImageAlt }],
     },
     twitter: {
       card: "summary_large_image",
       title: data.title,
       description: data.description,
+      images: [coverImageUrl],
     },
   };
 }

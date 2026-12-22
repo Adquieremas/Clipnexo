@@ -87,12 +87,14 @@ export function buildSeoMetadata({
       siteName: "Clipnexo",
       locale,
       type: "website",
+      images: [{ url: getAbsoluteUrl("/clipnexo-logo.webp"), width: 332, height: 80, alt: "Clipnexo" }],
       ...openGraph,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [getAbsoluteUrl("/clipnexo-logo.webp")],
       ...twitter,
     },
   };

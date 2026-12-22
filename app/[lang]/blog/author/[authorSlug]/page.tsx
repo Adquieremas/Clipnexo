@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { normalizeLang, type SupportedLang } from "@/lib/routes";
+import { getAbsoluteUrl } from "@/lib/seo";
 import {
   authors,
   getAuthorBySlug,
@@ -43,6 +44,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       siteName: "Clipnexo",
       locale: "en_US",
       type: "profile",
+      images: [{ url: getAbsoluteUrl(author.image), width: 400, height: 400, alt: author.name }],
+    },
+    twitter: {
+      card: "summary",
+      title,
+      description,
+      images: [getAbsoluteUrl(author.image)],
     },
   };
 }
