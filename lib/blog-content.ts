@@ -41,6 +41,9 @@ export type BlogPost = {
   content: Record<SupportedLang, BlogPostData>;
   relatedPostKeys: BlogSlugKey[];
   relatedToolRouteKeys: RouteKey[];
+  coverImage: string;
+  coverImageAlt: Record<SupportedLang, string>;
+  author: { name: string };
 };
 
 export type BlogCategory = {
@@ -69,6 +72,13 @@ export const blogPosts: BlogPost[] = [
     },
     relatedPostKeys: ["nuevos-recursos-sonidos-memes-emojis", "como-elegir-hashtags", "como-crear-captions"],
     relatedToolRouteKeys: ["tools", "socialMediaTextGenerator", "shortVideoScriptGenerator"],
+    coverImage: "/blog/herramientas-creadores.svg",
+    coverImageAlt: {
+      es: "Ilustración de herramientas para creadores de contenido",
+      en: "Illustration of tools for content creators",
+      pt: "Ilustração de ferramentas para criadores de conteúdo",
+    },
+    author: { name: "Equipo Clipnexo" },
     content: {
       es: {
         title: "Herramientas para creadores de contenido digital",
@@ -318,6 +328,13 @@ export const blogPosts: BlogPost[] = [
     },
     relatedPostKeys: ["como-crear-captions", "herramientas-creadores"],
     relatedToolRouteKeys: ["tiktokHashtags", "youtubeHashtagGenerator", "instagramHashtagGenerator"],
+    coverImage: "/blog/como-elegir-hashtags.svg",
+    coverImageAlt: {
+      es: "Ilustración de hashtags para TikTok, Reels y Shorts",
+      en: "Illustration of hashtags for TikTok, Reels and Shorts",
+      pt: "Ilustração de hashtags para TikTok, Reels e Shorts",
+    },
+    author: { name: "Equipo Clipnexo" },
     content: {
       es: {
         title: "Cómo elegir hashtags para TikTok, Reels y Shorts",
@@ -522,6 +539,13 @@ export const blogPosts: BlogPost[] = [
     },
     relatedPostKeys: ["como-elegir-hashtags", "herramientas-creadores"],
     relatedToolRouteKeys: ["instagramCaptionGenerator", "tiktokCaptions", "socialMediaTextGenerator"],
+    coverImage: "/blog/como-crear-captions.svg",
+    coverImageAlt: {
+      es: "Ilustración de un caption para Instagram y TikTok",
+      en: "Illustration of a caption for Instagram and TikTok",
+      pt: "Ilustração de uma legenda para Instagram e TikTok",
+    },
+    author: { name: "Equipo Clipnexo" },
     content: {
       es: {
         title: "Cómo crear captions para Instagram y TikTok",
@@ -708,6 +732,13 @@ export const blogPosts: BlogPost[] = [
     },
     relatedPostKeys: ["herramientas-creadores", "como-elegir-hashtags"],
     relatedToolRouteKeys: ["soundsLibrary", "memesLibrary", "emojiLibrary"],
+    coverImage: "/blog/nuevos-recursos-sonidos-memes-emojis.svg",
+    coverImageAlt: {
+      es: "Ilustración de ondas de sonido, memes y emojis",
+      en: "Illustration of sound waves, memes and emojis",
+      pt: "Ilustração de ondas sonoras, memes e emojis",
+    },
+    author: { name: "Equipo Clipnexo" },
     content: {
       es: {
         title: "Nuevos recursos: sonidos, memes y emojis",

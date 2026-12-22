@@ -19,6 +19,10 @@ export default function FeaturedPosts({ posts, lang }: Props) {
 
         return (
           <article key={post.slugKey} className="blog-featured-card">
+            <Link href={href} className="blog-card-thumb-link">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={post.coverImage} alt={post.coverImageAlt[currentLang]} className="blog-card-thumb" />
+            </Link>
             <div className="blog-featured-category">{categoryLabel}</div>
             <Link href={href} className="blog-featured-link">
               <h3>{post.content[currentLang].title}</h3>

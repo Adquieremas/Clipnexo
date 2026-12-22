@@ -222,11 +222,12 @@ export default function BlogPostLayout({ post, lang, relatedPosts }: Props) {
     headline: data.h1,
     description: data.description,
     url: getAbsoluteUrl(blogUrl),
+    image: getAbsoluteUrl(post.coverImage),
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
     author: {
       "@type": "Organization",
-      name: "Clipnexo",
+      name: post.author.name,
       url: "https://clipnexo.com",
     },
   };
@@ -254,10 +255,16 @@ export default function BlogPostLayout({ post, lang, relatedPosts }: Props) {
           <h1>{data.h1}</h1>
           <p className="blog-post-description">{data.description}</p>
           <div className="blog-post-meta">
+            <span className="blog-post-author">{currentLang === "es" ? "Por" : currentLang === "en" ? "By" : "Por"} {post.author.name}</span>
             <span>{post.readingTime} {currentLang === "es" ? "min de lectura" : currentLang === "en" ? "min read" : "min de leitura"}</span>
             <span>{currentLang === "es" ? "Actualizado" : currentLang === "en" ? "Updated" : "Atualizado"}: {post.updatedAt.slice(0, 10)}</span>
           </div>
         </header>
+
+        <div className="blog-post-cover">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={post.coverImage} alt={post.coverImageAlt[currentLang]} width={1200} height={630} />
+        </div>
 
         <div className="blog-post-body">
           {data.sections.map((section, i) => (

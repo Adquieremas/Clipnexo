@@ -1,0 +1,27 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0f0f12"/>
+      <stop offset="1" stop-color="#181a21"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg2)"/>
+  <g opacity="0.08">
+    <circle cx="180" cy="100" r="200" fill="#71717a"/>
+    <circle cx="1060" cy="520" r="180" fill="#52525b"/>
+  </g>
+  <g stroke="#d4d4d8" stroke-width="14" stroke-linecap="round" opacity="0.9">
+    <line x1="430" y1="190" x2="370" y2="440"/>
+    <line x1="560" y1="190" x2="500" y2="440"/>
+    <line x1="350" y1="270" x2="620" y2="270"/>
+    <line x1="330" y1="360" x2="600" y2="360"/>
+  </g>
+  <g fill="#71717a">
+    <circle cx="780" cy="230" r="10"/>
+    <circle cx="830" cy="260" r="10"/>
+    <circle cx="800" cy="310" r="10"/>
+    <circle cx="860" cy="340" r="10"/>
+    <circle cx="750" cy="370" r="10"/>
+  </g>
+  <text x="150" y="530" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#d4d4d8">Cómo elegir hashtags</text>
+</svg>

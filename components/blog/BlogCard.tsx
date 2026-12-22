@@ -15,6 +15,10 @@ export default function BlogCard({ post, lang }: Props) {
 
   return (
     <article className="blog-card">
+      <Link href={href} className="blog-card-thumb-link">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={post.coverImage} alt={post.coverImageAlt[currentLang]} className="blog-card-thumb" />
+      </Link>
       <div className="blog-card-category">{categoryLabel}</div>
       <Link href={href} className="blog-card-link">
         <h3 className="blog-card-title">{post.content[currentLang].title}</h3>
