@@ -1847,10 +1847,10 @@ input::placeholder, textarea::placeholder {
 @media (min-width: 1024px) {
   .blog-post-article {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 480px;
+    grid-template-columns: minmax(0, 1fr) 300px;
     column-gap: 40px;
     grid-template-areas:
-      "header cover"
+      "header header"
       "body toc"
       "faq toc"
       "share toc"
@@ -1861,12 +1861,20 @@ input::placeholder, textarea::placeholder {
 
   .blog-post-header {
     grid-area: header;
+    padding-right: 420px;
   }
 
   .blog-post-cover {
-    grid-area: cover;
+    grid-area: header;
+    justify-self: end;
     align-self: start;
-    margin-top: 8px;
+    width: 400px;
+    margin-top: 4px;
+  }
+
+  .blog-post-cover img {
+    width: 100%;
+    height: auto;
   }
 
   .blog-post-body {

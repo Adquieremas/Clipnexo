@@ -351,9 +351,6 @@ export default function BlogPostLayout({ post, lang, relatedPosts }: Props) {
 
       <article className="blog-post-article">
         <header className="blog-post-header">
-          <span className="blog-post-category">
-            {getBlogCategoryLabel(post.category, currentLang)}
-          </span>
           <h1>{data.h1}</h1>
           <p className="blog-post-description">{data.description}</p>
           <div className="blog-post-byline">
