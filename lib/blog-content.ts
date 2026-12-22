@@ -43,7 +43,7 @@ export type BlogPost = {
   relatedToolRouteKeys: RouteKey[];
   coverImage: string;
   coverImageAlt: Record<SupportedLang, string>;
-  author: { name: string };
+  author: { name: string; image: string };
 };
 
 export type BlogCategory = {
@@ -78,7 +78,7 @@ export const blogPosts: BlogPost[] = [
       en: "Illustration of tools for content creators",
       pt: "Ilustração de ferramentas para criadores de conteúdo",
     },
-    author: { name: "Equipo Clipnexo" },
+    author: { name: "Dilmer Huaman Loayza", image: "/authors/dilmer-huaman-loayza.webp" },
     content: {
       es: {
         title: "Herramientas para creadores de contenido digital",
@@ -334,7 +334,7 @@ export const blogPosts: BlogPost[] = [
       en: "Illustration of hashtags for TikTok, Reels and Shorts",
       pt: "Ilustração de hashtags para TikTok, Reels e Shorts",
     },
-    author: { name: "Equipo Clipnexo" },
+    author: { name: "Dilmer Huaman Loayza", image: "/authors/dilmer-huaman-loayza.webp" },
     content: {
       es: {
         title: "Cómo elegir hashtags para TikTok, Reels y Shorts",
@@ -545,7 +545,7 @@ export const blogPosts: BlogPost[] = [
       en: "Illustration of a caption for Instagram and TikTok",
       pt: "Ilustração de uma legenda para Instagram e TikTok",
     },
-    author: { name: "Equipo Clipnexo" },
+    author: { name: "Dilmer Huaman Loayza", image: "/authors/dilmer-huaman-loayza.webp" },
     content: {
       es: {
         title: "Cómo crear captions para Instagram y TikTok",
@@ -738,7 +738,7 @@ export const blogPosts: BlogPost[] = [
       en: "Illustration of sound waves, memes and emojis",
       pt: "Ilustração de ondas sonoras, memes e emojis",
     },
-    author: { name: "Equipo Clipnexo" },
+    author: { name: "Dilmer Huaman Loayza", image: "/authors/dilmer-huaman-loayza.webp" },
     content: {
       es: {
         title: "Nuevos recursos: sonidos, memes y emojis",

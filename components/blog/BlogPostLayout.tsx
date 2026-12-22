@@ -226,8 +226,13 @@ export default function BlogPostLayout({ post, lang, relatedPosts }: Props) {
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
     author: {
-      "@type": "Organization",
+      "@type": "Person",
       name: post.author.name,
+      image: getAbsoluteUrl(post.author.image),
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Clipnexo",
       url: "https://clipnexo.com",
     },
   };
@@ -255,7 +260,11 @@ export default function BlogPostLayout({ post, lang, relatedPosts }: Props) {
           <h1>{data.h1}</h1>
           <p className="blog-post-description">{data.description}</p>
           <div className="blog-post-meta">
-            <span className="blog-post-author">{currentLang === "es" ? "Por" : currentLang === "en" ? "By" : "Por"} {post.author.name}</span>
+            <span className="blog-post-author">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={post.author.image} alt={post.author.name} className="blog-post-author-avatar" />
+              {currentLang === "es" ? "Por" : currentLang === "en" ? "By" : "Por"} {post.author.name}
+            </span>
             <span>{post.readingTime} {currentLang === "es" ? "min de lectura" : currentLang === "en" ? "min read" : "min de leitura"}</span>
             <span>{currentLang === "es" ? "Actualizado" : currentLang === "en" ? "Updated" : "Atualizado"}: {post.updatedAt.slice(0, 10)}</span>
           </div>
