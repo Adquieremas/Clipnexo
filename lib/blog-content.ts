@@ -147,7 +147,6 @@ export const blogPosts: BlogPost[] = [
             { label: "Generador de textos", routeKey: "socialMediaTextGenerator" },
             { label: "Generador de guiones", routeKey: "shortVideoScriptGenerator" },
           ]},
-          { type: "h2", text: "Preguntas frecuentes" },
         ],
         faqTitle: "Preguntas frecuentes",
         faq: [
@@ -224,7 +223,6 @@ export const blogPosts: BlogPost[] = [
             { label: "Text generator", routeKey: "socialMediaTextGenerator" },
             { label: "Script generator", routeKey: "shortVideoScriptGenerator" },
           ]},
-          { type: "h2", text: "Frequently asked questions" },
         ],
         faqTitle: "Frequently asked questions",
         faq: [
@@ -301,7 +299,6 @@ export const blogPosts: BlogPost[] = [
             { label: "Gerador de textos", routeKey: "socialMediaTextGenerator" },
             { label: "Gerador de roteiros", routeKey: "shortVideoScriptGenerator" },
           ]},
-          { type: "h2", text: "Perguntas frequentes" },
         ],
         faqTitle: "Perguntas frequentes",
         faq: [
@@ -388,7 +385,6 @@ export const blogPosts: BlogPost[] = [
             { label: "Generador de hashtags para Instagram", routeKey: "instagramHashtagGenerator" },
             { label: "Generador de hashtags para YouTube", routeKey: "youtubeHashtagGenerator" },
           ]},
-          { type: "h2", text: "Preguntas frecuentes" },
         ],
         faqTitle: "Preguntas frecuentes",
         faq: [
@@ -450,7 +446,6 @@ export const blogPosts: BlogPost[] = [
             { label: "Instagram hashtag generator", routeKey: "instagramHashtagGenerator" },
             { label: "YouTube hashtag generator", routeKey: "youtubeHashtagGenerator" },
           ]},
-          { type: "h2", text: "Frequently asked questions" },
         ],
         faqTitle: "Frequently asked questions",
         faq: [
@@ -512,7 +507,6 @@ export const blogPosts: BlogPost[] = [
             { label: "Gerador de hashtags para Instagram", routeKey: "instagramHashtagGenerator" },
             { label: "Gerador de hashtags para YouTube", routeKey: "youtubeHashtagGenerator" },
           ]},
-          { type: "h2", text: "Perguntas frequentes" },
         ],
         faqTitle: "Perguntas frequentes",
         faq: [
@@ -593,7 +587,6 @@ export const blogPosts: BlogPost[] = [
             { label: "Generador de captions para Instagram", routeKey: "instagramCaptionGenerator" },
             { label: "Generador de textos para redes sociales", routeKey: "socialMediaTextGenerator" },
           ]},
-          { type: "h2", text: "Preguntas frecuentes" },
         ],
         faqTitle: "Preguntas frecuentes",
         faq: [
@@ -649,7 +642,6 @@ export const blogPosts: BlogPost[] = [
             { label: "Instagram caption generator", routeKey: "instagramCaptionGenerator" },
             { label: "Social media text generator", routeKey: "socialMediaTextGenerator" },
           ]},
-          { type: "h2", text: "Frequently asked questions" },
         ],
         faqTitle: "Frequently asked questions",
         faq: [
@@ -705,7 +697,6 @@ export const blogPosts: BlogPost[] = [
             { label: "Gerador de legendas para Instagram", routeKey: "instagramCaptionGenerator" },
             { label: "Gerador de textos para redes sociais", routeKey: "socialMediaTextGenerator" },
           ]},
-          { type: "h2", text: "Perguntas frequentes" },
         ],
         faqTitle: "Perguntas frequentes",
         faq: [
@@ -777,7 +768,6 @@ export const blogPosts: BlogPost[] = [
             { label: "Memes gratis", routeKey: "memesLibrary" },
             { label: "Emojis gratis", routeKey: "emojiLibrary" },
           ]},
-          { type: "h2", text: "Preguntas frecuentes" },
         ],
         faqTitle: "Preguntas frecuentes",
         faq: [
@@ -824,7 +814,6 @@ export const blogPosts: BlogPost[] = [
             { label: "Free memes", routeKey: "memesLibrary" },
             { label: "Free emojis", routeKey: "emojiLibrary" },
           ]},
-          { type: "h2", text: "Frequently asked questions" },
         ],
         faqTitle: "Frequently asked questions",
         faq: [
@@ -871,7 +860,6 @@ export const blogPosts: BlogPost[] = [
             { label: "Memes grátis", routeKey: "memesLibrary" },
             { label: "Emojis grátis", routeKey: "emojiLibrary" },
           ]},
-          { type: "h2", text: "Perguntas frequentes" },
         ],
         faqTitle: "Perguntas frequentes",
         faq: [
