@@ -243,7 +243,7 @@ export default function ImageCompressor({ lang }: Props) {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "12px" }}>
               <div style={{ textAlign: "center" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={imageUrl} alt="" style={{ width: "100%", maxHeight: "200px", objectFit: "contain", borderRadius: "8px", border: "1px solid var(--border)" }} />
+                <img src={imageUrl} alt={t.original} style={{ width: "100%", maxHeight: "200px", objectFit: "contain", borderRadius: "8px", border: "1px solid var(--border)" }} />
                 <p style={{ fontSize: "12px", color: "var(--text-secondary)", margin: "6px 0 0" }}>
                   {t.original}: {formatBytes(originalSize)}
                 </p>

@@ -22,6 +22,7 @@ const strings = {
     download: "Descargar foto limpia",
     clear: "Limpiar",
     privacy: "La foto se procesa en tu navegador. No se sube a ningún servidor.",
+    previewLabel: "Vista previa de la imagen cargada",
   },
   en: {
     dropText: "Drag a photo here or click to select it",
@@ -35,6 +36,7 @@ const strings = {
     download: "Download clean photo",
     clear: "Clear",
     privacy: "The photo is processed in your browser. It's never uploaded to any server.",
+    previewLabel: "Preview of the uploaded image",
   },
   pt: {
     dropText: "Arraste uma foto aqui ou clique para selecionar",
@@ -48,6 +50,7 @@ const strings = {
     download: "Baixar foto limpa",
     clear: "Limpar",
     privacy: "A foto é processada no seu navegador. Nunca é enviada a nenhum servidor.",
+    previewLabel: "Pré-visualização da imagem carregada",
   },
 } as const;
 
@@ -189,7 +192,7 @@ export default function ExifRemover({ lang }: Props) {
         ) : (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={imageUrl} alt="" style={{ width: "100%", maxHeight: "260px", objectFit: "contain", borderRadius: "8px", border: "1px solid var(--border)" }} />
+            <img src={imageUrl} alt={t.previewLabel} style={{ width: "100%", maxHeight: "260px", objectFit: "contain", borderRadius: "8px", border: "1px solid var(--border)" }} />
 
             <div
               style={{

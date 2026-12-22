@@ -317,7 +317,7 @@ export default function ProfilePictureMaker({ lang }: Props) {
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={imageUrl}
-              alt=""
+              alt={t.previewLabel}
               draggable={false}
               style={{
                 position: "absolute",
