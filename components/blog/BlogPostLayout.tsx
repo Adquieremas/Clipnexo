@@ -5,11 +5,13 @@ import { getAbsoluteUrl } from "@/lib/seo";
 import {
   getBlogUrl,
   getBlogCategoryLabel,
+  getAuthorUrl,
   type BlogPost,
   type BlogPostSection,
 } from "@/lib/blog-content";
 import BlogBreadcrumbs from "./BlogBreadcrumbs";
 import CopyLinkButton from "./CopyLinkButton";
+import TableOfContents from "./TableOfContents";
 
 type Props = {
   post: BlogPost;
@@ -25,39 +27,6 @@ function slugifyHeading(text: string): string {
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
-}
-
-function TableOfContents({ sections, lang, readingTime }: { sections: BlogPostSection[]; lang: string; readingTime: number }) {
-  const headings = sections.filter((s): s is Extract<BlogPostSection, { type: "h2" }> => s.type === "h2");
-  if (headings.length < 2) return null;
-
-  const title: Record<string, string> = {
-    es: "Contenido",
-    en: "Contents",
-    pt: "Conteúdo",
-  };
-  const readingLabel: Record<string, string> = {
-    es: `${readingTime} min de lectura`,
-    en: `${readingTime} min read`,
-    pt: `${readingTime} min de leitura`,
-  };
-  const currentLang = normalizeLang(lang);
-
-  return (
-    <nav className="blog-toc" aria-label={title[currentLang] || title.es}>
-      <div className="blog-toc-header">
-        <span className="blog-toc-title">{title[currentLang] || title.es}</span>
-        <span className="blog-toc-reading">{readingLabel[currentLang] || readingLabel.es}</span>
-      </div>
-      <ol>
-        {headings.map((h) => (
-          <li key={h.text}>
-            <a href={`#${slugifyHeading(h.text)}`}>{h.text}</a>
-          </li>
-        ))}
-      </ol>
-    </nav>
-  );
 }
 
 const SHARE_UI: Record<string, { label: string }> = {
@@ -393,8 +362,21 @@ export default function BlogPostLayout({ post, lang, relatedPosts }: Props) {
             <div>
               <p className="blog-post-author">
                 {currentLang === "es" ? "Por" : currentLang === "en" ? "By" : "Por"}{" "}
-                <a href={post.author.url} target="_blank" rel="noopener noreferrer me" className="blog-post-author-link">
+                <Link href={getAuthorUrl(post.author.authorSlug, currentLang)} className="blog-post-author-link">
                   {post.author.name}
+                </Link>
+                <a
+                  href={post.author.url}
+                  target="_blank"
+                  rel="noopener noreferrer me"
+                  aria-label={currentLang === "es" ? "Sitio web" : currentLang === "en" ? "Website" : "Site"}
+                  title={currentLang === "es" ? "Sitio web" : currentLang === "en" ? "Website" : "Site"}
+                  className="blog-post-author-linkedin"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+                  </svg>
                 </a>
                 <a
                   href={post.author.linkedin}

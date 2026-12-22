@@ -23,8 +23,11 @@
 html,
 body {
   width: 100%;
-  overflow-x: hidden;
   background: var(--bg);
+}
+
+html {
+  overflow-x: hidden;
 }
 
 body {
@@ -1802,7 +1805,7 @@ input::placeholder, textarea::placeholder {
 
 @media (min-width: 1024px) {
   .blog-post-page {
-    max-width: 1200px;
+    max-width: 1280px;
   }
 }
 
@@ -1844,11 +1847,10 @@ input::placeholder, textarea::placeholder {
 @media (min-width: 1024px) {
   .blog-post-article {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-columns: minmax(0, 1fr) 480px;
     column-gap: 40px;
     grid-template-areas:
-      "header header"
-      "cover toc"
+      "header cover"
       "body toc"
       "faq toc"
       "share toc"
@@ -1863,6 +1865,8 @@ input::placeholder, textarea::placeholder {
 
   .blog-post-cover {
     grid-area: cover;
+    align-self: start;
+    margin-top: 8px;
   }
 
   .blog-post-body {
@@ -1887,9 +1891,13 @@ input::placeholder, textarea::placeholder {
 
   .blog-toc {
     grid-area: toc;
+    align-self: stretch;
+    margin-bottom: 0;
+  }
+
+  .blog-toc-inner {
     position: sticky;
     top: 90px;
-    align-self: start;
     max-height: calc(100vh - 110px);
     overflow-y: auto;
   }
@@ -2063,6 +2071,9 @@ input::placeholder, textarea::placeholder {
 
 .blog-toc {
   margin: 0 0 32px;
+}
+
+.blog-toc-inner {
   padding: 20px 22px;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -2092,20 +2103,60 @@ input::placeholder, textarea::placeholder {
 }
 
 .blog-toc ol {
+  list-style: none;
   margin: 0;
-  padding: 0 0 0 20px;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 2px;
+}
+
+.blog-toc li {
+  border-left: 2px solid transparent;
+}
+
+.blog-toc li.blog-toc-sub {
+  margin-left: 14px;
 }
 
 .blog-toc a {
-  color: var(--accent-text);
+  display: block;
+  padding: 6px 0 6px 12px;
+  color: var(--text-secondary);
   text-decoration: none;
-  font-size: 15px;
+  font-size: 14px;
+  line-height: 1.35;
+  transition: color 0.15s;
 }
 
 .blog-toc a:hover {
+  color: var(--text-primary);
+}
+
+.blog-toc a.blog-toc-active {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.blog-toc li:has(> a.blog-toc-active) {
+  border-left-color: var(--accent-text);
+}
+
+.blog-toc-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.blog-toc-toggle:hover {
   text-decoration: underline;
 }
 
@@ -4157,4 +4208,91 @@ input::placeholder, textarea::placeholder {
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 18px;
   align-items: stretch;
+}
+
+.author-hero {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 24px 0 36px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (max-width: 640px) {
+  .author-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+.author-hero-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.author-hero-name {
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 4px;
+}
+
+.author-hero-role {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin: 0 0 6px;
+}
+
+.author-hero-count {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  margin: 0 0 12px;
+}
+
+.author-hero-links {
+  display: flex;
+  gap: 10px;
+}
+
+.author-hero-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.author-hero-link:hover {
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.author-bio {
+  max-width: 760px;
+  margin-bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.author-bio p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.author-bio a {
+  color: var(--accent-text);
 }

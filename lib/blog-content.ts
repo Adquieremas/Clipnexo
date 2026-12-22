@@ -43,7 +43,7 @@ export type BlogPost = {
   relatedToolRouteKeys: RouteKey[];
   coverImage: string;
   coverImageAlt: Record<SupportedLang, string>;
-  author: { name: string; image: string; url: string; linkedin: string };
+  author: { name: string; authorSlug: string; image: string; url: string; linkedin: string };
 };
 
 export type BlogCategory = {
@@ -78,7 +78,7 @@ export const blogPosts: BlogPost[] = [
       en: "Illustration of tools for content creators",
       pt: "Ilustração de ferramentas para criadores de conteúdo",
     },
-    author: { name: "Dilmer Huaman Loayza", image: "/authors/dilmer-huaman-loayza.webp", url: "https://dilmerloayza19.com", linkedin: "https://www.linkedin.com/in/dilmerloayza19/" },
+    author: { name: "Dilmer Huaman Loayza", authorSlug: "dilmer-huaman-loayza", image: "/authors/dilmer-huaman-loayza.webp", url: "https://dilmerloayza19.com", linkedin: "https://www.linkedin.com/in/dilmerloayza19/" },
     content: {
       es: {
         title: "Herramientas para creadores de contenido digital",
@@ -331,7 +331,7 @@ export const blogPosts: BlogPost[] = [
       en: "Illustration of hashtags for TikTok, Reels and Shorts",
       pt: "Ilustração de hashtags para TikTok, Reels e Shorts",
     },
-    author: { name: "Dilmer Huaman Loayza", image: "/authors/dilmer-huaman-loayza.webp", url: "https://dilmerloayza19.com", linkedin: "https://www.linkedin.com/in/dilmerloayza19/" },
+    author: { name: "Dilmer Huaman Loayza", authorSlug: "dilmer-huaman-loayza", image: "/authors/dilmer-huaman-loayza.webp", url: "https://dilmerloayza19.com", linkedin: "https://www.linkedin.com/in/dilmerloayza19/" },
     content: {
       es: {
         title: "Cómo elegir hashtags para TikTok, Reels y Shorts",
@@ -539,7 +539,7 @@ export const blogPosts: BlogPost[] = [
       en: "Illustration of a caption for Instagram and TikTok",
       pt: "Ilustração de uma legenda para Instagram e TikTok",
     },
-    author: { name: "Dilmer Huaman Loayza", image: "/authors/dilmer-huaman-loayza.webp", url: "https://dilmerloayza19.com", linkedin: "https://www.linkedin.com/in/dilmerloayza19/" },
+    author: { name: "Dilmer Huaman Loayza", authorSlug: "dilmer-huaman-loayza", image: "/authors/dilmer-huaman-loayza.webp", url: "https://dilmerloayza19.com", linkedin: "https://www.linkedin.com/in/dilmerloayza19/" },
     content: {
       es: {
         title: "Cómo crear captions para Instagram y TikTok",
@@ -729,7 +729,7 @@ export const blogPosts: BlogPost[] = [
       en: "Illustration of sound waves, memes and emojis",
       pt: "Ilustração de ondas sonoras, memes e emojis",
     },
-    author: { name: "Dilmer Huaman Loayza", image: "/authors/dilmer-huaman-loayza.webp", url: "https://dilmerloayza19.com", linkedin: "https://www.linkedin.com/in/dilmerloayza19/" },
+    author: { name: "Dilmer Huaman Loayza", authorSlug: "dilmer-huaman-loayza", image: "/authors/dilmer-huaman-loayza.webp", url: "https://dilmerloayza19.com", linkedin: "https://www.linkedin.com/in/dilmerloayza19/" },
     content: {
       es: {
         title: "Nuevos recursos: sonidos, memes y emojis",
@@ -949,4 +949,77 @@ export function getRelatedPosts(post: BlogPost): BlogPost[] {
 export function isBlogSlugAvailable(slug: string, lang: string): boolean {
   const currentLang = normalizeLang(lang) as SupportedLang;
   return !blogPosts.some((post) => post.slugs[currentLang] === slug);
+}
+
+export type AuthorProfile = {
+  slug: string;
+  name: string;
+  image: string;
+  url: string;
+  linkedin: string;
+  role: Record<SupportedLang, string>;
+  bio: Record<SupportedLang, string[]>;
+};
+
+export const authors: Record<string, AuthorProfile> = {
+  "dilmer-huaman-loayza": {
+    slug: "dilmer-huaman-loayza",
+    name: "Dilmer Huaman Loayza",
+    image: "/authors/dilmer-huaman-loayza.webp",
+    url: "https://dilmerloayza19.com",
+    linkedin: "https://www.linkedin.com/in/dilmerloayza19/",
+    role: {
+      es: "Redactor y creador de Clipnexo",
+      en: "Writer and creator of Clipnexo",
+      pt: "Redator e criador da Clipnexo",
+    },
+    bio: {
+      es: [
+        "Soy Dilmer Huaman Loayza, creador de Clipnexo. Vengo del marketing digital, y después de años probando herramientas para creadores de contenido decidí construir un sitio con todo lo que suelo necesitar en un solo lugar: generadores de texto, sonidos, memes, emojis y guías prácticas.",
+        "En este blog escribo sobre cómo sacarle más partido a las herramientas de Clipnexo y sobre buenas prácticas para crear contenido en TikTok, YouTube, Instagram y Facebook, sin relleno ni pasos innecesarios.",
+      ],
+      en: [
+        "I'm Dilmer Huaman Loayza, the creator of Clipnexo. I come from a digital marketing background, and after years of testing tools for content creators I decided to build a site with everything I usually need in one place: text generators, sounds, memes, emojis and practical guides.",
+        "On this blog I write about getting the most out of Clipnexo's tools and about best practices for creating content on TikTok, YouTube, Instagram and Facebook, without filler or unnecessary steps.",
+      ],
+      pt: [
+        "Sou Dilmer Huaman Loayza, criador da Clipnexo. Venho do marketing digital, e depois de anos testando ferramentas para criadores de conteúdo decidi criar um site com tudo o que costumo precisar em um só lugar: geradores de texto, sons, memes, emojis e guias práticos.",
+        "Neste blog escrevo sobre como aproveitar melhor as ferramentas da Clipnexo e sobre boas práticas para criar conteúdo no TikTok, YouTube, Instagram e Facebook, sem enrolação nem passos desnecessários.",
+      ],
+    },
+  },
+};
+
+export function getAuthorBySlug(slug: string): AuthorProfile | undefined {
+  return authors[slug];
+}
+
+export function getPostsByAuthorSlug(authorSlug: string): BlogPost[] {
+  return blogPosts
+    .filter((post) => post.author.authorSlug === authorSlug)
+    .sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
+}
+
+export function getAuthorPathSegment(lang: string): string {
+  const currentLang = normalizeLang(lang) as SupportedLang;
+  return currentLang === "en" ? "author" : "autor";
+}
+
+export function getAuthorUrl(authorSlug: string, lang: string): string {
+  const currentLang = normalizeLang(lang) as SupportedLang;
+  return `/${currentLang}/blog/${getAuthorPathSegment(currentLang)}/${authorSlug}`;
+}
+
+export function getAbsoluteAuthorUrl(authorSlug: string, lang: string): string {
+  return `${SITE_URL}${getAuthorUrl(authorSlug, lang)}`;
+}
+
+export function getAuthorAlternates(authorSlug: string) {
+  const langs = ["es", "en", "pt"] as SupportedLang[];
+  const alternates: Record<string, string> = {};
+  for (const l of langs) {
+    alternates[l] = getAbsoluteAuthorUrl(authorSlug, l);
+  }
+  alternates["x-default"] = getAbsoluteAuthorUrl(authorSlug, "es");
+  return alternates;
 }

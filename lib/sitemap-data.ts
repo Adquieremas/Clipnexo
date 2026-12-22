@@ -7,7 +7,7 @@ import {
   type SupportedLang,
 } from "@/lib/routes";
 import { getAbsoluteUrl, getSeoLanguages } from "@/lib/seo";
-import { blogPosts } from "@/lib/blog-content";
+import { blogPosts, authors, getAuthorUrl, getAuthorAlternates } from "@/lib/blog-content";
 import { listSounds, SoundsDbNotConfiguredError } from "@/lib/sounds-db";
 import { MEMES } from "@/lib/memes-data";
 import { STICKERS } from "@/lib/stickers-data";
@@ -79,34 +79,44 @@ function getStaticRoutes(): MetadataRoute.Sitemap {
 }
 
 function getBlogRoutes(): MetadataRoute.Sitemap {
-  return blogPosts
-    .flatMap((post) =>
-      (supportedLangs as SupportedLang[]).map((lang) => {
-        const alternates: Record<string, string> = {};
-        for (const currentLang of supportedLangs as SupportedLang[]) {
-          alternates[currentLang] = getAbsoluteUrl(
-            `/${currentLang}/blog/${post.slugs[currentLang]}`
-          );
-        }
-        alternates["x-default"] = getAbsoluteUrl(`/es/blog/${post.slugs.es}`);
-
-        return {
-          url: getAbsoluteUrl(`/${lang}/blog/${post.slugs[lang]}`),
-          lastModified: new Date(post.updatedAt),
-          changeFrequency: "weekly" as const,
-          priority: 0.7,
-          alternates: { languages: alternates },
-        };
-      })
-    )
-    .sort((a, b) => {
-      const languageDifference = getLanguageOrder(a.url) - getLanguageOrder(b.url);
-      if (languageDifference !== 0) {
-        return languageDifference;
+  const postRoutes = blogPosts.flatMap((post) =>
+    (supportedLangs as SupportedLang[]).map((lang) => {
+      const alternates: Record<string, string> = {};
+      for (const currentLang of supportedLangs as SupportedLang[]) {
+        alternates[currentLang] = getAbsoluteUrl(
+          `/${currentLang}/blog/${post.slugs[currentLang]}`
+        );
       }
+      alternates["x-default"] = getAbsoluteUrl(`/es/blog/${post.slugs.es}`);
 
-      return a.url < b.url ? -1 : a.url > b.url ? 1 : 0;
-    });
+      return {
+        url: getAbsoluteUrl(`/${lang}/blog/${post.slugs[lang]}`),
+        lastModified: new Date(post.updatedAt),
+        changeFrequency: "weekly" as const,
+        priority: 0.7,
+        alternates: { languages: alternates },
+      };
+    })
+  );
+
+  const authorRoutes = Object.keys(authors).flatMap((authorSlug) =>
+    (supportedLangs as SupportedLang[]).map((lang) => ({
+      url: getAbsoluteUrl(getAuthorUrl(authorSlug, lang)),
+      lastModified: defaultLastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.5,
+      alternates: { languages: getAuthorAlternates(authorSlug) },
+    }))
+  );
+
+  return [...postRoutes, ...authorRoutes].sort((a, b) => {
+    const languageDifference = getLanguageOrder(a.url) - getLanguageOrder(b.url);
+    if (languageDifference !== 0) {
+      return languageDifference;
+    }
+
+    return a.url < b.url ? -1 : a.url > b.url ? 1 : 0;
+  });
 }
 
 async function getSoundsRoutes(): Promise<MetadataRoute.Sitemap> {
