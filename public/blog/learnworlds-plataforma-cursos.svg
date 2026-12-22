@@ -1,0 +1,73 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0%" stop-color="#132043" />
+      <stop offset="55%" stop-color="#0d1730" />
+      <stop offset="100%" stop-color="#070b19" />
+    </radialGradient>
+    <linearGradient id="brand" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="50%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)" />
+
+  <!-- Decorative graduation cap + course module cards, right side -->
+  <g transform="translate(780,120)" opacity="0.95">
+    <!-- mortarboard cap -->
+    <polygon points="175,0 350,55 175,110 0,55" fill="url(#capGrad)" />
+    <rect x="160" y="55" width="30" height="46" rx="6" fill="#1d2a4d" stroke="url(#capGrad)" stroke-width="3" />
+    <line x1="300" y1="65" x2="300" y2="130" stroke="#8b5cf6" stroke-width="3" stroke-linecap="round" />
+    <circle cx="300" cy="140" r="9" fill="#06b6d4" />
+
+    <!-- stacked course module cards -->
+    <g transform="translate(20,150)">
+      <rect x="0" y="0" width="300" height="52" rx="10" fill="#1d2a4d" stroke="#3b82f6" stroke-width="2.5" />
+      <circle cx="26" cy="26" r="11" fill="none" stroke="#06b6d4" stroke-width="3" />
+      <path d="M 20 26 L 24 31 L 33 20" fill="none" stroke="#06b6d4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="52" y="16" width="190" height="9" rx="4" fill="#3a4a73" />
+      <rect x="52" y="31" width="130" height="7" rx="3.5" fill="#2a375c" />
+
+      <rect x="0" y="66" width="300" height="52" rx="10" fill="#1d2a4d" stroke="#8b5cf6" stroke-width="2.5" />
+      <circle cx="26" cy="92" r="11" fill="none" stroke="#8b5cf6" stroke-width="3" />
+      <path d="M 20 92 L 24 97 L 33 86" fill="none" stroke="#8b5cf6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="52" y="82" width="210" height="9" rx="4" fill="#3a4a73" />
+      <rect x="52" y="97" width="150" height="7" rx="3.5" fill="#2a375c" />
+
+      <rect x="0" y="132" width="300" height="52" rx="10" fill="#1d2a4d" stroke="#2a375c" stroke-width="2.5" />
+      <circle cx="26" cy="158" r="11" fill="none" stroke="#3a4a73" stroke-width="3" />
+      <rect x="52" y="148" width="170" height="9" rx="4" fill="#2a375c" />
+      <rect x="52" y="163" width="110" height="7" rx="3.5" fill="#222d4d" />
+    </g>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="80" y="235" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="104" fill="url(#brand)">LEARN</text>
+  <text x="80" y="330" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="104" fill="#f3f6fd">WORLDS</text>
+  <text x="84" y="378" font-family="Arial, sans-serif" font-weight="700" font-size="30" fill="#c9d4ee" letter-spacing="2">PLATAFORMA DE CURSOS</text>
+  <text x="84" y="412" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#8792b3">Crea, vende y gestiona cursos online</text>
+
+  <!-- bottom progress/timeline motif -->
+  <g transform="translate(80,470)" opacity="0.9">
+    <line x1="0" y1="30" x2="520" y2="30" stroke="#263258" stroke-width="4" stroke-linecap="round" />
+    <line x1="0" y1="30" x2="340" y2="30" stroke="url(#brand)" stroke-width="4" stroke-linecap="round" />
+    <circle cx="0" cy="30" r="9" fill="#06b6d4" />
+    <circle cx="170" cy="30" r="9" fill="#8b5cf6" />
+    <circle cx="340" cy="30" r="9" fill="#3b82f6" />
+    <circle cx="520" cy="30" r="9" fill="#263258" />
+    <text x="0" y="68" font-family="Arial, sans-serif" font-weight="600" font-size="18" fill="#8792b3">72% del curso completado</text>
+  </g>
+
+  <!-- CLIPNEXO watermark bottom-right -->
+  <g transform="translate(960,560)" opacity="0.92">
+    <rect x="0" y="0" width="22" height="22" rx="5" fill="url(#brand)" />
+    <text x="30" y="17" font-family="Arial, sans-serif" font-weight="700" font-size="17" fill="#f5f3ff">CLIPNEXO</text>
+    <text x="0" y="40" font-family="Arial, sans-serif" font-weight="400" font-size="13" fill="#8a84a0">clipnexo.com</text>
+  </g>
+</svg>

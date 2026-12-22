@@ -2285,6 +2285,57 @@ input::placeholder, textarea::placeholder {
   background: var(--accent-hover);
 }
 
+.blog-inline-image {
+  margin: 28px 0;
+}
+
+.blog-inline-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+
+.blog-inline-image figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-tertiary);
+  text-align: center;
+}
+
+.blog-cta-affiliate {
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  padding: 24px;
+  margin: 24px 0;
+  text-align: center;
+}
+
+.blog-cta-affiliate p {
+  margin: 0 0 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 17px;
+}
+
+.blog-cta-affiliate-link {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--text-primary);
+  font-weight: 800;
+  font-size: 16px;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.blog-cta-affiliate-link:hover {
+  background: var(--accent-hover);
+}
+
 .blog-note {
   background: var(--surface);
   border: 1px solid var(--border);

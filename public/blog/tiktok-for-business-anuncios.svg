@@ -1,0 +1,66 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgTTB" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0c0b10"/>
+      <stop offset="1" stop-color="#1a0f18"/>
+    </linearGradient>
+    <linearGradient id="brandGradTTB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#25f4ee"/>
+      <stop offset="0.55" stop-color="#ee1d52"/>
+      <stop offset="1" stop-color="#fe2c55"/>
+    </linearGradient>
+    <radialGradient id="glowTTB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ee1d52" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ee1d52" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bgTTB)"/>
+  <circle cx="930" cy="150" r="260" fill="url(#glowTTB)"/>
+  <circle cx="160" cy="520" r="200" fill="#25f4ee" opacity="0.08"/>
+
+  <!-- Megaphone + growth motif -->
+  <g transform="translate(760,150)">
+    <polygon points="0,70 120,20 120,160 0,110" fill="url(#brandGradTTB)" opacity="0.92"/>
+    <rect x="-22" y="78" width="26" height="36" rx="8" fill="url(#brandGradTTB)" opacity="0.92"/>
+    <path d="M120,20 Q170,-10 180,-45" fill="none" stroke="url(#brandGradTTB)" stroke-width="8" stroke-linecap="round" opacity="0.85"/>
+    <path d="M120,160 Q170,190 180,225" fill="none" stroke="url(#brandGradTTB)" stroke-width="8" stroke-linecap="round" opacity="0.85"/>
+    <!-- musical note -->
+    <g transform="translate(150,-60)" fill="#25f4ee" opacity="0.9">
+      <circle cx="0" cy="40" r="11"/>
+      <rect x="9" y="-18" width="7" height="58"/>
+      <path d="M9,-18 Q40,-26 40,2 L33,2 Q33,-10 9,-9 Z"/>
+    </g>
+    <!-- growth bars -->
+    <g transform="translate(190,70)" fill="#fe2c55" opacity="0.9">
+      <rect x="0" y="40" width="16" height="30" rx="3"/>
+      <rect x="24" y="22" width="16" height="48" rx="3"/>
+      <rect x="48" y="0" width="16" height="70" rx="3"/>
+    </g>
+  </g>
+
+  <text x="90" y="195" font-family="Arial, sans-serif" font-size="104" font-weight="900" fill="url(#brandGradTTB)">TIKTOK</text>
+  <text x="90" y="305" font-family="Arial, sans-serif" font-size="104" font-weight="900" fill="url(#brandGradTTB)">ADS</text>
+  <text x="92" y="355" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#e4e4e7">Anuncios y crecimiento</text>
+  <text x="92" y="395" font-family="Arial, sans-serif" font-size="22" fill="#a1a1aa">Ads Manager, Smart+ y precios reales</text>
+
+  <g stroke="#52525b" stroke-width="6" stroke-linecap="round" opacity="0.7">
+    <line x1="90" y1="450" x2="520" y2="450"/>
+  </g>
+  <g fill="#71717a">
+    <rect x="90" y="465" width="10" height="20" rx="2"/>
+    <rect x="160" y="455" width="10" height="40" rx="2"/>
+    <rect x="230" y="470" width="10" height="14" rx="2"/>
+    <rect x="300" y="450" width="10" height="48" rx="2"/>
+    <rect x="370" y="462" width="10" height="26" rx="2"/>
+    <rect x="440" y="468" width="10" height="18" rx="2"/>
+  </g>
+
+  <!-- Clipnexo watermark -->
+  <g transform="translate(980,560)" opacity="0.92">
+    <rect x="-14" y="-28" width="234" height="52" rx="14" fill="#0c0b10" opacity="0.55"/>
+    <rect x="0" y="-16" width="22" height="22" rx="6" fill="url(#brandGradTTB)"/>
+    <polygon points="7,-11 7,-1 16,-6" fill="#0c0b10"/>
+    <text x="32" y="0" font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#f4f4f5">CLIPNEXO</text>
+    <text x="32" y="18" font-family="Arial, sans-serif" font-size="13" fill="#a1a1aa">clipnexo.com</text>
+  </g>
+</svg>

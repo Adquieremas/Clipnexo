@@ -1,0 +1,60 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgPrezi" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0a0e1f"/>
+      <stop offset="1" stop-color="#0d1430"/>
+    </linearGradient>
+    <linearGradient id="brandGradPrezi" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="0.55" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <radialGradient id="glowPrezi" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bgPrezi)"/>
+  <circle cx="930" cy="150" r="260" fill="url(#glowPrezi)"/>
+  <circle cx="160" cy="520" r="200" fill="#22d3ee" opacity="0.1"/>
+
+  <!-- Zooming canvas / lens motif -->
+  <g transform="translate(890,220)">
+    <circle r="150" fill="none" stroke="url(#brandGradPrezi)" stroke-width="3" opacity="0.35"/>
+    <circle r="115" fill="none" stroke="url(#brandGradPrezi)" stroke-width="4" opacity="0.5"/>
+    <circle r="80" fill="none" stroke="url(#brandGradPrezi)" stroke-width="5" opacity="0.7"/>
+    <circle r="46" fill="none" stroke="url(#brandGradPrezi)" stroke-width="6" opacity="0.9"/>
+    <circle r="16" fill="url(#brandGradPrezi)"/>
+    <g opacity="0.85">
+      <rect x="-130" y="-10" width="40" height="28" rx="4" fill="none" stroke="url(#brandGradPrezi)" stroke-width="3"/>
+      <rect x="92" y="-120" width="40" height="28" rx="4" fill="none" stroke="url(#brandGradPrezi)" stroke-width="3"/>
+      <rect x="70" y="96" width="40" height="28" rx="4" fill="none" stroke="url(#brandGradPrezi)" stroke-width="3"/>
+    </g>
+  </g>
+
+  <text x="90" y="195" font-family="Arial, sans-serif" font-size="110" font-weight="900" fill="url(#brandGradPrezi)">PRE</text>
+  <text x="90" y="305" font-family="Arial, sans-serif" font-size="110" font-weight="900" fill="url(#brandGradPrezi)">ZI</text>
+  <text x="92" y="355" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#e4e4e7">Presentaciones con zoom e IA</text>
+  <text x="92" y="395" font-family="Arial, sans-serif" font-size="22" fill="#a1a1aa">Interactivas, para clases y trabajos</text>
+
+  <g stroke="#52525b" stroke-width="6" stroke-linecap="round" opacity="0.7">
+    <line x1="90" y1="450" x2="520" y2="450"/>
+  </g>
+  <g fill="#71717a">
+    <rect x="90" y="465" width="10" height="20" rx="2"/>
+    <rect x="160" y="455" width="10" height="40" rx="2"/>
+    <rect x="230" y="470" width="10" height="14" rx="2"/>
+    <rect x="300" y="450" width="10" height="48" rx="2"/>
+    <rect x="370" y="462" width="10" height="26" rx="2"/>
+    <rect x="440" y="468" width="10" height="18" rx="2"/>
+  </g>
+
+  <!-- Clipnexo watermark -->
+  <g transform="translate(980,560)" opacity="0.92">
+    <rect x="-14" y="-28" width="234" height="52" rx="14" fill="#0a0e1f" opacity="0.55"/>
+    <rect x="0" y="-16" width="22" height="22" rx="6" fill="url(#brandGradPrezi)"/>
+    <polygon points="7,-11 7,-1 16,-6" fill="#0a0e1f"/>
+    <text x="32" y="0" font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#f4f4f5">CLIPNEXO</text>
+    <text x="32" y="18" font-family="Arial, sans-serif" font-size="13" fill="#a1a1aa">clipnexo.com</text>
+  </g>
+</svg>

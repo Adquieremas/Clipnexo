@@ -1,0 +1,67 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0%" stop-color="#1a1430" />
+      <stop offset="55%" stop-color="#120e22" />
+      <stop offset="100%" stop-color="#0a0812" />
+    </radialGradient>
+    <linearGradient id="brand" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f97316" />
+      <stop offset="50%" stop-color="#ec4899" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+    <linearGradient id="envGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f97316" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)" />
+
+  <!-- Decorative envelope/email motif, right side -->
+  <g transform="translate(790,150)" opacity="0.95">
+    <rect x="0" y="40" width="340" height="230" rx="18" fill="#1d1733" stroke="url(#envGrad)" stroke-width="3" />
+    <path d="M 10 55 L 170 180 L 330 55" fill="none" stroke="url(#envGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- growth arrow coming out of envelope -->
+    <polyline points="40,330 120,270 190,300 320,190" fill="none" stroke="url(#brand)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="320,190 290,196 310,220" fill="#8b5cf6" />
+    <circle cx="40" cy="330" r="7" fill="#f97316" />
+    <circle cx="120" cy="270" r="7" fill="#ec4899" />
+    <circle cx="190" cy="300" r="7" fill="#ec4899" />
+  </g>
+
+  <!-- small floating envelope icons -->
+  <g opacity="0.5">
+    <rect x="860" y="80" width="56" height="38" rx="6" fill="none" stroke="#f97316" stroke-width="2.5" />
+    <path d="M 862 84 L 888 104 L 914 84" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+  <g opacity="0.4">
+    <rect x="1020" y="420" width="48" height="33" rx="5" fill="none" stroke="#ec4899" stroke-width="2.5" />
+    <path d="M 1022 423 L 1044 440 L 1066 423" fill="none" stroke="#ec4899" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+
+  <!-- Wordmark -->
+  <text x="80" y="230" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="150" fill="url(#brand)">KIT</text>
+  <text x="84" y="290" font-family="Arial, sans-serif" font-weight="700" font-size="34" fill="#f5f3ff" letter-spacing="2">PARA CREADORES</text>
+  <text x="84" y="335" font-family="Arial, sans-serif" font-weight="400" font-size="24" fill="#b9b3cf">Email marketing y newsletters</text>
+
+  <!-- bottom timeline/bars decorative motif -->
+  <g transform="translate(80,470)" opacity="0.85">
+    <line x1="0" y1="60" x2="520" y2="60" stroke="#3a3356" stroke-width="2" />
+    <rect x="0" y="30" width="14" height="30" fill="#f97316" />
+    <rect x="30" y="10" width="14" height="50" fill="#ec4899" />
+    <rect x="60" y="40" width="14" height="20" fill="#8b5cf6" />
+    <rect x="90" y="0" width="14" height="60" fill="#f97316" />
+    <rect x="120" y="22" width="14" height="38" fill="#ec4899" />
+    <circle cx="200" cy="30" r="5" fill="#f5f3ff" />
+    <circle cx="260" cy="30" r="5" fill="#f5f3ff" opacity="0.6" />
+    <circle cx="320" cy="30" r="5" fill="#f5f3ff" opacity="0.3" />
+  </g>
+
+  <!-- CLIPNEXO watermark bottom-right -->
+  <g transform="translate(960,560)" opacity="0.92">
+    <rect x="0" y="0" width="22" height="22" rx="5" fill="url(#brand)" />
+    <text x="30" y="17" font-family="Arial, sans-serif" font-weight="700" font-size="17" fill="#f5f3ff">CLIPNEXO</text>
+    <text x="0" y="40" font-family="Arial, sans-serif" font-weight="400" font-size="13" fill="#8a84a0">clipnexo.com</text>
+  </g>
+</svg>

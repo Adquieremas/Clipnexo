@@ -174,11 +174,33 @@ function SectionRenderer({ section, lang }: { section: BlogPostSection; lang: st
         </div>
       );
     }
+    case "cta-blog":
+      return (
+        <div className="blog-cta-affiliate">
+          <p>{section.text}</p>
+          <a
+            href={section.href}
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+            className="blog-cta-affiliate-link"
+          >
+            {section.label}
+          </a>
+        </div>
+      );
     case "note":
       return (
         <div className="blog-note">
           <p>{section.text}</p>
         </div>
+      );
+    case "image":
+      return (
+        <figure className="blog-inline-image">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={section.src} alt={section.alt} loading="lazy" />
+          {section.caption && <figcaption>{section.caption}</figcaption>}
+        </figure>
       );
     default:
       return null;
@@ -198,6 +220,11 @@ function RelatedToolsSection({ post, lang }: { post: BlogPost; lang: string }) {
 
   const toolLabels: Record<string, Record<string, string>> = {
     tiktokTools: { es: "Herramientas de TikTok", en: "TikTok tools", pt: "Ferramentas de TikTok" },
+    youtubeTools: { es: "Herramientas de YouTube", en: "YouTube tools", pt: "Ferramentas de YouTube" },
+    instagramTools: { es: "Herramientas de Instagram", en: "Instagram tools", pt: "Ferramentas de Instagram" },
+    socialMediaTools: { es: "Herramientas para redes sociales", en: "Social media tools", pt: "Ferramentas para redes sociais" },
+    shortVideoTools: { es: "Herramientas para videos cortos", en: "Short video tools", pt: "Ferramentas para vídeos curtos" },
+    studentsTools: { es: "Herramientas para estudiantes", en: "Student tools", pt: "Ferramentas para estudantes" },
     tools: { es: "Todas las herramientas", en: "All tools", pt: "Todas as ferramentas" },
     tiktokHashtags: { es: "Generador de hashtags", en: "Hashtag generator", pt: "Gerador de hashtags" },
     tiktokCaptions: { es: "Generador de captions", en: "Caption generator", pt: "Gerador de legendas" },
@@ -217,6 +244,13 @@ function RelatedToolsSection({ post, lang }: { post: BlogPost; lang: string }) {
     soundsLibrary: { es: "Biblioteca de sonidos", en: "Sound library", pt: "Biblioteca de sons" },
     memesLibrary: { es: "Memes gratis", en: "Free memes", pt: "Memes grátis" },
     emojiLibrary: { es: "Emojis gratis", en: "Free emojis", pt: "Emojis grátis" },
+    shortVideoTitleHashtag: { es: "Títulos y hashtags para videos cortos", en: "Titles and hashtags for short videos", pt: "Títulos e hashtags para vídeos curtos" },
+    wordCounter: { es: "Contador de palabras", en: "Word counter", pt: "Contador de palavras" },
+    caseConverter: { es: "Convertir mayúsculas", en: "Case converter", pt: "Conversor de maiúsculas" },
+    outlineGenerator: { es: "Generador de índice", en: "Outline generator", pt: "Gerador de índice" },
+    assignmentTitleGenerator: { es: "Generador de títulos", en: "Title generator", pt: "Gerador de títulos" },
+    introductionGenerator: { es: "Generador de introducciones", en: "Introduction generator", pt: "Gerador de introduções" },
+    conclusionGenerator: { es: "Generador de conclusiones", en: "Conclusion generator", pt: "Gerador de conclusões" },
   };
 
   return (

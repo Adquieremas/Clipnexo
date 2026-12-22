@@ -1,0 +1,61 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgDescript" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0c0b10"/>
+      <stop offset="1" stop-color="#1a1420"/>
+    </linearGradient>
+    <linearGradient id="brandGradDescript" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ec1f8d"/>
+      <stop offset="0.55" stop-color="#9b2fd6"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <radialGradient id="glowDescript" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bgDescript)"/>
+  <circle cx="960" cy="170" r="260" fill="url(#glowDescript)"/>
+  <circle cx="150" cy="500" r="200" fill="#ec1f8d" opacity="0.1"/>
+
+  <!-- Text-to-waveform motif -->
+  <g transform="translate(760,150)">
+    <rect x="0" y="0" width="110" height="14" rx="7" fill="url(#brandGradDescript)" opacity="0.9"/>
+    <rect x="0" y="34" width="220" height="14" rx="7" fill="#e4e4e7" opacity="0.5"/>
+    <rect x="0" y="68" width="160" height="14" rx="7" fill="#e4e4e7" opacity="0.5"/>
+    <g transform="translate(0,120)" stroke="url(#brandGradDescript)" stroke-width="9" stroke-linecap="round">
+      <line x1="0" y1="20" x2="0" y2="40"/>
+      <line x1="26" y1="0" x2="26" y2="60"/>
+      <line x1="52" y1="12" x2="52" y2="48"/>
+      <line x1="78" y1="-14" x2="78" y2="74"/>
+      <line x1="104" y1="8" x2="104" y2="52"/>
+      <line x1="130" y1="18" x2="130" y2="42"/>
+    </g>
+  </g>
+
+  <text x="90" y="195" font-family="Arial, sans-serif" font-size="110" font-weight="900" fill="url(#brandGradDescript)">DE</text>
+  <text x="90" y="305" font-family="Arial, sans-serif" font-size="110" font-weight="900" fill="url(#brandGradDescript)">SCRIPT</text>
+  <text x="92" y="355" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#e4e4e7">Edita video como texto</text>
+  <text x="92" y="395" font-family="Arial, sans-serif" font-size="22" fill="#a1a1aa">IA, precios y para quién es</text>
+
+  <g stroke="#52525b" stroke-width="6" stroke-linecap="round" opacity="0.7">
+    <line x1="90" y1="450" x2="520" y2="450"/>
+  </g>
+  <g fill="#71717a">
+    <rect x="90" y="468" width="10" height="14" rx="2"/>
+    <rect x="160" y="454" width="10" height="42" rx="2"/>
+    <rect x="230" y="464" width="10" height="22" rx="2"/>
+    <rect x="300" y="448" width="10" height="54" rx="2"/>
+    <rect x="370" y="460" width="10" height="30" rx="2"/>
+    <rect x="440" y="466" width="10" height="18" rx="2"/>
+  </g>
+
+  <!-- Clipnexo watermark -->
+  <g transform="translate(980,560)" opacity="0.92">
+    <rect x="-14" y="-28" width="234" height="52" rx="14" fill="#0c0b10" opacity="0.55"/>
+    <rect x="0" y="-16" width="22" height="22" rx="6" fill="url(#brandGradDescript)"/>
+    <polygon points="7,-11 7,-1 16,-6" fill="#0c0b10"/>
+    <text x="32" y="0" font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#f4f4f5">CLIPNEXO</text>
+    <text x="32" y="18" font-family="Arial, sans-serif" font-size="13" fill="#a1a1aa">clipnexo.com</text>
+  </g>
+</svg>

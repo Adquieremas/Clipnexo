@@ -1,0 +1,59 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgRenderforest" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#06120d"/>
+      <stop offset="1" stop-color="#0d1a28"/>
+    </linearGradient>
+    <linearGradient id="brandGradRenderforest" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#16a34a"/>
+      <stop offset="0.55" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#d946ef"/>
+    </linearGradient>
+    <radialGradient id="glowRenderforest" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bgRenderforest)"/>
+  <circle cx="930" cy="150" r="260" fill="url(#glowRenderforest)"/>
+  <circle cx="150" cy="530" r="200" fill="#16a34a" opacity="0.12"/>
+
+  <!-- Idea-to-video generation motif: a spark/idea becoming a video frame -->
+  <g transform="translate(730,90)">
+    <path d="M130 0 L146 40 L186 56 L146 72 L130 112 L114 72 L74 56 L114 40 Z" fill="#d946ef" opacity="0.9"/>
+    <g stroke="url(#brandGradRenderforest)" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" opacity="0.8">
+      <path d="M130 118 C 130 150, 130 160, 130 180" fill="none"/>
+    </g>
+    <rect x="20" y="190" width="220" height="150" rx="18" fill="none" stroke="url(#brandGradRenderforest)" stroke-width="6"/>
+    <polygon points="110,240 110,290 150,265" fill="url(#brandGradRenderforest)"/>
+    <circle cx="205" cy="215" r="7" fill="#22d3ee"/>
+    <circle cx="225" cy="215" r="7" fill="#d946ef"/>
+    <circle cx="55" cy="215" r="7" fill="#16a34a"/>
+  </g>
+
+  <text x="90" y="195" font-family="Arial, sans-serif" font-size="100" font-weight="900" fill="url(#brandGradRenderforest)">RENDER</text>
+  <text x="90" y="300" font-family="Arial, sans-serif" font-size="100" font-weight="900" fill="url(#brandGradRenderforest)">FOREST</text>
+  <text x="92" y="350" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#e4e4e7">Video, imagen y marca con IA</text>
+  <text x="92" y="390" font-family="Arial, sans-serif" font-size="22" fill="#a1a1aa">Funciones, modelos y precios</text>
+
+  <g stroke="#52525b" stroke-width="6" stroke-linecap="round" opacity="0.7">
+    <line x1="90" y1="445" x2="520" y2="445"/>
+  </g>
+  <g fill="#71717a">
+    <rect x="90" y="460" width="10" height="20" rx="2"/>
+    <rect x="160" y="450" width="10" height="40" rx="2"/>
+    <rect x="230" y="465" width="10" height="14" rx="2"/>
+    <rect x="300" y="445" width="10" height="48" rx="2"/>
+    <rect x="370" y="457" width="10" height="26" rx="2"/>
+    <rect x="440" y="463" width="10" height="18" rx="2"/>
+  </g>
+
+  <!-- Clipnexo watermark -->
+  <g transform="translate(980,560)" opacity="0.92">
+    <rect x="-14" y="-28" width="234" height="52" rx="14" fill="#06120d" opacity="0.55"/>
+    <rect x="0" y="-16" width="22" height="22" rx="6" fill="url(#brandGradRenderforest)"/>
+    <polygon points="7,-11 7,-1 16,-6" fill="#06120d"/>
+    <text x="32" y="0" font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#f4f4f5">CLIPNEXO</text>
+    <text x="32" y="18" font-family="Arial, sans-serif" font-size="13" fill="#a1a1aa">clipnexo.com</text>
+  </g>
+</svg>
