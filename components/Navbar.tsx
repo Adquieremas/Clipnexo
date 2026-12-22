@@ -18,101 +18,14 @@ import {
 } from "@/lib/routes";
 import { getBlogPostBySlug, getBlogUrl } from "@/lib/blog-content";
 import { navigation } from "@/lib/navigation";
-import { toolMenuContent } from "@/lib/tool-menu-content";
 import { getCategoryName, type SoundCategory } from "@/lib/sounds-db";
-import ToolIconBadge from "@/components/ToolIconBadge";
-import { TOOL_ICON_MAP } from "@/lib/tool-icon-map";
 
 type NavbarProps = {
   lang: string;
   soundCategories?: SoundCategory[];
 };
 
-type DesktopDropdownKey = "tools" | "resources" | "sounds" | "language";
-type ToolMenuKind = "tiktok" | "instagram" | "youtube" | "social" | "students";
-
-function ToolMenuIcon({ kind }: { kind: ToolMenuKind }) {
-  if (kind === "instagram") {
-    return (
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <rect x="4" y="4" width="16" height="16" rx="5" stroke="currentColor" strokeWidth="1.8" />
-        <circle cx="12" cy="12" r="3.3" stroke="currentColor" strokeWidth="1.8" />
-        <circle cx="17.3" cy="6.8" r="1" fill="currentColor" />
-      </svg>
-    );
-  }
-
-  if (kind === "youtube") {
-    return (
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <rect x="3" y="6" width="18" height="12" rx="4" stroke="currentColor" strokeWidth="1.8" />
-        <path d="M10 9.4L15 12L10 14.6V9.4Z" fill="currentColor" />
-      </svg>
-    );
-  }
-
-  if (kind === "social") {
-    return (
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <circle cx="18" cy="5" r="2.6" stroke="currentColor" strokeWidth="1.7" />
-        <circle cx="6" cy="12" r="2.6" stroke="currentColor" strokeWidth="1.7" />
-        <circle cx="18" cy="19" r="2.6" stroke="currentColor" strokeWidth="1.7" />
-        <path d="M8.3 10.7 15.7 6.6M8.3 13.3l7.4 4.1" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-      </svg>
-    );
-  }
-
-  if (kind === "students") {
-    return (
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="m2 9 10-4 10 4-10 4-10-4Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
-        <path d="M6 11v4c0 1.1 2.7 2.5 6 2.5s6-1.4 6-2.5v-4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-      </svg>
-    );
-  }
-
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M14 4V15.2C14 17.3 12.3 19 10.2 19C8.4 19 7 17.7 7 16.1C7 14.4 8.4 13.1 10.2 13.1C10.9 13.1 11.5 13.3 12 13.7V7.2C14.2 8.9 16.2 9.7 18 9.7V7.5C16.3 7.4 15 6.3 14 4Z" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-type ToolMenuOptionProps = {
-  href: string;
-  label: string;
-  description: string;
-  routeKey: RouteKey;
-  mobile?: boolean;
-  onClick?: () => void;
-};
-
-function ToolMenuOption({
-  href,
-  label,
-  description,
-  routeKey,
-  mobile = false,
-  onClick,
-}: ToolMenuOptionProps) {
-  const meta = TOOL_ICON_MAP[routeKey];
-  return (
-    <Link
-      href={href}
-      className={`nav-tool-option${mobile ? " mobile-tool-option" : ""}`}
-      role={mobile ? undefined : "menuitem"}
-      onClick={onClick}
-    >
-      <span className="nav-tool-option-icon">
-        <ToolIconBadge icon={meta?.icon ?? "type"} color={meta?.color ?? "social"} size={mobile ? 34 : 31} />
-      </span>
-      <span className="nav-tool-option-copy">
-        <span className="nav-tool-option-name">{label}</span>
-        <span className="nav-tool-option-desc">{description}</span>
-      </span>
-    </Link>
-  );
-}
+type DesktopDropdownKey = "resources" | "sounds" | "language";
 
 function getBlogSlugFromPath(pathname: string): string | null {
   const match = pathname.match(/^\/(es|en|pt)\/blog\/(.+)$/);
@@ -132,40 +45,6 @@ export default function Navbar({ lang, soundCategories = [] }: NavbarProps) {
   const currentRouteKey = getRouteKeyFromPath(pathname || "") || "home";
 
   const nav = navigation[currentLang] || navigation.es;
-  const toolCopy = toolMenuContent[currentLang];
-  const [tiktokColumn, youtubeColumn, instagramColumn, socialColumn, studentsColumn] = nav.tools.columns;
-  const toolMenuGroups = [
-    {
-      kind: "tiktok" as const,
-      title: tiktokColumn.title,
-      routeKey: tiktokColumn.routeKey,
-      links: tiktokColumn.links,
-    },
-    {
-      kind: "instagram" as const,
-      title: instagramColumn.title,
-      routeKey: instagramColumn.routeKey,
-      links: instagramColumn.links,
-    },
-    {
-      kind: "youtube" as const,
-      title: youtubeColumn.title,
-      routeKey: youtubeColumn.routeKey,
-      links: youtubeColumn.links,
-    },
-    {
-      kind: "social" as const,
-      title: socialColumn.title,
-      routeKey: socialColumn.routeKey,
-      links: socialColumn.links,
-    },
-    {
-      kind: "students" as const,
-      title: studentsColumn.title,
-      routeKey: studentsColumn.routeKey,
-      links: studentsColumn.links,
-    },
-  ];
 
   const toolsHref = getLocalizedRoute("tools", currentLang);
   const blogHref = `/${currentLang}/blog`;
@@ -369,90 +248,9 @@ export default function Navbar({ lang, soundCategories = [] }: NavbarProps) {
         </Link>
 
         <nav ref={desktopNavRef} className="nav-desktop" aria-label="Main navigation">
-          <div
-            data-dropdown="tools"
-            className={`nav-dropdown nav-tools-dropdown${openDropdown === "tools" ? " nav-dropdown-open" : ""}`}
-            onMouseEnter={() => openDesktopDropdown("tools")}
-            onMouseLeave={scheduleDropdownClose}
-            onBlurCapture={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                scheduleDropdownClose();
-              }
-            }}
-          >
-            <button
-              ref={(node) => {
-                dropdownButtonRefs.current.tools = node || undefined;
-              }}
-              type="button"
-              className="nav-btn"
-              aria-haspopup="menu"
-              aria-expanded={openDropdown === "tools"}
-              aria-controls="nav-tools-menu"
-              onClick={() => openDesktopDropdown("tools")}
-              onKeyDown={(event) => handleDropdownButtonKeyDown(event, "tools")}
-            >
-              {nav.tools.label}
-              <svg className="nav-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                <path d="M3 5L6 8L9 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </button>
-            <div
-              id="nav-tools-menu"
-              className="nav-dropdown-menu nav-mega-menu nav-tools-menu"
-              role="menu"
-              aria-label={nav.tools.label}
-              onMouseEnter={cancelDropdownClose}
-              onKeyDown={(event) => handleDropdownMenuKeyDown(event, "tools")}
-            >
-              <div className="nav-tools-grid">
-                {toolMenuGroups.map((group) => (
-                  <section key={group.kind} className={`nav-tool-group nav-tool-group-${group.kind}`}>
-                    <div className="nav-tool-group-heading">
-                      <span className={`nav-tool-group-icon nav-tool-option-icon-${group.kind}`}>
-                        <ToolMenuIcon kind={group.kind} />
-                      </span>
-                      <div className="nav-tool-group-title">
-                        <Link
-                          href={resolveHref(group.routeKey as RouteKey)}
-                          role="menuitem"
-                          onClick={closeDesktopDropdown}
-                        >
-                          {group.title}
-                        </Link>
-                      </div>
-                    </div>
-
-                    <div className="nav-tool-options">
-                      {group.links.map((link) => (
-                        <ToolMenuOption
-                          key={link.label}
-                          href={resolveHref(link.routeKey)}
-                          label={link.label}
-                          description={toolCopy.descriptions[link.routeKey] || link.label}
-                          routeKey={link.routeKey}
-                          onClick={closeDesktopDropdown}
-                        />
-                      ))}
-                    </div>
-                  </section>
-                ))}
-              </div>
-              <div className="nav-mega-footer">
-                <Link
-                  href={resolveHref(nav.tools.footerLink.routeKey)}
-                  className="nav-mega-footer-link"
-                  role="menuitem"
-                  onClick={closeDesktopDropdown}
-                >
-                  {nav.tools.footerLink.label}
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                    <path d="M3 7H11M11 7L8 4M11 7L8 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </Link>
-              </div>
-            </div>
-          </div>
+          <Link href={toolsHref} className="nav-link">
+            {nav.tools.label}
+          </Link>
 
           <div
             data-dropdown="resources"
@@ -687,75 +485,9 @@ export default function Navbar({ lang, soundCategories = [] }: NavbarProps) {
           </div>
 
           <nav className="mobile-drawer-body">
-            <div className="mobile-accordion">
-              <button
-                type="button"
-                className="mobile-accordion-btn"
-                onClick={() => toggleAccordion("tools")}
-                aria-expanded={accordions.tools || false}
-                aria-controls="mobile-tools-menu"
-              >
-                <span className="mobile-accordion-btn-label">{nav.tools.label}</span>
-                <svg
-                  className={`mobile-accordion-chevron${accordions.tools ? " open" : ""}`}
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </button>
-              {accordions.tools && (
-                <div id="mobile-tools-menu" className="mobile-accordion-content mobile-tools-content">
-                  <div className="mobile-tools-groups">
-                    {toolMenuGroups.map((group) => {
-                      const groupRouteKeys = new Set(group.links.map((link) => link.routeKey));
-                      const mobileLinks = nav.mobileHighlightedTools.filter((link) =>
-                        groupRouteKeys.has(link.routeKey)
-                      );
-
-                      if (!mobileLinks.length) return null;
-
-                      return (
-                        <section key={group.kind} className="mobile-tool-group">
-                          <div className="mobile-tool-group-heading">
-                            <span className={`nav-tool-group-icon nav-tool-option-icon-${group.kind}`}>
-                              <ToolMenuIcon kind={group.kind} />
-                            </span>
-                            <div className="mobile-tool-group-title">{group.title}</div>
-                          </div>
-                          <div className="mobile-tool-options">
-                            {mobileLinks.map((link) => (
-                              <ToolMenuOption
-                                key={link.label}
-                                href={resolveHref(link.routeKey)}
-                                label={link.label}
-                                description={toolCopy.descriptions[link.routeKey] || link.label}
-                                routeKey={link.routeKey}
-                                mobile
-                                onClick={closeMobile}
-                              />
-                            ))}
-                          </div>
-                        </section>
-                      );
-                    })}
-                  </div>
-                  <Link
-                    href={resolveHref(nav.tools.footerLink.routeKey)}
-                    className="mobile-tools-footer-link"
-                    onClick={closeMobile}
-                  >
-                    {nav.tools.footerLink.label}
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                      <path d="M3 7H11M11 7L8 4M11 7L8 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                  </Link>
-                </div>
-              )}
-            </div>
+            <Link href={toolsHref} className="mobile-direct-link" onClick={closeMobile}>
+              {nav.tools.label}
+            </Link>
 
             <div className="mobile-accordion">
               <button

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { legalContent } from "@/lib/legal-content";
 import { buildSeoMetadata } from "@/lib/seo";
 import { getLocalizedRoute } from "@/lib/routes";
@@ -327,76 +328,94 @@ export default async function Page({ params }: PageProps) {
           </p>
         </section>
 
-        <section style={{ marginBottom: "28px" }}>
+        <section style={{ marginBottom: "32px" }}>
           <h2
             style={{
               fontSize: "clamp(22px, 3vw, 30px)",
               lineHeight: 1.2,
               fontWeight: 800,
-              margin: "0 0 10px",
+              margin: "0 0 16px",
               color: "var(--text-primary)",
             }}
           >
             {t.whyTitle}
           </h2>
-          <ul style={{ paddingLeft: "24px", margin: 0, color: "var(--text-primary)" }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+              gap: "12px",
+            }}
+          >
             {t.whyItems.map((item) => (
-              <li key={item} style={{ marginBottom: "8px", fontSize: "16px", lineHeight: 1.7 }}>
-                {item}
-              </li>
+              <div
+                key={item}
+                className="tool-card"
+                style={{ display: "flex", gap: "10px", alignItems: "flex-start", padding: "16px" }}
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  aria-hidden="true"
+                  style={{ flexShrink: 0, marginTop: "2px", color: "var(--accent)" }}
+                >
+                  <circle cx="10" cy="10" r="9" stroke="currentColor" strokeWidth="1.6" />
+                  <path d="M6 10.3l2.6 2.6L14 7.3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span style={{ fontSize: "15px", lineHeight: 1.6, color: "var(--text-primary)" }}>{item}</span>
+              </div>
             ))}
-          </ul>
+          </div>
         </section>
 
-        <section style={{ marginBottom: "28px" }}>
-          <h2
+        <section style={{ marginBottom: "32px" }}>
+          <div
             style={{
-              fontSize: "clamp(22px, 3vw, 30px)",
-              lineHeight: 1.2,
-              fontWeight: 800,
-              margin: "0 0 10px",
-              color: "var(--text-primary)",
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+              gap: "16px",
             }}
           >
-            {t.compatibilityTitle}
-          </h2>
-          <p style={{ fontSize: "16px", lineHeight: 1.75, color: "var(--text-primary)", margin: 0 }}>
-            {t.compatibilityText}
-          </p>
-        </section>
+            <div className="tool-card">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ color: "var(--accent)", marginBottom: "10px" }}>
+                <rect x="6" y="2.5" width="9" height="15" rx="1.6" stroke="currentColor" strokeWidth="1.6" />
+                <path d="M9 15.5h3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                <rect x="16.5" y="8" width="5.5" height="9" rx="1.2" stroke="currentColor" strokeWidth="1.6" />
+              </svg>
+              <h3 style={{ fontSize: "18px", fontWeight: 700, margin: "0 0 8px", color: "var(--text-primary)" }}>
+                {t.compatibilityTitle}
+              </h3>
+              <p style={{ fontSize: "15px", lineHeight: 1.7, color: "var(--text-primary)", margin: 0 }}>
+                {t.compatibilityText}
+              </p>
+            </div>
 
-        <section style={{ marginBottom: "28px" }}>
-          <h2
-            style={{
-              fontSize: "clamp(22px, 3vw, 30px)",
-              lineHeight: 1.2,
-              fontWeight: 800,
-              margin: "0 0 10px",
-              color: "var(--text-primary)",
-            }}
-          >
-            {t.qualityTitle}
-          </h2>
-          <p style={{ fontSize: "16px", lineHeight: 1.75, color: "var(--text-primary)", margin: 0 }}>
-            {t.qualityText}
-          </p>
-        </section>
+            <div className="tool-card">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ color: "var(--accent)", marginBottom: "10px" }}>
+                <path d="M13 3L4 14h6l-1 7 9-11h-6l1-7Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+              </svg>
+              <h3 style={{ fontSize: "18px", fontWeight: 700, margin: "0 0 8px", color: "var(--text-primary)" }}>
+                {t.qualityTitle}
+              </h3>
+              <p style={{ fontSize: "15px", lineHeight: 1.7, color: "var(--text-primary)", margin: 0 }}>
+                {t.qualityText}
+              </p>
+            </div>
 
-        <section style={{ marginBottom: "28px" }}>
-          <h2
-            style={{
-              fontSize: "clamp(22px, 3vw, 30px)",
-              lineHeight: 1.2,
-              fontWeight: 800,
-              margin: "0 0 10px",
-              color: "var(--text-primary)",
-            }}
-          >
-            {t.securityTitle}
-          </h2>
-          <p style={{ fontSize: "16px", lineHeight: 1.75, color: "var(--text-primary)", margin: 0 }}>
-            {t.securityText}
-          </p>
+            <div className="tool-card">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ color: "var(--accent)", marginBottom: "10px" }}>
+                <path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6l7-3Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+              </svg>
+              <h3 style={{ fontSize: "18px", fontWeight: 700, margin: "0 0 8px", color: "var(--text-primary)" }}>
+                {t.securityTitle}
+              </h3>
+              <p style={{ fontSize: "15px", lineHeight: 1.7, color: "var(--text-primary)", margin: 0 }}>
+                {t.securityText}
+              </p>
+            </div>
+          </div>
         </section>
 
         <section style={{ marginBottom: "28px" }}>
@@ -411,27 +430,29 @@ export default async function Page({ params }: PageProps) {
           >
             {t.faqTitle}
           </h2>
-          {t.faqs.map((item, i) => (
-            <div key={`${item.q}-${i}`} style={{ marginBottom: "16px" }}>
-              <h3
-                style={{
-                  fontSize: "18px",
-                  lineHeight: 1.35,
-                  fontWeight: 700,
-                  margin: "0 0 6px",
-                  color: "var(--text-primary)",
-                }}
-              >
-                {item.q}
-              </h3>
-              <p style={{ fontSize: "15px", lineHeight: 1.7, color: "var(--text-primary)", margin: 0 }}>
-                {item.a}
-              </p>
-            </div>
-          ))}
+          <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+            {t.faqs.map((item, i) => (
+              <div key={`${item.q}-${i}`} className="tool-card" style={{ padding: "18px 20px" }}>
+                <h3
+                  style={{
+                    fontSize: "17px",
+                    lineHeight: 1.35,
+                    fontWeight: 700,
+                    margin: "0 0 6px",
+                    color: "var(--text-primary)",
+                  }}
+                >
+                  {item.q}
+                </h3>
+                <p style={{ fontSize: "15px", lineHeight: 1.7, color: "var(--text-primary)", margin: 0 }}>
+                  {item.a}
+                </p>
+              </div>
+            ))}
+          </div>
         </section>
 
-        <section style={{ marginBottom: "28px" }}>
+        <section className="tool-card" style={{ marginBottom: "28px", textAlign: "center" }}>
           <h2
             style={{
               fontSize: "clamp(22px, 3vw, 30px)",
@@ -443,17 +464,17 @@ export default async function Page({ params }: PageProps) {
           >
             {t.toolsTitle}
           </h2>
-          <p style={{ fontSize: "16px", lineHeight: 1.7, color: "var(--text-primary)", margin: "0 0 14px" }}>
+          <p style={{ fontSize: "16px", lineHeight: 1.7, color: "var(--text-primary)", margin: "0 auto 18px", maxWidth: "560px" }}>
             {t.toolsIntro}
           </p>
-          <ul style={{ paddingLeft: "24px", margin: 0 }}>
-            <li style={{ marginBottom: "8px", fontSize: "16px", lineHeight: 1.7 }}>
-              <a href={links.hrefTiktok}>{links.labelTiktok}</a>
-            </li>
-            <li style={{ marginBottom: "8px", fontSize: "16px", lineHeight: 1.7 }}>
-              <a href={links.hrefTools}>{links.labelTools}</a>
-            </li>
-          </ul>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", justifyContent: "center" }}>
+            <Link href={links.hrefTools} className="tool-button" style={{ display: "inline-flex", alignItems: "center", textDecoration: "none" }}>
+              {links.labelTools}
+            </Link>
+            <Link href={links.hrefTiktok} className="tool-button-secondary" style={{ display: "inline-flex", alignItems: "center", textDecoration: "none" }}>
+              {links.labelTiktok}
+            </Link>
+          </div>
         </section>
 
         <section style={{ marginBottom: "8px" }}>

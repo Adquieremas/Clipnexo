@@ -14,6 +14,8 @@ import SoundCard from "@/components/sounds/SoundCard";
 import { MEMES, getMemePosterUrl } from "@/lib/memes-data";
 import { EMOJIS, getEmojiUrl } from "@/lib/emojis-data";
 import RecommendedProducts from "@/components/RecommendedProducts";
+import { getBlogPostsByLang } from "@/lib/blog-content";
+import BlogCard from "@/components/blog/BlogCard";
 
 // Revalidate periodically so newly uploaded sounds appear in the spotlight
 // without requiring a redeploy.
@@ -37,6 +39,8 @@ type PageContent = {
   memesCount: string;
   emojisLabel: string;
   emojisCount: string;
+  blogTitle: string;
+  blogCta: string;
 };
 
 const titles: Record<string, string> = {
@@ -70,6 +74,8 @@ const pageContent: Record<string, PageContent> = {
     memesCount: `${MEMES.length} memes en video`,
     emojisLabel: "Emojis gratis",
     emojisCount: `${EMOJIS.length} emojis para descargar`,
+    blogTitle: "Del blog de Clipnexo",
+    blogCta: "Ver todo el blog",
   },
   en: {
     h1: "Free tools and sounds for creators",
@@ -85,6 +91,8 @@ const pageContent: Record<string, PageContent> = {
     memesCount: `${MEMES.length} video memes`,
     emojisLabel: "Free emojis",
     emojisCount: `${EMOJIS.length} emojis to download`,
+    blogTitle: "From the Clipnexo blog",
+    blogCta: "View the full blog",
   },
   pt: {
     h1: "Ferramentas e sons gratuitos para criadores",
@@ -100,6 +108,8 @@ const pageContent: Record<string, PageContent> = {
     memesCount: `${MEMES.length} memes em vídeo`,
     emojisLabel: "Emojis grátis",
     emojisCount: `${EMOJIS.length} emojis para baixar`,
+    blogTitle: "Do blog do Clipnexo",
+    blogCta: "Ver todo o blog",
   },
 };
 
@@ -128,6 +138,16 @@ export default async function Home({ params }: Props) {
   const soundsUrl = getToolRoute("soundsLibrary", currentLang);
   const memesUrl = getToolRoute("memesLibrary", currentLang);
   const emojisUrl = getToolRoute("emojiLibrary", currentLang);
+  const blogUrl = `/${currentLang}/blog`;
+
+  const blogPosts = getBlogPostsByLang(currentLang);
+  const homeBlogPosts = blogPosts.filter((p) => p.featured).slice(0, 3);
+  if (homeBlogPosts.length < 3) {
+    for (const post of blogPosts) {
+      if (homeBlogPosts.length >= 3) break;
+      if (!homeBlogPosts.includes(post)) homeBlogPosts.push(post);
+    }
+  }
 
   const memePreviews = [40, 90, 150, 210].map((i) => MEMES[i % MEMES.length]);
   const emojiPreviews = [10, 35, 60, 85].map((i) => EMOJIS[i % EMOJIS.length]);
@@ -269,6 +289,23 @@ export default async function Home({ params }: Props) {
           </Link>
         </div>
       </section>
+
+      {/* BLOG HIGHLIGHTS */}
+      {homeBlogPosts.length > 0 && (
+        <section className="home-section">
+          <div className="home-section-header">
+            <h2>{t.blogTitle}</h2>
+            <Link href={blogUrl} className="home-section-link">
+              {t.blogCta}
+            </Link>
+          </div>
+          <div className="blog-grid">
+            {homeBlogPosts.map((post) => (
+              <BlogCard key={post.slugKey} post={post} lang={currentLang} />
+            ))}
+          </div>
+        </section>
+      )}
 
       <RecommendedProducts lang={currentLang} />
     </main>
