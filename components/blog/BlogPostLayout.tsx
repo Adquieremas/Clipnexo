@@ -6,6 +6,7 @@ import {
   getBlogUrl,
   getBlogCategoryLabel,
   getAuthorUrl,
+  getBlogPostBySlugKey,
   type BlogPost,
   type BlogPostSection,
 } from "@/lib/blog-content";
@@ -188,6 +189,23 @@ function SectionRenderer({ section, lang }: { section: BlogPostSection; lang: st
           </a>
         </div>
       );
+    case "related-article": {
+      const currentLang = normalizeLang(lang) as "es" | "en" | "pt";
+      const relatedPost = getBlogPostBySlugKey(section.postKey);
+      if (!relatedPost) return null;
+      const relatedData = relatedPost.content[currentLang];
+      return (
+        <div className="blog-cta-related-article">
+          <p>{section.text}</p>
+          <Link href={getBlogUrl(relatedPost, currentLang)} className="blog-cta-related-article-link">
+            {relatedData.h1 || relatedData.title}
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3 7H11M11 7L8 4M11 7L8 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Link>
+        </div>
+      );
+    }
     case "note":
       return (
         <div className="blog-note">
