@@ -2825,12 +2825,6 @@ input::placeholder, textarea::placeholder {
   background: var(--border);
 }
 
-.recommended-products-disclosure {
-  margin-top: 14px;
-  font-size: 12px;
-  color: var(--text-tertiary);
-}
-
 @media (max-width: 640px) {
   .home-resources-grid {
     grid-template-columns: 1fr;

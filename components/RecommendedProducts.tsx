@@ -1,20 +1,17 @@
 import type { SupportedLang } from "@/lib/routes";
 import { RECOMMENDED_PRODUCTS, getRecommendedProductImageUrl } from "@/lib/recommended-products";
 
-const COPY: Record<SupportedLang, { title: string; disclosure: string; cta: string }> = {
+const COPY: Record<SupportedLang, { title: string; cta: string }> = {
   es: {
     title: "Recomendados para creadores",
-    disclosure: "Enlace de afiliado: si compras a través de él, podemos recibir una comisión sin costo extra para ti.",
     cta: "Ver producto",
   },
   en: {
     title: "Recommended for creators",
-    disclosure: "Affiliate link: if you buy through it, we may earn a commission at no extra cost to you.",
     cta: "View product",
   },
   pt: {
     title: "Recomendados para criadores",
-    disclosure: "Link de afiliado: se você comprar por ele, podemos receber uma comissão sem custo extra para você.",
     cta: "Ver produto",
   },
 };
@@ -60,7 +57,6 @@ export default function RecommendedProducts({ lang }: { lang: SupportedLang }) {
           </a>
         ))}
       </div>
-      <p className="recommended-products-disclosure">{c.disclosure}</p>
     </section>
   );
 }

@@ -22,7 +22,7 @@ export const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
     id: "mega-pack-creador-de-contenido",
     url: "https://go.hotmart.com/O82869476Q?dp=1",
     name: "Mega Pack Creador de Contenido",
-    imageKey: "recommended-products/mega-pack-creador-de-contenido.webp",
+    imageKey: "recommended-products/mega-pack-creador-de-contenido-v2.webp",
     description: {
       es: "Pack de recursos digitales: efectos de sonido, emojis, memes, iconos, motion backgrounds, videos y más para tus ediciones.",
       en: "Digital resource bundle: sound effects, emojis, memes, icons, motion backgrounds, videos and more for your edits.",
