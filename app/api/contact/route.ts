@@ -11,7 +11,7 @@ const SUBJECT_LABELS: Record<string, string> = {
   other: "Otro / Other",
 };
 
-const FROM_ADDRESS = "Clipnexo <no-responder@clipnexo.com>";
+const FROM_ADDRESS = { name: "Clipnexo", email: "no-responder@clipnexo.com" };
 
 type ContactBody = {
   name?: string;
@@ -80,7 +80,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ success: false, error: "turnstile_failed" }, { status: 403 });
   }
 
-  const to = (process.env.CONTACT_TO || "hola@clipnexo.com").trim();
+  const to = (process.env.CONTACT_TO || "clipnexod@gmail.com").trim();
 
   try {
     const { env } = await getCloudflareContext({ async: true });
@@ -91,11 +91,11 @@ export async function POST(request: NextRequest) {
     await env.SEND_EMAIL.send({
       from: FROM_ADDRESS,
       to,
-      replyTo: email,
       subject: sanitizeHeaderValue(`[Clipnexo contacto] ${SUBJECT_LABELS[subjectKey]} - ${name}`),
       text: `Nombre: ${name}\nCorreo: ${email}\nAsunto: ${SUBJECT_LABELS[subjectKey]}\n\nMensaje:\n${message}`,
     });
-  } catch {
+  } catch (err) {
+    console.error("contact send_email failed:", err);
     return NextResponse.json({ success: false, error: "email_send_failed" }, { status: 502 });
   }
 

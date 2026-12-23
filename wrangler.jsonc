@@ -71,10 +71,12 @@
 	"send_email": [
 		{
 			// Lets the contact form send mail through Cloudflare Email Routing.
-			// hola@clipnexo.com must be a verified destination address in the
-			// Email Routing dashboard for the zone.
+			// clipnexod@gmail.com is the verified destination address (the
+			// hola@clipnexo.com alias only has a forwarding rule to it, which
+			// is a separate thing from being verified for the send_email
+			// binding, so sends to hola@clipnexo.com are rejected).
 			"name": "SEND_EMAIL",
-			"destination_address": "hola@clipnexo.com"
+			"destination_address": "clipnexod@gmail.com"
 		}
 	]
 }
