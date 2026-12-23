@@ -2205,6 +2205,16 @@ input::placeholder, textarea::placeholder {
   margin: 0;
 }
 
+.blog-inline-link {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.blog-inline-link:hover {
+  color: var(--accent);
+}
+
 .blog-post-section ul,
 .blog-post-section ol {
   margin: 0;

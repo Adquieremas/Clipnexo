@@ -108,6 +108,41 @@ function ShareButtons({ title, url, lang }: { title: string; url: string; lang: 
   );
 }
 
+const INLINE_LINK_PATTERN = /\[([^\]]+)\]\(([^)]+)\)/g;
+
+function renderInlineText(text: string): ReactNode[] {
+  const nodes: ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let key = 0;
+
+  INLINE_LINK_PATTERN.lastIndex = 0;
+  while ((match = INLINE_LINK_PATTERN.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      nodes.push(text.slice(lastIndex, match.index));
+    }
+    const [, label, url] = match;
+    if (url.startsWith("/")) {
+      nodes.push(
+        <Link key={`link-${key++}`} href={url} className="blog-inline-link">
+          {label}
+        </Link>
+      );
+    } else {
+      nodes.push(
+        <a key={`link-${key++}`} href={url} target="_blank" rel="noopener noreferrer" className="blog-inline-link">
+          {label}
+        </a>
+      );
+    }
+    lastIndex = match.index + match[0].length;
+  }
+  if (lastIndex < text.length) {
+    nodes.push(text.slice(lastIndex));
+  }
+  return nodes;
+}
+
 function SectionRenderer({ section, lang }: { section: BlogPostSection; lang: string }) {
   switch (section.type) {
     case "h2":
@@ -115,7 +150,7 @@ function SectionRenderer({ section, lang }: { section: BlogPostSection; lang: st
     case "h3":
       return <h3>{section.text}</h3>;
     case "p":
-      return <p>{section.text}</p>;
+      return <p>{renderInlineText(section.text)}</p>;
     case "ul":
       return (
         <ul>
