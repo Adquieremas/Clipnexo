@@ -3,6 +3,7 @@ import Link from "next/link";
 import { legalContent } from "@/lib/legal-content";
 import { buildSeoMetadata } from "@/lib/seo";
 import { getLocalizedRoute } from "@/lib/routes";
+import { getAuthorUrl } from "@/lib/blog-content";
 
 type Lang = "es" | "en" | "pt";
 
@@ -15,6 +16,9 @@ type AboutContent = {
   intro: string;
   missionTitle: string;
   missionText: string;
+  teamTitle: string;
+  teamText: string[];
+  teamLinkLabel: string;
   whyTitle: string;
   whyItems: string[];
   compatibilityTitle: string;
@@ -51,10 +55,16 @@ const fallbackAbout: Record<Lang, AboutContent> = {
       "Clipnexo es una plataforma online de herramientas gratuitas para creadores de contenido: hashtags, captions, bios, guiones y títulos para TikTok, YouTube, Instagram y Facebook.",
     introTitle: "¿Qué es Clipnexo?",
     intro:
-      "Clipnexo es una plataforma pensada para creadores de contenido y editores de video que necesitan generar hashtags, captions, bios, ideas, guiones y títulos sin registro ni instalación de software. Funciona desde el navegador y ofrece una experiencia simple para quienes buscan rapidez, compatibilidad y facilidad de uso.",
+      "Clipnexo es una plataforma pensada para creadores de contenido y editores de video que necesitan generar hashtags, captions, bios, ideas, guiones y títulos sin registro ni instalación de software. Funciona desde el navegador y ofrece una experiencia simple para quienes buscan rapidez, compatibilidad y facilidad de uso. Además de los generadores de texto, el sitio incluye una biblioteca de sonidos, memes y stickers listos para descargar, herramientas pensadas para estudiantes y un blog con guías prácticas sobre TikTok, YouTube, Instagram y Facebook.",
     missionTitle: "Nuestra misión",
     missionText:
       "Nuestra misión es ofrecer herramientas confiables, rápidas y accesibles para preparar contenido en redes sociales sin complicaciones, manteniendo la privacidad del usuario y una experiencia estable en múltiples dispositivos.",
+    teamTitle: "Quiénes somos",
+    teamText: [
+      "Clipnexo es un proyecto creado por Dilmer Huaman Loayza, especialista en marketing digital. Nació de una necesidad concreta: después de años usando herramientas sueltas y dispersas para generar hashtags, captions, guiones y otros recursos para redes sociales, decidimos reunir todo eso en un solo sitio, gratuito y sin registro.",
+      "No somos una gran corporación de software: somos un proyecto enfocado en mantener cada herramienta simple, rápida y realmente útil, con contenido escrito a partir del uso real de cada plataforma, no de teoría genérica.",
+    ],
+    teamLinkLabel: "Conoce más sobre el autor",
     whyTitle: "¿Por qué usar Clipnexo?",
     whyItems: [
       "Genera hashtags, captions y bios para TikTok, Instagram y Facebook en segundos.",
@@ -93,6 +103,10 @@ const fallbackAbout: Record<Lang, AboutContent> = {
         q: "¿Clipnexo es gratis?",
         a: "Sí. Todas las herramientas de Clipnexo son gratuitas y no requieren registro.",
       },
+      {
+        q: "¿Quién creó Clipnexo?",
+        a: "Clipnexo fue creado por Dilmer Huaman Loayza, especialista en marketing digital. Puedes conocer más sobre él en la sección de autor del blog.",
+      },
     ],
     closingTitle: "Clipnexo: una plataforma práctica para creadores",
     closingText:
@@ -107,10 +121,16 @@ const fallbackAbout: Record<Lang, AboutContent> = {
       "Clipnexo is an online platform of free tools for content creators: hashtags, captions, bios, scripts and titles for TikTok, YouTube, Instagram and Facebook.",
     introTitle: "What is Clipnexo?",
     intro:
-      "Clipnexo is a platform built for content creators and video editors who want to generate hashtags, captions, bios, ideas, scripts and titles without registration or software installation. It works directly in the browser and offers a simple experience focused on speed, compatibility, and ease of use.",
+      "Clipnexo is a platform built for content creators and video editors who want to generate hashtags, captions, bios, ideas, scripts and titles without registration or software installation. It works directly in the browser and offers a simple experience focused on speed, compatibility, and ease of use. Besides the text generators, the site includes a library of sounds, memes and stickers ready to download, tools built for students, and a blog with practical guides on TikTok, YouTube, Instagram and Facebook.",
     missionTitle: "Our mission",
     missionText:
       "Our mission is to provide reliable, fast, and accessible tools for preparing social media content without complications, while preserving user privacy and a stable experience across multiple devices.",
+    teamTitle: "Who we are",
+    teamText: [
+      "Clipnexo is a project created by Dilmer Huaman Loayza, a digital marketing specialist. It started from a concrete need: after years of using scattered, separate tools to generate hashtags, captions, scripts and other social media resources, we decided to bring all of that together in one free site with no sign-up required.",
+      "We're not a large software corporation: we're a project focused on keeping every tool simple, fast and genuinely useful, with content written from real, hands-on use of each platform rather than generic theory.",
+    ],
+    teamLinkLabel: "Learn more about the author",
     whyTitle: "Why use Clipnexo?",
     whyItems: [
       "Generate hashtags, captions and bios for TikTok, Instagram and Facebook in seconds.",
@@ -149,6 +169,10 @@ const fallbackAbout: Record<Lang, AboutContent> = {
         q: "Is Clipnexo free?",
         a: "Yes. All Clipnexo tools are free and require no sign-up.",
       },
+      {
+        q: "Who created Clipnexo?",
+        a: "Clipnexo was created by Dilmer Huaman Loayza, a digital marketing specialist. You can learn more about him in the blog's author section.",
+      },
     ],
     closingTitle: "Clipnexo: a practical platform for creators",
     closingText:
@@ -163,10 +187,16 @@ const fallbackAbout: Record<Lang, AboutContent> = {
       "Clipnexo é uma plataforma online de ferramentas gratuitas para criadores de conteúdo: hashtags, legendas, bios, roteiros e títulos para TikTok, YouTube, Instagram e Facebook.",
     introTitle: "O que é o Clipnexo?",
     intro:
-      "Clipnexo é uma plataforma criada para criadores de conteúdo e editores de vídeo que desejam gerar hashtags, legendas, bios, ideias, roteiros e títulos sem registro nem instalação de software. Funciona diretamente no navegador e oferece uma experiência simples com foco em velocidade, compatibilidade e facilidade de uso.",
+      "Clipnexo é uma plataforma criada para criadores de conteúdo e editores de vídeo que desejam gerar hashtags, legendas, bios, ideias, roteiros e títulos sem registro nem instalação de software. Funciona diretamente no navegador e oferece uma experiência simples com foco em velocidade, compatibilidade e facilidade de uso. Além dos geradores de texto, o site conta com uma biblioteca de sons, memes e figurinhas prontos para baixar, ferramentas pensadas para estudantes e um blog com guias práticos sobre TikTok, YouTube, Instagram e Facebook.",
     missionTitle: "Nossa missão",
     missionText:
       "Nossa missão é oferecer ferramentas confiáveis, rápidas e acessíveis para preparar conteúdo nas redes sociais sem complicações, mantendo a privacidade do usuário e uma experiência estável em vários dispositivos.",
+    teamTitle: "Quem somos",
+    teamText: [
+      "A Clipnexo é um projeto criado por Dilmer Huaman Loayza, especialista em marketing digital. Nasceu de uma necessidade concreta: depois de anos usando ferramentas soltas e dispersas para gerar hashtags, legendas, roteiros e outros recursos para redes sociais, decidimos reunir tudo isso em um só site, gratuito e sem cadastro.",
+      "Não somos uma grande corporação de software: somos um projeto focado em manter cada ferramenta simples, rápida e realmente útil, com conteúdo escrito a partir do uso real de cada plataforma, não de teoria genérica.",
+    ],
+    teamLinkLabel: "Conheça mais sobre o autor",
     whyTitle: "Por que usar o Clipnexo?",
     whyItems: [
       "Gere hashtags, legendas e bios para TikTok, Instagram e Facebook em segundos.",
@@ -204,6 +234,10 @@ const fallbackAbout: Record<Lang, AboutContent> = {
       {
         q: "O Clipnexo é grátis?",
         a: "Sim. Todas as ferramentas do Clipnexo são gratuitas e não exigem cadastro.",
+      },
+      {
+        q: "Quem criou o Clipnexo?",
+        a: "O Clipnexo foi criado por Dilmer Huaman Loayza, especialista em marketing digital. Você pode conhecer mais sobre ele na seção de autor do blog.",
       },
     ],
     closingTitle: "Clipnexo: uma plataforma prática para criadores",
@@ -256,6 +290,7 @@ export default async function Page({ params }: PageProps) {
   };
 
   const links = toolLinks[currentLang];
+  const authorHref = getAuthorUrl("dilmer-huaman-loayza", currentLang);
 
   return (
     <main
@@ -326,6 +361,42 @@ export default async function Page({ params }: PageProps) {
           <p style={{ fontSize: "16px", lineHeight: 1.75, color: "var(--text-primary)", margin: 0 }}>
             {t.missionText}
           </p>
+        </section>
+
+        <section className="tool-card" style={{ marginBottom: "28px" }}>
+          <div style={{ display: "flex", gap: "12px", alignItems: "flex-start", marginBottom: "12px" }}>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ color: "var(--accent)", flexShrink: 0, marginTop: "2px" }}>
+              <circle cx="12" cy="8" r="3.4" stroke="currentColor" strokeWidth="1.6" />
+              <path d="M5 20c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
+            <h2
+              style={{
+                fontSize: "clamp(22px, 3vw, 30px)",
+                lineHeight: 1.2,
+                fontWeight: 800,
+                margin: 0,
+                color: "var(--text-primary)",
+              }}
+            >
+              {t.teamTitle}
+            </h2>
+          </div>
+          {t.teamText.map((paragraph, i) => (
+            <p
+              key={i}
+              style={{
+                fontSize: "16px",
+                lineHeight: 1.75,
+                color: "var(--text-primary)",
+                margin: "0 0 14px",
+              }}
+            >
+              {paragraph}
+            </p>
+          ))}
+          <Link href={authorHref} className="tool-button-secondary" style={{ display: "inline-flex", alignItems: "center", textDecoration: "none" }}>
+            {t.teamLinkLabel}
+          </Link>
         </section>
 
         <section style={{ marginBottom: "32px" }}>
