@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { unstable_cache } from "next/cache";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import CookieConsent from "@/components/CookieConsent";
 import { listCategories, type SoundCategory } from "@/lib/sounds-db";
 
 // Cached across requests: the nav's categories submenu doesn't need to be
@@ -44,6 +45,7 @@ export default async function LangLayout({
       <main>{children}</main>
 
       <Footer lang={currentLang} />
+      <CookieConsent lang={currentLang} />
     </div>
   );
 }
