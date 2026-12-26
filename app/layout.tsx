@@ -19,6 +19,9 @@ export const metadata: Metadata = {
   description: "Clipnexo ofrece herramientas gratuitas para creadores de contenido: hashtags, captions, guiones y títulos para TikTok, YouTube, Instagram y Facebook.",
   applicationName: "Clipnexo",
   manifest: "/manifest.webmanifest",
+  other: {
+    "google-adsense-account": "ca-pub-8294103154537594",
+  },
 };
 
 export const viewport: Viewport = {
@@ -34,6 +37,11 @@ export default function RootLayout({
     <html lang="es" className={inter.variable} suppressHydrationWarning>
       <body>
         {children}
+        <Script
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8294103154537594"
+          crossOrigin="anonymous"
+          strategy="beforeInteractive"
+        />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-JQRSPZY9RT"
           strategy="lazyOnload"

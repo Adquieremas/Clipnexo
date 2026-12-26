@@ -26,7 +26,7 @@ export const legalContent = {
       note: "Nota importante",
       noteText:
         "Clipnexo no tiene relación con TikTok ni con ByteDance Ltd. Esta herramienta se limita a facilitar el acceso a contenido públicamente disponible y no reclama propiedad sobre contenidos de terceros.",
-      updated: "Última actualización: 2026",
+      updated: "Última actualización: 25 de diciembre de 2026",
     },
     en: {
       title: "Copyright Policy (DMCA)",
@@ -54,7 +54,7 @@ export const legalContent = {
       note: "Important Note",
       noteText:
         "Clipnexo is not affiliated with TikTok or ByteDance Ltd. This tool is limited to facilitating access to publicly available content and does not claim ownership over third-party material.",
-      updated: "Last updated: 2026",
+      updated: "Last updated: December 25, 2026",
     },
     pt: {
       title: "Política de Direitos Autorais (DMCA)",
@@ -82,7 +82,7 @@ export const legalContent = {
       note: "Nota importante",
       noteText:
         "O Clipnexo não tem relação com o TikTok nem com a ByteDance Ltd. Esta ferramenta limita-se a facilitar o acesso a conteúdo publicamente disponível e não reivindica propriedade sobre materiais de terceiros.",
-      updated: "Última atualização: 2026",
+      updated: "Última atualização: 25 de dezembro de 2026",
     },
   },
 
@@ -118,7 +118,7 @@ export const legalContent = {
       contact: "Contacto",
       contactText:
         "Si tienes preguntas sobre esta Política de Privacidad o sobre el tratamiento de datos en Clipnexo, puedes escribirnos a: hola@clipnexo.com",
-      updated: "Última actualización: 2026",
+      updated: "Última actualización: 25 de diciembre de 2026",
     },
     en: {
       title: "Privacy Policy",
@@ -151,7 +151,7 @@ export const legalContent = {
       contact: "Contact",
       contactText:
         "If you have questions about this Privacy Policy or data handling at Clipnexo, you can contact us at: hola@clipnexo.com",
-      updated: "Last updated: 2026",
+      updated: "Last updated: December 25, 2026",
     },
     pt: {
       title: "Política de Privacidade",
@@ -184,7 +184,7 @@ export const legalContent = {
       contact: "Contato",
       contactText:
         "Se você tiver dúvidas sobre esta Política de Privacidade ou sobre o tratamento de dados no Clipnexo, pode entrar em contato conosco em: hola@clipnexo.com",
-      updated: "Última atualização: 2026",
+      updated: "Última atualização: 25 de dezembro de 2026",
     },
   },
 
@@ -220,7 +220,7 @@ export const legalContent = {
       contact: "Contacto",
       contactText:
         "Si tienes preguntas sobre estos Términos de servicio, puedes escribirnos a: hola@clipnexo.com",
-      updated: "Última actualización: 2026",
+      updated: "Última actualización: 25 de diciembre de 2026",
     },
     en: {
       title: "Terms of Service",
@@ -253,7 +253,7 @@ export const legalContent = {
       contact: "Contact",
       contactText:
         "If you have questions about these Terms of Service, you can contact us at: hola@clipnexo.com",
-      updated: "Last updated: 2026",
+      updated: "Last updated: December 25, 2026",
     },
     pt: {
       title: "Termos de Serviço",
@@ -286,7 +286,7 @@ export const legalContent = {
       contact: "Contato",
       contactText:
         "Se você tiver dúvidas sobre estes Termos de Serviço, pode entrar em contato conosco em: hola@clipnexo.com",
-      updated: "Última atualização: 2026",
+      updated: "Última atualização: 25 de dezembro de 2026",
     },
   },
 
@@ -315,7 +315,7 @@ export const legalContent = {
         "Ocurrió un error al enviar tu mensaje. Inténtalo de nuevo o escríbenos directamente a hola@clipnexo.com.",
       formValidationError: "Por favor completa todos los campos antes de enviar.",
       formTurnstileError: "Por favor verifica que no eres un robot antes de enviar.",
-      updated: "Última actualización: 2026",
+      updated: "Última actualización: 25 de diciembre de 2026",
     },
     en: {
       metaTitle: "Contact Clipnexo - Technical Support and",
@@ -341,7 +341,7 @@ export const legalContent = {
         "There was an error sending your message. Please try again or email us directly at hola@clipnexo.com.",
       formValidationError: "Please fill in all fields before submitting.",
       formTurnstileError: "Please verify you're not a robot before submitting.",
-      updated: "Last updated: 2026",
+      updated: "Last updated: December 25, 2026",
     },
     pt: {
       metaTitle: "Contato Clipnexo - Suporte Técnico e Consultas",
@@ -367,7 +367,7 @@ export const legalContent = {
         "Ocorreu um erro ao enviar sua mensagem. Tente novamente ou escreva diretamente para hola@clipnexo.com.",
       formValidationError: "Preencha todos os campos antes de enviar.",
       formTurnstileError: "Verifique que você não é um robô antes de enviar.",
-      updated: "Última atualização: 2026",
+      updated: "Última atualização: 25 de dezembro de 2026",
     },
   },
 };
