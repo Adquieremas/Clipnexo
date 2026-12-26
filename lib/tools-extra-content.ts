@@ -1683,7 +1683,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Más para tu canal",
         moreToolsIntro: "Optimiza tu canal con estas herramientas:",
         faqTitle: "Preguntas frecuentes",
-        faqs: [{ q: "¿Funciona en móviles?", a: "Sí, funciona tanto en navegadores móviles como de escritorio." }]
+        faqs: [
+          { q: "¿Funciona en móviles?", a: "Sí, funciona tanto en navegadores móviles como de escritorio." },
+          { q: "¿Necesito usar la URL completa de mi canal?", a: "Sí, debe ser la URL pública de tu canal (por ejemplo youtube.com/@tucanal), no la de un video individual." },
+          { q: "¿El enlace deja de funcionar si cambio el nombre de mi canal?", a: "No, el enlace apunta al identificador de tu canal y sigue funcionando aunque cambies el nombre visible." },
+          { q: "¿Puedo usarlo en anuncios pagados?", a: "Sí, es un enlace estándar de YouTube y puedes usarlo en campañas de Google Ads o redes sociales." },
+        ]
       },
       en: {
         metaTitle: "YouTube Subscribe Link Generator Online",
@@ -1700,7 +1705,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "More for your channel",
         moreToolsIntro: "Optimize your channel with these tools:",
         faqTitle: "Frequently Asked Questions",
-        faqs: [{ q: "Does it work on mobile?", a: "Yes, it works on both mobile and desktop browsers." }]
+        faqs: [
+          { q: "Does it work on mobile?", a: "Yes, it works on both mobile and desktop browsers." },
+          { q: "Do I need my channel's full URL?", a: "Yes, it must be your channel's public URL (e.g. youtube.com/@yourchannel), not a single video's link." },
+          { q: "Does the link stop working if I rename my channel?", a: "No, the link points to your channel ID rather than your display name, so it keeps working after a rename." },
+          { q: "Can I use it in paid ads?", a: "Yes, it's a standard YouTube link and works fine in Google Ads or social media campaigns." },
+        ]
       },
       pt: {
         metaTitle: "Gerador de links de inscrição YouTube grátis no",
@@ -1716,7 +1726,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Mais para seu canal",
         moreToolsIntro: "Otimize seu canal com estas ferramentas:",
         faqTitle: "Perguntas frequentes",
-        faqs: [{ q: "Funciona em celulares?", a: "Sim, funciona tanto em navegadores móveis quanto desktop." }]
+        faqs: [
+          { q: "Funciona em celulares?", a: "Sim, funciona tanto em navegadores móveis quanto desktop." },
+          { q: "Preciso usar a URL completa do meu canal?", a: "Sim, deve ser a URL pública do seu canal (ex. youtube.com/@seucanal), não a de um vídeo específico." },
+          { q: "O link para de funcionar se eu mudar o nome do canal?", a: "Não, o link aponta para o identificador do canal, não para o nome exibido, então continua funcionando." },
+          { q: "Posso usar em anúncios pagos?", a: "Sim, é um link padrão do YouTube e funciona em campanhas do Google Ads ou redes sociais." },
+        ]
       }
     }
   },
@@ -1738,7 +1753,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Herramientas de YouTube",
         moreToolsIntro: "Sigue optimizando tus videos:",
         faqTitle: "Preguntas frecuentes",
-        faqs: [{ q: "¿Es legal descargar miniaturas?", a: "Sí, para uso personal o referencia. No debes usarlas como propias sin permiso del autor." }]
+        faqs: [
+          { q: "¿Es legal descargar miniaturas?", a: "Sí, para uso personal o referencia. No debes usarlas como propias sin permiso del autor." },
+          { q: "¿Qué resoluciones puedo descargar?", a: "Normalmente hasta 1280×720 (HD) si el creador subió una miniatura en esa calidad; si no, se muestra la mejor disponible." },
+          { q: "¿Funciona con Shorts?", a: "Sí, funciona con cualquier video público, incluidos los Shorts, siempre que tenga una miniatura asignada." },
+          { q: "¿Por qué a veces no encuentra la miniatura?", a: "Puede ocurrir si el video es privado, fue eliminado o la URL tiene un formato no compatible." },
+        ]
       },
       en: {
         metaTitle: "Free YouTube Thumbnail Downloader",
@@ -1755,7 +1775,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "YouTube Tools",
         moreToolsIntro: "Keep optimizing your videos:",
         faqTitle: "Frequently Asked Questions",
-        faqs: [{ q: "Is it legal to download thumbnails?", a: "Yes, for personal use or reference. Do not use them as your own without permission." }]
+        faqs: [
+          { q: "Is it legal to download thumbnails?", a: "Yes, for personal use or reference. Do not use them as your own without permission." },
+          { q: "What resolutions can I download?", a: "Usually up to 1280×720 (HD) if the creator uploaded a custom thumbnail at that quality; otherwise, the best available version is shown." },
+          { q: "Does it work with Shorts?", a: "Yes, it works with any public video, including Shorts, as long as it has an assigned thumbnail." },
+          { q: "Why does it sometimes fail to find the thumbnail?", a: "This can happen if the video is private, was deleted, or the URL format isn't supported." },
+        ]
       },
       pt: {
         metaTitle: "Baixar miniaturas do YouTube grátis online",
@@ -1772,7 +1797,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Ferramentas de YouTube",
         moreToolsIntro: "Continue otimizando seus vídeos:",
         faqTitle: "Perguntas frequentes",
-        faqs: [{ q: "É legal baixar miniaturas?", a: "Sim, para uso pessoal ou referência. Não as use como suas sem permissão do autor." }]
+        faqs: [
+          { q: "É legal baixar miniaturas?", a: "Sim, para uso pessoal ou referência. Não as use como suas sem permissão do autor." },
+          { q: "Quais resoluções posso baixar?", a: "Geralmente até 1280×720 (HD) se o criador enviou uma miniatura nessa qualidade; caso contrário, é exibida a melhor versão disponível." },
+          { q: "Funciona com Shorts?", a: "Sim, funciona com qualquer vídeo público, incluindo Shorts, desde que tenha uma miniatura definida." },
+          { q: "Por que às vezes não encontra a miniatura?", a: "Isso pode acontecer se o vídeo for privado, tiver sido excluído ou a URL tiver um formato não compatível." },
+        ]
       }
     }
   },
@@ -1794,7 +1824,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Herramientas financieras",
         moreToolsIntro: "Otras formas de analizar tu éxito:",
         faqTitle: "Preguntas frecuentes",
-        faqs: [{ q: "¿El resultado es exacto?", a: "Es una estimación basada en promedios. YouTube descuenta una comisión del 45%." }]
+        faqs: [
+          { q: "¿El resultado es exacto?", a: "Es una estimación basada en promedios. YouTube descuenta una comisión del 45%." },
+          { q: "¿Qué es el CPM y cómo lo estimo?", a: "Es lo que pagan los anunciantes por cada 1000 vistas monetizadas; varía por nicho y país de la audiencia, normalmente entre $2 y $10." },
+          { q: "¿Todas las vistas generan ingresos?", a: "No, solo cuentan las vistas monetizadas (con anuncio mostrado), y no todos los espectadores ven un anuncio completo." },
+          { q: "¿Incluye membresías o Super Chat?", a: "No, esta calculadora solo estima ingresos por anuncios (CPM); otras fuentes de ingreso se suman aparte." },
+        ]
       },
       en: {
         metaTitle: "YouTube Money Calculator for Creators",
@@ -1811,7 +1846,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Financial Tools",
         moreToolsIntro: "Other ways to analyze your success:",
         faqTitle: "Frequently Asked Questions",
-        faqs: [{ q: "Is the result exact?", a: "It is an estimate based on averages. YouTube takes a 45% commission." }]
+        faqs: [
+          { q: "Is the result exact?", a: "It is an estimate based on averages. YouTube takes a 45% commission." },
+          { q: "What is CPM and how do I estimate it?", a: "It's what advertisers pay per 1000 monetized views; it varies by niche and audience country, typically between $2 and $10." },
+          { q: "Do all views generate income?", a: "No, only monetized views (where an ad is actually shown) count, and not every viewer sees a complete ad." },
+          { q: "Does it include memberships or Super Chat?", a: "No, this calculator only estimates ad (CPM) revenue; other income sources are separate." },
+        ]
       },
       pt: {
         metaTitle: "Calculadora de dinheiro do YouTube",
@@ -1826,8 +1866,13 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         tips: ["O CPM varia conforme o país do seu público.", "Nichos como finanças têm CPM mais alto.", "Aumente a duração dos vídeos para ter mais anúncios."],
         moreToolsTitle: "Ferramentas financeiras",
         moreToolsIntro: "Outras formas de analisar seu sucesso:",
-        faqTitle: "Preguntas frequentes",
-        faqs: [{ q: "O resultado é exato?", a: "É uma estimativa baseada em médias. O YouTube desconta uma comissão de 45%." }]
+        faqTitle: "Perguntas frequentes",
+        faqs: [
+          { q: "O resultado é exato?", a: "É uma estimativa baseada em médias. O YouTube desconta uma comissão de 45%." },
+          { q: "O que é CPM e como estimo o meu?", a: "É o que os anunciantes pagam a cada 1000 visualizações monetizadas; varia por nicho e país do público, geralmente entre $2 e $10." },
+          { q: "Todas as visualizações geram receita?", a: "Não, só contam as visualizações monetizadas (com anúncio exibido), e nem todo espectador vê o anúncio completo." },
+          { q: "Inclui membros ou Super Chat?", a: "Não, esta calculadora estima apenas a receita de anúncios (CPM); outras fontes de receita são somadas à parte." },
+        ]
       }
     }
   },
@@ -1849,7 +1894,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Más estadísticas",
         moreToolsIntro: "Entiende mejor tu canal:",
         faqTitle: "Preguntas frecuentes",
-        faqs: [{ q: "¿Qué es un buen CTR?", a: "En YouTube, un CTR entre el 2% y el 10% se considera normal." }]
+        faqs: [
+          { q: "¿Qué es un buen CTR?", a: "En YouTube, un CTR entre el 2% y el 10% se considera normal." },
+          { q: "¿Dónde encuentro mis impresiones y CTR reales?", a: "En YouTube Studio: entra a \"Contenido\", selecciona un video y revisa su pestaña de alcance del espectador." },
+          { q: "¿Un CTR bajo siempre es malo?", a: "No necesariamente; depende del tema y el tamaño del canal, así que compararlo con tus propios videos anteriores es más útil que una cifra fija." },
+          { q: "¿Esta calculadora guarda mis datos?", a: "No, el cálculo se hace en tu navegador y no se almacena ni se envía a ningún servidor." },
+        ]
       },
       en: {
         metaTitle: "YouTube View Ratio Calculator Online",
@@ -1866,7 +1916,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "More Statistics",
         moreToolsIntro: "Understand your channel better:",
         faqTitle: "Frequently Asked Questions",
-        faqs: [{ q: "What is a good CTR?", a: "On YouTube, a CTR between 2% and 10% is considered normal." }]
+        faqs: [
+          { q: "What is a good CTR?", a: "On YouTube, a CTR between 2% and 10% is considered normal." },
+          { q: "Where do I find my real impressions and CTR?", a: "In YouTube Studio: go to \"Content\", select a video, and check its audience reach tab." },
+          { q: "Is a low CTR always bad?", a: "Not necessarily; it depends on your topic and channel size, so comparing it against your own past videos is more useful than a fixed benchmark." },
+          { q: "Does this calculator store my data?", a: "No, the calculation runs entirely in your browser and nothing is stored or sent to a server." },
+        ]
       },
       pt: {
         metaTitle: "Calculadora de proporção de views YouTube",
@@ -1882,7 +1937,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Mais estatísticas",
         moreToolsIntro: "Entenda melhor seu canal:",
         faqTitle: "Perguntas frequentes",
-        faqs: [{ q: "O que é um bom CTR?", a: "No YouTube, um CTR entre 2% e 10% é considerado normal." }]
+        faqs: [
+          { q: "O que é um bom CTR?", a: "No YouTube, um CTR entre 2% e 10% é considerado normal." },
+          { q: "Onde encontro minhas impressões e CTR reais?", a: "No YouTube Studio: acesse \"Conteúdo\", selecione um vídeo e veja a aba de alcance do público." },
+          { q: "Um CTR baixo é sempre ruim?", a: "Não necessariamente; depende do tema e do tamanho do canal, então comparar com seus próprios vídeos anteriores é mais útil que um número fixo." },
+          { q: "Essa calculadora guarda meus dados?", a: "Não, o cálculo é feito no seu navegador e nada é armazenado ou enviado a um servidor." },
+        ]
       }
     }
   },
@@ -1969,7 +2029,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Explora más",
         moreToolsIntro: "Optimiza tu contenido con estas herramientas:",
         faqTitle: "Preguntas frecuentes",
-        faqs: [{ q: "¿Cuántos hashtags genera?", a: "Puedes elegir entre 10 y 30 hashtags." }]
+        faqs: [
+          { q: "¿Cuántos hashtags genera?", a: "Puedes elegir entre 10 y 30 hashtags." },
+          { q: "¿Mezclar hashtags de distinto tamaño realmente ayuda?", a: "Sí, combinar etiquetas muy populares con otras de nicho evita que tu post se pierda entre millones de publicaciones." },
+          { q: "¿Puedo usar los mismos hashtags en Reels y en el feed?", a: "Puedes, pero es mejor variarlos según el formato; Instagram penaliza levemente el uso idéntico y repetitivo en todas tus publicaciones." },
+          { q: "¿Dónde debo colocar los hashtags?", a: "Puedes ponerlos en el pie de foto o en el primer comentario; ambas opciones funcionan igual para el alcance." },
+        ]
       },
       en: {
         metaTitle: "Free Instagram Hashtag Generator for Viral Reach",
@@ -1986,7 +2051,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Explore more",
         moreToolsIntro: "Optimize your content with these tools:",
         faqTitle: "Frequently Asked Questions",
-        faqs: [{ q: "How many hashtags does it generate?", a: "You can choose between 10 and 30 hashtags." }]
+        faqs: [
+          { q: "How many hashtags does it generate?", a: "You can choose between 10 and 30 hashtags." },
+          { q: "Does mixing hashtag sizes actually help?", a: "Yes, combining very popular tags with niche ones keeps your post from getting lost among millions of others." },
+          { q: "Can I use the same hashtags on Reels and feed posts?", a: "You can, but it's better to vary them by format; Instagram slightly penalizes using the exact same set on every post." },
+          { q: "Where should I place the hashtags?", a: "You can add them in the caption or the first comment; both work equally well for reach." },
+        ]
       },
       pt: {
         metaTitle: "Gerador de hashtags para Instagram",
@@ -2003,7 +2073,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Explore mais",
         moreToolsIntro: "Otimize seu conteúdo com estas ferramentas:",
         faqTitle: "Perguntas frequentes",
-        faqs: [{ q: "Quantas hashtags ele gera?", a: "Você pode escolher entre 10 e 30 hashtags." }]
+        faqs: [
+          { q: "Quantas hashtags ele gera?", a: "Você pode escolher entre 10 e 30 hashtags." },
+          { q: "Misturar hashtags de tamanhos diferentes realmente ajuda?", a: "Sim, combinar etiquetas muito populares com outras de nicho evita que seu post se perca entre milhões de publicações." },
+          { q: "Posso usar as mesmas hashtags em Reels e no feed?", a: "Pode, mas é melhor variar conforme o formato; o Instagram penaliza levemente o uso idêntico e repetitivo em todas as publicações." },
+          { q: "Onde devo colocar as hashtags?", a: "Pode colocá-las na legenda ou no primeiro comentário; as duas opções funcionam igual para o alcance." },
+        ]
       }
     }
   },
@@ -2025,7 +2100,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Mejora tu Instagram",
         moreToolsIntro: "Otras herramientas para tu perfil:",
         faqTitle: "Preguntas frecuentes",
-        faqs: [{ q: "¿Puedo usarla para negocios?", a: "Sí, es ideal para perfiles personales y profesionales." }]
+        faqs: [
+          { q: "¿Puedo usarla para negocios?", a: "Sí, es ideal para perfiles personales y profesionales." },
+          { q: "¿Hay un límite de caracteres?", a: "Sí, Instagram permite hasta 150 caracteres en la bio; el generador ya tiene esto en cuenta." },
+          { q: "¿Puedo editar la bio generada?", a: "Sí, úsala como punto de partida y ajusta palabras o emojis a tu gusto antes de copiarla." },
+          { q: "¿Debo incluir un enlace?", a: "Instagram solo permite un enlace clicable en la bio, así que resérvalo para tu página más importante (tienda, Linktree, etc.)." },
+        ]
       },
       en: {
         metaTitle: "Free Instagram Bio Generator Online",
@@ -2042,7 +2122,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Improve your Instagram",
         moreToolsIntro: "Other tools for your profile:",
         faqTitle: "Frequently Asked Questions",
-        faqs: [{ q: "Can I use it for business?", a: "Yes, it is ideal for personal and professional profiles." }]
+        faqs: [
+          { q: "Can I use it for business?", a: "Yes, it is ideal for personal and professional profiles." },
+          { q: "Is there a character limit?", a: "Yes, Instagram allows up to 150 characters in a bio; the generator already accounts for this." },
+          { q: "Can I edit the generated bio?", a: "Yes, use it as a starting point and tweak words or emojis before copying it." },
+          { q: "Should I include a link?", a: "Instagram only allows one clickable link in the bio, so save it for your most important page (shop, Linktree, etc.)." },
+        ]
       },
       pt: {
         metaTitle: "Gerador de bio para Instagram",
@@ -2058,7 +2143,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Mais para seu perfil",
         moreToolsIntro: "Dê um toque profissional ao seu Instagram:",
         faqTitle: "Perguntas frequentes",
-        faqs: [{ q: "Posso usar emojis?", a: "Nossas sugerencias já incluem emojis otimizados." }]
+        faqs: [
+          { q: "Posso usar para negócios?", a: "Sim, é ideal para perfis pessoais e profissionais." },
+          { q: "Posso usar emojis?", a: "Sim, nossas sugestões já incluem emojis otimizados que você pode manter ou remover." },
+          { q: "Existe um limite de caracteres?", a: "Sim, o Instagram permite até 150 caracteres na bio; o gerador já considera esse limite." },
+          { q: "Devo incluir um link?", a: "O Instagram só permite um link clicável na bio, então reserve-o para sua página mais importante (loja, Linktree, etc.)." },
+        ]
       }
     }
   },
@@ -2080,7 +2170,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Herramientas de video",
         moreToolsIntro: "Potencia tus videos con estas utilidades:",
         faqTitle: "Preguntas frecuentes",
-        faqs: [{ q: "¿Sirve para otros formatos?", a: "Sí, muchas ideas funcionan para TikTok y Shorts." }]
+        faqs: [
+          { q: "¿Sirve para otros formatos?", a: "Sí, muchas ideas funcionan para TikTok y Shorts." },
+          { q: "¿Las ideas se repiten?", a: "No, cada vez que generas obtienes una nueva combinación basada en tu nicho y tema." },
+          { q: "¿Necesito equipo profesional para grabarlas?", a: "No, la mayoría de las ideas están pensadas para grabarse con el celular." },
+          { q: "¿Con qué frecuencia debería publicar Reels?", a: "Lo ideal es entre 3 y 5 veces por semana para mantener el alcance con el algoritmo." },
+        ]
       },
       en: {
         metaTitle: "Free Instagram Reels Ideas Generator Online",
@@ -2097,7 +2192,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Video Tools",
         moreToolsIntro: "Boost your videos with these utilities:",
         faqTitle: "Frequently Asked Questions",
-        faqs: [{ q: "Does it work for other formats?", a: "Yes, many ideas work for TikTok and Shorts." }]
+        faqs: [
+          { q: "Does it work for other formats?", a: "Yes, many ideas work for TikTok and Shorts." },
+          { q: "Do the ideas repeat?", a: "No, every time you generate you get a new combination based on your niche and topic." },
+          { q: "Do I need professional equipment to film them?", a: "No, most ideas are designed to be filmed with just a phone." },
+          { q: "How often should I post Reels?", a: "Ideally 3 to 5 times a week to keep up your reach with the algorithm." },
+        ]
       },
       pt: {
         metaTitle: "Ideias para Reels do Instagram",
@@ -2114,7 +2214,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Ferramentas de vídeo",
         moreToolsIntro: "Potencialize seus vídeos com estas utilidades:",
         faqTitle: "Perguntas frequentes",
-        faqs: [{ q: "Serve para outros formatos?", a: "Sim, muitas ideias funcionam para TikTok e Shorts." }]
+        faqs: [
+          { q: "Serve para outros formatos?", a: "Sim, muitas ideias funcionam para TikTok e Shorts." },
+          { q: "As ideias se repetem?", a: "Não, a cada geração você recebe uma nova combinação baseada no seu nicho e tema." },
+          { q: "Preciso de equipamento profissional para gravar?", a: "Não, a maioria das ideias foi pensada para ser gravada só com o celular." },
+          { q: "Com que frequência devo postar Reels?", a: "O ideal é entre 3 e 5 vezes por semana para manter o alcance pelo algoritmo." },
+        ]
       }
     }
   },
@@ -2135,7 +2240,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Mejora tus Reels",
         moreToolsIntro: "Todo lo que necesitas para tus videos cortos:",
         faqTitle: "Preguntas frecuentes",
-        faqs: [{ q: "¿Cuántos ganchos genera?", a: "Generamos 15 variaciones por cada tema." }]
+        faqs: [
+          { q: "¿Cuántos ganchos genera?", a: "Generamos 15 variaciones por cada tema." },
+          { q: "¿Puedo combinar varios ganchos en un mismo video?", a: "Sí, algunos creadores usan un gancho hablado y otro en texto en pantalla para reforzar el mensaje." },
+          { q: "¿Funcionan igual en TikTok y YouTube Shorts?", a: "La lógica es la misma (captar atención en los primeros segundos), aunque algunos ganchos funcionan mejor según el tono de cada plataforma." },
+          { q: "¿El gancho reemplaza un buen guion?", a: "No, el gancho solo abre la puerta; necesitas contenido de valor después para retener a la audiencia." },
+        ]
       },
       en: {
         metaTitle: "Free Instagram Reels Hook Generator Online Tool",
@@ -2151,7 +2261,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Improve your Reels",
         moreToolsIntro: "Everything you need for your short videos:",
         faqTitle: "Frequently Asked Questions",
-        faqs: [{ q: "How many hooks does it generate?", a: "We generate 15 variations for each topic." }]
+        faqs: [
+          { q: "How many hooks does it generate?", a: "We generate 15 variations for each topic." },
+          { q: "Can I combine several hooks in one video?", a: "Yes, some creators use a spoken hook plus an on-screen text hook to reinforce the message." },
+          { q: "Do they work the same on TikTok and YouTube Shorts?", a: "The logic is the same (grab attention in the first seconds), though some hooks land better depending on each platform's tone." },
+          { q: "Does a hook replace a good script?", a: "No, the hook just opens the door; you still need valuable content afterward to keep viewers watching." },
+        ]
       },
       pt: {
         metaTitle: "Ganchos para Reels do Instagram",
@@ -2167,7 +2282,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Melhore seus Reels",
         moreToolsIntro: "Tudo o que você precisa para seus vídeos curtos:",
         faqTitle: "Perguntas frequentes",
-        faqs: [{ q: "Quantos ganchos ele gera?", a: "Geramos 15 variações para cada tema." }]
+        faqs: [
+          { q: "Quantos ganchos ele gera?", a: "Geramos 15 variações para cada tema." },
+          { q: "Posso combinar vários ganchos no mesmo vídeo?", a: "Sim, alguns criadores usam um gancho falado e outro em texto na tela para reforçar a mensagem." },
+          { q: "Funcionam igual no TikTok e no YouTube Shorts?", a: "A lógica é a mesma (prender atenção nos primeiros segundos), embora alguns ganchos funcionem melhor dependendo do tom de cada plataforma." },
+          { q: "O gancho substitui um bom roteiro?", a: "Não, o gancho só abre a porta; você ainda precisa de conteúdo de valor depois para manter o público assistindo." },
+        ]
       }
     }
   },
@@ -2188,7 +2308,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Más para Facebook",
         moreToolsIntro: "Optimiza tu presencia en Facebook:",
         faqTitle: "Preguntas frecuentes",
-        faqs: [{ q: "¿Es seguro?", a: "Totalmente, no pedimos acceso a tu cuenta." }]
+        faqs: [
+          { q: "¿Es seguro?", a: "Totalmente, no pedimos acceso a tu cuenta." },
+          { q: "¿Puedo usarlo para una página de empresa?", a: "Sí, funciona igual de bien para perfiles personales, páginas de marca o grupos de Facebook." },
+          { q: "¿Los textos funcionan también en Facebook Ads?", a: "Puedes usarlos como base, pero los anuncios suelen necesitar un copy más corto y con llamada a la acción directa." },
+          { q: "¿Incluye emojis o hashtags?", a: "Los textos se enfocan en el mensaje; puedes añadir emojis o hashtags después según el estilo de tu página." },
+        ]
       },
       en: {
         metaTitle: "Free Facebook Post Generator Online",
@@ -2204,7 +2329,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "More for Facebook",
         moreToolsIntro: "Optimize your Facebook presence:",
         faqTitle: "Frequently Asked Questions",
-        faqs: [{ q: "Is it safe?", a: "Totally, we don't ask for access to your account." }]
+        faqs: [
+          { q: "Is it safe?", a: "Totally, we don't ask for access to your account." },
+          { q: "Can I use it for a business page?", a: "Yes, it works equally well for personal profiles, brand pages, or Facebook groups." },
+          { q: "Do the texts also work for Facebook Ads?", a: "You can use them as a starting point, but ads usually need shorter copy with a direct call to action." },
+          { q: "Does it include emojis or hashtags?", a: "The texts focus on the message; you can add emojis or hashtags afterward to match your page's style." },
+        ]
       },
       pt: {
         metaTitle: "Gerador de posts para Facebook",
@@ -2220,7 +2350,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Mais para Facebook",
         moreToolsIntro: "Otimize sua presença no Facebook:",
         faqTitle: "Perguntas frequentes",
-        faqs: [{ q: "É seguro?", a: "Totalmente, não pedimos acesso à sua conta." }]
+        faqs: [
+          { q: "É seguro?", a: "Totalmente, não pedimos acesso à sua conta." },
+          { q: "Posso usar para uma página de empresa?", a: "Sim, funciona igualmente bem para perfis pessoais, páginas de marca ou grupos do Facebook." },
+          { q: "Os textos também funcionam em anúncios do Facebook?", a: "Pode usá-los como base, mas anúncios geralmente precisam de um copy mais curto e com chamada para ação direta." },
+          { q: "Inclui emojis ou hashtags?", a: "Os textos focam na mensagem; você pode adicionar emojis ou hashtags depois, conforme o estilo da sua página." },
+        ]
       }
     }
   },
@@ -2241,7 +2376,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Herramientas de Marketing",
         moreToolsIntro: "Lleva tu marketing al siguiente nivel:",
         faqTitle: "Preguntas frecuentes",
-        faqs: [{ q: "¿Genera varios anuncios?", a: "Sí, generamos 5 variaciones completas." }]
+        faqs: [
+          { q: "¿Genera varios anuncios?", a: "Sí, generamos 5 variaciones completas." },
+          { q: "¿Los textos cumplen las políticas de anuncios de Meta?", a: "Son un punto de partida; siempre revisa que tu copy final cumpla con las políticas de contenido publicitario de Meta antes de publicar." },
+          { q: "¿Sirve para Instagram Ads también?", a: "Sí, al administrarse desde el mismo gestor (Meta Ads Manager), el copy funciona igual para campañas de Facebook e Instagram." },
+          { q: "¿Qué tan largo debe ser un buen anuncio?", a: "Depende del objetivo, pero los textos cortos y directos suelen rendir mejor en el feed, mientras que los más largos funcionan en formatos como Carrusel." },
+        ]
       },
       en: {
         metaTitle: "Free Facebook Ad Copy Generator Online",
@@ -2257,7 +2397,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Marketing Tools",
         moreToolsIntro: "Take your marketing to the next level:",
         faqTitle: "Frequently Asked Questions",
-        faqs: [{ q: "Does it generate multiple ads?", a: "Yes, we generate 5 complete variations." }]
+        faqs: [
+          { q: "Does it generate multiple ads?", a: "Yes, we generate 5 complete variations." },
+          { q: "Does the copy comply with Meta's ad policies?", a: "It's a starting point; always check that your final copy follows Meta's advertising content policies before publishing." },
+          { q: "Does it work for Instagram Ads too?", a: "Yes, since both run through the same manager (Meta Ads Manager), the copy works equally well for Facebook and Instagram campaigns." },
+          { q: "How long should a good ad be?", a: "It depends on the goal, but short, direct copy tends to perform better in feed, while longer copy works in formats like Carousel." },
+        ]
       },
       pt: {
         metaTitle: "Gerador de anúncios para Facebook",
@@ -2273,7 +2418,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Ferramentas de Marketing",
         moreToolsIntro: "Leve seu marketing ao próximo nível:",
         faqTitle: "Perguntas frequentes",
-        faqs: [{ q: "Ele gera vários anúncios?", a: "Sim, geramos 5 variações completas." }]
+        faqs: [
+          { q: "Ele gera vários anúncios?", a: "Sim, geramos 5 variações completas." },
+          { q: "Os textos seguem as políticas de anúncios da Meta?", a: "São um ponto de partida; sempre confira se o seu copy final segue as políticas de conteúdo publicitário da Meta antes de publicar." },
+          { q: "Também serve para anúncios do Instagram?", a: "Sim, como os dois são gerenciados pelo mesmo painel (Meta Ads Manager), o copy funciona igual para campanhas do Facebook e do Instagram." },
+          { q: "Qual o tamanho ideal de um anúncio?", a: "Depende do objetivo, mas textos curtos e diretos costumam funcionar melhor no feed, enquanto textos mais longos rendem em formatos como Carrossel." },
+        ]
       }
     }
   },
@@ -2294,7 +2444,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Más herramientas",
         moreToolsIntro: "Otras utilidades que te pueden servir:",
         faqTitle: "Preguntas frecuentes",
-        faqs: [{ q: "¿Es para cualquier producto?", a: "Sí, funciona para tecnología, muebles, ropa, etc." }]
+        faqs: [
+          { q: "¿Es para cualquier producto?", a: "Sí, funciona para tecnología, muebles, ropa, etc." },
+          { q: "¿Funciona para Marketplace de otras plataformas, no solo Facebook?", a: "Sí, el texto generado es genérico y también sirve para OLX, Mercado Libre o grupos de compraventa." },
+          { q: "¿Debo incluir el precio en la descripción?", a: "Sí, indicar un precio claro reduce los mensajes preguntando \"¿cuánto cuesta?\"." },
+          { q: "¿Puedo generar varias versiones para el mismo producto?", a: "Sí, genera todas las que necesites y elige la que mejor se adapte a tu estilo." },
+        ]
       },
       en: {
         metaTitle: "Free Marketplace Text Generator for Online",
@@ -2310,7 +2465,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "More Tools",
         moreToolsIntro: "Other utilities that may be useful:",
         faqTitle: "Frequently Asked Questions",
-        faqs: [{ q: "Is it for any product?", a: "Yes, it works for tech, furniture, clothes, etc." }]
+        faqs: [
+          { q: "Is it for any product?", a: "Yes, it works for tech, furniture, clothes, etc." },
+          { q: "Does it work for marketplaces other than Facebook?", a: "Yes, the generated text is generic enough to also work for OLX, Mercado Libre, or other buy-and-sell groups." },
+          { q: "Should I include the price in the description?", a: "Yes, listing a clear price cuts down on messages asking \"how much does it cost?\"." },
+          { q: "Can I generate several versions for the same product?", a: "Yes, generate as many as you need and pick the one that fits your style best." },
+        ]
       },
       pt: {
         metaTitle: "Gerador de textos para Marketplace online",
@@ -2326,7 +2486,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Mais ferramentas",
         moreToolsIntro: "Outras utilidades que podem ser úteis:",
         faqTitle: "Perguntas frequentes",
-        faqs: [{ q: "É para qualquer produto?", a: "Sim, funciona para tecnologia, móveis, roupas, etc." }]
+        faqs: [
+          { q: "É para qualquer produto?", a: "Sim, funciona para tecnologia, móveis, roupas, etc." },
+          { q: "Funciona para outros marketplaces, não só o Facebook?", a: "Sim, o texto gerado é genérico e também serve para OLX, Mercado Livre ou grupos de compra e venda." },
+          { q: "Devo incluir o preço na descrição?", a: "Sim, colocar um preço claro reduz as mensagens perguntando \"quanto custa?\"." },
+          { q: "Posso gerar várias versões para o mesmo produto?", a: "Sim, gere quantas precisar e escolha a que mais combina com seu estilo." },
+        ]
       }
     }
   },
@@ -2347,7 +2512,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Todo para videos",
         moreToolsIntro: "Complementa tus videos con:",
         faqTitle: "Preguntas frecuentes",
-        faqs: [{ q: "¿Incluye hashtags?", a: "Sí, sugerimos los mejores para tu tema." }]
+        faqs: [
+          { q: "¿Incluye hashtags?", a: "Sí, sugerimos los mejores para tu tema." },
+          { q: "¿Cuánto debería durar mi video según el guion?", a: "El generador ajusta el ritmo del guion a la duración que elijas (por ejemplo 15, 30 o 60 segundos)." },
+          { q: "¿El guion incluye indicaciones de edición?", a: "No, se enfoca en el texto (hook, desarrollo, cierre y CTA); la edición y los cortes dependen de ti." },
+          { q: "¿Sirve para contenido educativo o solo entretenimiento?", a: "Funciona para ambos; solo ajusta el tema y el tono al generar." },
+        ]
       },
       en: {
         metaTitle: "Short Video Script Generator Online",
@@ -2363,7 +2533,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "All for videos",
         moreToolsIntro: "Complement your videos with:",
         faqTitle: "Frequently Asked Questions",
-        faqs: [{ q: "Does it include hashtags?", a: "Yes, we suggest the best ones for your topic." }]
+        faqs: [
+          { q: "Does it include hashtags?", a: "Yes, we suggest the best ones for your topic." },
+          { q: "How long should my video be based on the script?", a: "The generator adjusts the script's pacing to the duration you choose (e.g. 15, 30, or 60 seconds)." },
+          { q: "Does the script include editing cues?", a: "No, it focuses on the text itself (hook, body, closing, and CTA); editing and cuts are up to you." },
+          { q: "Does it work for educational content or only entertainment?", a: "It works for both; just adjust the topic and tone when generating." },
+        ]
       },
       pt: {
         metaTitle: "Gerador de roteiros para vídeos curtos grátis no",
@@ -2379,7 +2554,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Tudo para vídeos",
         moreToolsIntro: "Complemente seus vídeos com:",
         faqTitle: "Perguntas frequentes",
-        faqs: [{ q: "Inclui hashtags?", a: "Sim, sugerimos as melhores para o seu tema." }]
+        faqs: [
+          { q: "Inclui hashtags?", a: "Sim, sugerimos as melhores para o seu tema." },
+          { q: "Quanto tempo meu vídeo deve durar com base no roteiro?", a: "O gerador ajusta o ritmo do roteiro à duração escolhida (por exemplo 15, 30 ou 60 segundos)." },
+          { q: "O roteiro inclui indicações de edição?", a: "Não, ele foca no texto (gancho, desenvolvimento, fechamento e CTA); a edição e os cortes ficam por sua conta." },
+          { q: "Serve para conteúdo educativo ou só entretenimento?", a: "Funciona para os dois; basta ajustar o tema e o tom ao gerar." },
+        ]
       }
     }
   },
@@ -2400,7 +2580,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "Más herramientas",
         moreToolsIntro: "Sigue mejorando tus redes:",
         faqTitle: "Preguntas frecuentes",
-        faqs: [{ q: "¿Cuenta emojis?", a: "Sí, los detectamos correctamente." }]
+        faqs: [
+          { q: "¿Cuenta emojis?", a: "Sí, los detectamos correctamente." },
+          { q: "¿Los límites están actualizados?", a: "Sí, reflejan los límites vigentes de cada red social y se revisan periódicamente." },
+          { q: "¿Cuenta los caracteres igual que Twitter/X?", a: "Sí, usamos el mismo criterio de conteo que X para enlaces y caracteres especiales." },
+          { q: "¿Guarda el texto que pego?", a: "No, el conteo se hace en tu navegador y el texto no se envía a ningún servidor." },
+        ]
       },
       en: {
         metaTitle: "Social Media Character Counter Online Tool for",
@@ -2416,7 +2601,12 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         moreToolsTitle: "More Tools",
         moreToolsIntro: "Keep improving your networks:",
         faqTitle: "Frequently Asked Questions",
-        faqs: [{ q: "Does it count emojis?", a: "Yes, we detect them correctly." }]
+        faqs: [
+          { q: "Does it count emojis?", a: "Yes, we detect them correctly." },
+          { q: "Are the limits up to date?", a: "Yes, they reflect each social network's current limits and are reviewed periodically." },
+          { q: "Does it count characters the same way as Twitter/X?", a: "Yes, we use the same counting criteria as X for links and special characters." },
+          { q: "Does it store the text I paste?", a: "No, the count happens in your browser and the text is never sent to a server." },
+        ]
       },
       pt: {
         metaTitle: "Contador de caracteres para redes sociais",
@@ -2431,8 +2621,13 @@ export const extraToolsContent: Partial<Record<ToolKey, ToolConfig>> = {
         tips: ["Use parágrafos curtos.", "Não abuse das hashtags.", "Verifique a legibilidade."],
         moreToolsTitle: "Mais ferramentas",
         moreToolsIntro: "Continue melhorando suas redes:",
-        faqTitle: "Preguntas frecuentes",
-        faqs: [{ q: "Ele conta emojis?", a: "Sim, os detectamos corretamente." }]
+        faqTitle: "Perguntas frequentes",
+        faqs: [
+          { q: "Ele conta emojis?", a: "Sim, os detectamos corretamente." },
+          { q: "Os limites estão atualizados?", a: "Sim, eles refletem os limites atuais de cada rede social e são revisados periodicamente." },
+          { q: "Conta os caracteres do mesmo jeito que o Twitter/X?", a: "Sim, usamos o mesmo critério de contagem que o X para links e caracteres especiais." },
+          { q: "Ele guarda o texto que eu colo?", a: "Não, a contagem é feita no seu navegador e o texto nunca é enviado a um servidor." },
+        ]
       }
     }
   },
