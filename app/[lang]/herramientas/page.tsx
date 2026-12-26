@@ -6,6 +6,29 @@ import ToolIconBadge, { type ToolIconColor } from "@/components/ToolIconBadge";
 import { TOOL_ICON_MAP } from "@/lib/tool-icon-map";
 import { getToolPageContent, type ToolKey } from "@/lib/tools-content";
 
+const POPULAR_TOOL_DESCRIPTIONS: Record<string, Record<SupportedLang, string>> = {
+  soundsLibrary: {
+    es: "Escucha, descarga y usa efectos de sonido, memes de audio y música para tus videos de TikTok, Reels y Shorts.",
+    en: "Listen to, download and use sound effects, meme audio and music for your TikTok, Reels and Shorts videos.",
+    pt: "Ouça, baixe e use efeitos sonoros, áudios de memes e música para seus vídeos do TikTok, Reels e Shorts.",
+  },
+  memesLibrary: {
+    es: "Explora y descarga plantillas de memes en video optimizadas para web, listas para TikTok, Reels y Shorts.",
+    en: "Browse and download web-optimized meme video templates, ready for TikTok, Reels and Shorts.",
+    pt: "Explore e baixe modelos de memes em vídeo otimizados para web, prontos para TikTok, Reels e Shorts.",
+  },
+  stickersLibrary: {
+    es: "Descarga stickers en video gratis, listos para enviar por WhatsApp o usar en tus ediciones.",
+    en: "Download free video stickers, ready to send on WhatsApp or use in your edits.",
+    pt: "Baixe figurinhas em vídeo grátis, prontas para enviar pelo WhatsApp ou usar nas suas edições.",
+  },
+  soundStickerGenerator: {
+    es: "Sube una imagen, elige un sonido y genera un video corto listo para enviar como sticker.",
+    en: "Upload an image, pick a sound and generate a short video ready to send as a sticker.",
+    pt: "Envie uma imagem, escolha um som e gere um vídeo curto pronto para enviar como figurinha.",
+  },
+};
+
 const TAG_LABELS: Record<ToolIconColor, Record<SupportedLang, string>> = {
   tiktok: { es: "TikTok", en: "TikTok", pt: "TikTok" },
   youtube: { es: "YouTube", en: "YouTube", pt: "YouTube" },
@@ -195,6 +218,10 @@ const pageContent = {
       randomTeamGenerator: "Generador de equipos aleatorios",
       sleepCycleCalculator: "Calculadora de ciclos de sueño",
       macroCalculator: "Calculadora de macros",
+      soundsLibrary: "Biblioteca de sonidos",
+      memesLibrary: "Memes gratis",
+      stickersLibrary: "Stickers para WhatsApp",
+      soundStickerGenerator: "Generador de stickers con sonido",
     },
     faq: [
       { q: "¿Son gratuitas todas las herramientas?", a: "Sí, todas las herramientas de Clipnexo son completamente gratuitas, no requieren registro ni instalación." },
@@ -380,6 +407,10 @@ const pageContent = {
       randomTeamGenerator: "Random Team Generator",
       sleepCycleCalculator: "Sleep Cycle Calculator",
       macroCalculator: "Macro Calculator",
+      soundsLibrary: "Sound Library",
+      memesLibrary: "Free Memes",
+      stickersLibrary: "WhatsApp Stickers",
+      soundStickerGenerator: "Sound Sticker Generator",
     },
     faq: [
       { q: "Are all tools free?", a: "Yes, all Clipnexo tools are completely free, no registration or installation required." },
@@ -565,6 +596,10 @@ const pageContent = {
       randomTeamGenerator: "Gerador de equipes aleatórias",
       sleepCycleCalculator: "Calculadora de ciclos de sono",
       macroCalculator: "Calculadora de macros",
+      soundsLibrary: "Biblioteca de sons",
+      memesLibrary: "Memes grátis",
+      stickersLibrary: "Figurinhas para WhatsApp",
+      soundStickerGenerator: "Gerador de figurinhas com som",
     },
     faq: [
       { q: "Todas as ferramentas são gratuitas?", a: "Sim, todas as ferramentas do Clipnexo são completamente gratuitas, sem necessidade de registro ou instalação." },
@@ -600,10 +635,10 @@ export default async function ToolsPage({ params }: PageProps) {
   const t = pageContent[currentLang];
 
   const popularTools = [
-    { key: "tiktokHashtags", name: t.tools.tiktokHashtags },
-    { key: "instagramCaptionGenerator", name: t.tools.instagramCaptionGenerator },
-    { key: "youtubeTitleGenerator", name: t.tools.youtubeTitleGenerator },
-    { key: "socialMediaCharacterCounter", name: t.tools.socialMediaCharacterCounter },
+    { key: "soundsLibrary", name: t.tools.soundsLibrary, description: POPULAR_TOOL_DESCRIPTIONS.soundsLibrary[currentLang] },
+    { key: "memesLibrary", name: t.tools.memesLibrary, description: POPULAR_TOOL_DESCRIPTIONS.memesLibrary[currentLang] },
+    { key: "stickersLibrary", name: t.tools.stickersLibrary, description: POPULAR_TOOL_DESCRIPTIONS.stickersLibrary[currentLang] },
+    { key: "soundStickerGenerator", name: t.tools.soundStickerGenerator, description: POPULAR_TOOL_DESCRIPTIONS.soundStickerGenerator[currentLang] },
   ] as const;
 
   const clusters = [
@@ -848,7 +883,6 @@ export default async function ToolsPage({ params }: PageProps) {
         <div className="tool-card-grid">
           {popularTools.map((item) => {
             const meta = TOOL_ICON_MAP[item.key as RouteKey];
-            const description = getToolPageContent(item.key as ToolKey, currentLang).lead;
             return (
               <Link key={item.key} href={getLocalizedRoute(item.key, currentLang)} className="tool-card-rich">
                 <div className="tool-card-rich-top">
@@ -856,7 +890,7 @@ export default async function ToolsPage({ params }: PageProps) {
                   {meta && <span className="tool-card-rich-tag">{TAG_LABELS[meta.color][currentLang]}</span>}
                 </div>
                 <span className="tool-card-rich-title">{item.name}</span>
-                <span className="tool-card-rich-desc">{description}</span>
+                <span className="tool-card-rich-desc">{item.description}</span>
                 <span className="tool-card-rich-cta">
                   {t.openTool}
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
