@@ -1,0 +1,57 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgAdcreative" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a0b2e"/>
+      <stop offset="55%" stop-color="#240f3d"/>
+      <stop offset="100%" stop-color="#100620"/>
+    </linearGradient>
+    <linearGradient id="brandGradAdcreative" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b2ff0"/>
+      <stop offset="50%" stop-color="#c026d3"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    <radialGradient id="glowAdcreative" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c026d3" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#c026d3" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bgAdcreative)"/>
+  <circle cx="1000" cy="150" r="360" fill="url(#glowAdcreative)"/>
+  <circle cx="105" cy="515" r="4" fill="#c026d3" opacity="0.8"/>
+  <circle cx="1125" cy="465" r="6" fill="#f472b6" opacity="0.6"/>
+  <circle cx="985" cy="525" r="3" fill="#8b2ff0" opacity="0.7"/>
+
+  <!-- Brand motif: bullseye target pierced by a lightning bolt -->
+  <g transform="translate(935,160)">
+    <circle cx="0" cy="0" r="100" fill="none" stroke="url(#brandGradAdcreative)" stroke-width="10" opacity="0.85"/>
+    <circle cx="0" cy="0" r="66" fill="none" stroke="url(#brandGradAdcreative)" stroke-width="9" opacity="0.75"/>
+    <circle cx="0" cy="0" r="32" fill="url(#brandGradAdcreative)" opacity="0.9"/>
+    <polygon points="16,-112 -40,18 -8,18 -22,112 44,-16 10,-16" fill="#fdf2ff" opacity="0.95"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="80" y="300" font-family="Arial, Helvetica, sans-serif" font-size="90" font-weight="900" fill="url(#brandGradAdcreative)">ADCREATIVE</text>
+  <text x="80" y="395" font-family="Arial, Helvetica, sans-serif" font-size="90" font-weight="900" fill="url(#brandGradAdcreative)">AI</text>
+
+  <text x="82" y="440" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#f1dcf7">Genera anuncios con IA</text>
+  <text x="82" y="475" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#b193c4">Creatividades publicitarias que convierten más</text>
+
+  <line x1="82" y1="505" x2="460" y2="505" stroke="#c026d3" stroke-width="2" opacity="0.5"/>
+  <g transform="translate(82,520)" opacity="0.85">
+    <rect x="0" y="30" width="10" height="20" rx="2" fill="#8b2ff0"/>
+    <rect x="16" y="18" width="10" height="32" rx="2" fill="#c026d3"/>
+    <rect x="32" y="6" width="10" height="44" rx="2" fill="#f472b6"/>
+    <rect x="48" y="22" width="10" height="28" rx="2" fill="#c026d3"/>
+    <rect x="64" y="12" width="10" height="38" rx="2" fill="#8b2ff0"/>
+  </g>
+
+  <!-- Clipnexo watermark -->
+  <g transform="translate(958,548)" opacity="0.92">
+    <rect x="0" y="0" width="212" height="56" rx="12" fill="#13081f" opacity="0.55"/>
+    <rect x="14" y="14" width="28" height="28" rx="7" fill="url(#brandGradAdcreative)"/>
+    <polygon points="24,21 24,35 36,28" fill="#13081f"/>
+    <text x="50" y="30" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#fbf2ff">CLIPNEXO</text>
+    <text x="50" y="45" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#c19fd4">clipnexo.com</text>
+  </g>
+</svg>

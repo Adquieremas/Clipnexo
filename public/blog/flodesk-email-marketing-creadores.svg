@@ -1,0 +1,55 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgFlodesk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#290d1b"/>
+      <stop offset="55%" stop-color="#331024"/>
+      <stop offset="100%" stop-color="#150509"/>
+    </linearGradient>
+    <linearGradient id="brandGradFlodesk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="50%" stop-color="#f43f8d"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <radialGradient id="glowFlodesk" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f43f8d" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#f43f8d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bgFlodesk)"/>
+  <circle cx="1000" cy="150" r="360" fill="url(#glowFlodesk)"/>
+  <circle cx="105" cy="515" r="4" fill="#fb7185" opacity="0.8"/>
+  <circle cx="1125" cy="465" r="6" fill="#ec4899" opacity="0.6"/>
+  <circle cx="985" cy="525" r="3" fill="#f43f8d" opacity="0.7"/>
+
+  <!-- Brand motif: envelope with a flowing wavy line -->
+  <g transform="translate(930,180)">
+    <rect x="-110" y="-70" width="220" height="150" rx="14" fill="#331024" stroke="url(#brandGradFlodesk)" stroke-width="5"/>
+    <path d="M -110 -70 L 0 20 L 110 -70" fill="none" stroke="url(#brandGradFlodesk)" stroke-width="5"/>
+    <path d="M -130 40 C -70 0, -10 90, 50 30 C 90 -10, 110 50, 140 20" fill="none" stroke="url(#brandGradFlodesk)" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="80" y="350" font-family="Arial, Helvetica, sans-serif" font-size="108" font-weight="900" fill="url(#brandGradFlodesk)">FLODESK</text>
+
+  <text x="82" y="405" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#f7dce6">Email marketing con diseño</text>
+  <text x="82" y="440" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#c48fa3">Newsletters bonitas sin saber diseñar</text>
+
+  <line x1="82" y1="470" x2="460" y2="470" stroke="#f43f8d" stroke-width="2" opacity="0.5"/>
+  <g transform="translate(82,485)" opacity="0.85">
+    <rect x="0" y="30" width="10" height="20" rx="2" fill="#fb7185"/>
+    <rect x="16" y="18" width="10" height="32" rx="2" fill="#f43f8d"/>
+    <rect x="32" y="6" width="10" height="44" rx="2" fill="#ec4899"/>
+    <rect x="48" y="22" width="10" height="28" rx="2" fill="#f43f8d"/>
+    <rect x="64" y="12" width="10" height="38" rx="2" fill="#fb7185"/>
+  </g>
+
+  <!-- Clipnexo watermark -->
+  <g transform="translate(958,548)" opacity="0.92">
+    <rect x="0" y="0" width="212" height="56" rx="12" fill="#1c0a12" opacity="0.55"/>
+    <rect x="14" y="14" width="28" height="28" rx="7" fill="url(#brandGradFlodesk)"/>
+    <polygon points="24,21 24,35 36,28" fill="#1c0a12"/>
+    <text x="50" y="30" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#fdf1f4">CLIPNEXO</text>
+    <text x="50" y="45" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#d6a0b4">clipnexo.com</text>
+  </g>
+</svg>

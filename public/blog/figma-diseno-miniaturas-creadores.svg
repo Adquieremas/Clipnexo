@@ -1,0 +1,59 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgFigma" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#161616"/>
+      <stop offset="55%" stop-color="#1c1c1c"/>
+      <stop offset="100%" stop-color="#0e0e0e"/>
+    </linearGradient>
+    <linearGradient id="brandGradFigma" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f24e1e"/>
+      <stop offset="25%" stop-color="#ff7262"/>
+      <stop offset="50%" stop-color="#a259ff"/>
+      <stop offset="75%" stop-color="#1abcfe"/>
+      <stop offset="100%" stop-color="#0acf83"/>
+    </linearGradient>
+    <radialGradient id="glowFigma" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a259ff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#a259ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bgFigma)"/>
+  <circle cx="1000" cy="150" r="360" fill="url(#glowFigma)"/>
+  <circle cx="105" cy="515" r="4" fill="#a259ff" opacity="0.8"/>
+  <circle cx="1125" cy="465" r="6" fill="#1abcfe" opacity="0.6"/>
+  <circle cx="985" cy="525" r="3" fill="#0acf83" opacity="0.7"/>
+
+  <!-- Brand motif: cluster of overlapping multicolor circles -->
+  <g transform="translate(930,180)">
+    <circle cx="-40" cy="-40" r="55" fill="#f24e1e" opacity="0.85"/>
+    <circle cx="30" cy="-60" r="45" fill="#ff7262" opacity="0.85"/>
+    <circle cx="60" cy="10" r="50" fill="#a259ff" opacity="0.85"/>
+    <circle cx="0" cy="40" r="48" fill="#1abcfe" opacity="0.85"/>
+    <circle cx="-55" cy="30" r="42" fill="#0acf83" opacity="0.85"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="80" y="350" font-family="Arial, Helvetica, sans-serif" font-size="130" font-weight="900" fill="url(#brandGradFigma)">FIGMA</text>
+
+  <text x="82" y="405" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#ececec">Diseña miniaturas y gráficos</text>
+  <text x="82" y="440" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#9a9a9a">Plantillas de marca reutilizables para creadores</text>
+
+  <line x1="82" y1="470" x2="460" y2="470" stroke="#a259ff" stroke-width="2" opacity="0.5"/>
+  <g transform="translate(82,485)" opacity="0.85">
+    <rect x="0" y="30" width="10" height="20" rx="2" fill="#f24e1e"/>
+    <rect x="16" y="18" width="10" height="32" rx="2" fill="#ff7262"/>
+    <rect x="32" y="6" width="10" height="44" rx="2" fill="#a259ff"/>
+    <rect x="48" y="22" width="10" height="28" rx="2" fill="#1abcfe"/>
+    <rect x="64" y="12" width="10" height="38" rx="2" fill="#0acf83"/>
+  </g>
+
+  <!-- Clipnexo watermark -->
+  <g transform="translate(958,548)" opacity="0.92">
+    <rect x="0" y="0" width="212" height="56" rx="12" fill="#131313" opacity="0.55"/>
+    <rect x="14" y="14" width="28" height="28" rx="7" fill="url(#brandGradFigma)"/>
+    <polygon points="24,21 24,35 36,28" fill="#131313"/>
+    <text x="50" y="30" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#f5f5f5">CLIPNEXO</text>
+    <text x="50" y="45" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#aaaaaa">clipnexo.com</text>
+  </g>
+</svg>

@@ -1,0 +1,60 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgOmnisend" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#210a0d"/>
+      <stop offset="55%" stop-color="#2a0d10"/>
+      <stop offset="100%" stop-color="#170608"/>
+    </linearGradient>
+    <linearGradient id="brandGradOmnisend" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="50%" stop-color="#f2615a"/>
+      <stop offset="100%" stop-color="#ff7f66"/>
+    </linearGradient>
+    <radialGradient id="glowOmnisend" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f2615a" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#f2615a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bgOmnisend)"/>
+  <circle cx="1000" cy="150" r="360" fill="url(#glowOmnisend)"/>
+  <circle cx="105" cy="515" r="4" fill="#ef4444" opacity="0.8"/>
+  <circle cx="1125" cy="465" r="6" fill="#ff7f66" opacity="0.6"/>
+  <circle cx="985" cy="525" r="3" fill="#f2615a" opacity="0.7"/>
+
+  <!-- Brand motif: envelope overlapping an SMS bubble, with a cart icon -->
+  <g transform="translate(900,180)">
+    <rect x="-110" y="-60" width="190" height="130" rx="12" fill="#2a0d10" stroke="url(#brandGradOmnisend)" stroke-width="5"/>
+    <path d="M -110 -60 L -15 10 L 80 -60" fill="none" stroke="url(#brandGradOmnisend)" stroke-width="5"/>
+    <path d="M 10 10 h90 a14 14 0 0 1 14 14 v50 a14 14 0 0 1 -14 14 h-56 l-26 22 v-22 h-14 a14 14 0 0 1 -14 -14 v-50 a14 14 0 0 1 14 -14 z" fill="url(#brandGradOmnisend)" opacity="0.95"/>
+    <g transform="translate(-70,95)">
+      <path d="M -20 -10 h12 l10 44 h50 l12 -32 h-64" fill="none" stroke="url(#brandGradOmnisend)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="20" cy="46" r="7" fill="url(#brandGradOmnisend)"/>
+      <circle cx="48" cy="46" r="7" fill="url(#brandGradOmnisend)"/>
+    </g>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="80" y="350" font-family="Arial, Helvetica, sans-serif" font-size="96" font-weight="900" fill="url(#brandGradOmnisend)">OMNISEND</text>
+
+  <text x="82" y="405" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#fadcdc">Email y SMS para tu tienda</text>
+  <text x="82" y="440" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#c48f8f">Automatiza carritos abandonados y más</text>
+
+  <line x1="82" y1="470" x2="460" y2="470" stroke="#f2615a" stroke-width="2" opacity="0.5"/>
+  <g transform="translate(82,485)" opacity="0.85">
+    <rect x="0" y="30" width="10" height="20" rx="2" fill="#ef4444"/>
+    <rect x="16" y="18" width="10" height="32" rx="2" fill="#f2615a"/>
+    <rect x="32" y="6" width="10" height="44" rx="2" fill="#ff7f66"/>
+    <rect x="48" y="22" width="10" height="28" rx="2" fill="#f2615a"/>
+    <rect x="64" y="12" width="10" height="38" rx="2" fill="#ef4444"/>
+  </g>
+
+  <!-- Clipnexo watermark -->
+  <g transform="translate(958,548)" opacity="0.92">
+    <rect x="0" y="0" width="212" height="56" rx="12" fill="#1c080b" opacity="0.55"/>
+    <rect x="14" y="14" width="28" height="28" rx="7" fill="url(#brandGradOmnisend)"/>
+    <polygon points="24,21 24,35 36,28" fill="#1c080b"/>
+    <text x="50" y="30" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#fdeeee">CLIPNEXO</text>
+    <text x="50" y="45" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#d6a0a0">clipnexo.com</text>
+  </g>
+</svg>

@@ -1,0 +1,56 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgLooka" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a0d22"/>
+      <stop offset="55%" stop-color="#3a1029"/>
+      <stop offset="100%" stop-color="#190812"/>
+    </linearGradient>
+    <linearGradient id="brandGradLooka" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ec4899"/>
+      <stop offset="50%" stop-color="#f4619a"/>
+      <stop offset="100%" stop-color="#ff8c69"/>
+    </linearGradient>
+    <radialGradient id="glowLooka" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f4619a" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#f4619a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bgLooka)"/>
+  <circle cx="1000" cy="150" r="360" fill="url(#glowLooka)"/>
+  <circle cx="105" cy="515" r="4" fill="#ec4899" opacity="0.8"/>
+  <circle cx="1125" cy="465" r="6" fill="#ff8c69" opacity="0.6"/>
+  <circle cx="985" cy="525" r="3" fill="#f4619a" opacity="0.7"/>
+
+  <!-- Brand motif: stack of overlapping color swatches -->
+  <g transform="translate(930,190)">
+    <rect x="-70" y="-30" width="120" height="120" rx="22" fill="#7c3aed" opacity="0.55" transform="rotate(-18)"/>
+    <rect x="-50" y="-50" width="120" height="120" rx="22" fill="#ec4899" opacity="0.7" transform="rotate(-6)"/>
+    <rect x="-30" y="-70" width="120" height="120" rx="22" fill="url(#brandGradLooka)" opacity="0.92" transform="rotate(8)"/>
+    <circle cx="18" cy="-8" r="10" fill="#fff1e8"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="80" y="350" font-family="Arial, Helvetica, sans-serif" font-size="130" font-weight="900" fill="url(#brandGradLooka)">LOOKA</text>
+
+  <text x="82" y="405" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#f7dce8">Logo y marca con IA</text>
+  <text x="82" y="440" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#c48fa0">Crea una identidad visual profesional en minutos</text>
+
+  <line x1="82" y1="470" x2="460" y2="470" stroke="#ec4899" stroke-width="2" opacity="0.5"/>
+  <g transform="translate(82,485)" opacity="0.85">
+    <rect x="0" y="30" width="10" height="20" rx="2" fill="#ec4899"/>
+    <rect x="16" y="18" width="10" height="32" rx="2" fill="#f4619a"/>
+    <rect x="32" y="6" width="10" height="44" rx="2" fill="#ff8c69"/>
+    <rect x="48" y="22" width="10" height="28" rx="2" fill="#f4619a"/>
+    <rect x="64" y="12" width="10" height="38" rx="2" fill="#ec4899"/>
+  </g>
+
+  <!-- Clipnexo watermark -->
+  <g transform="translate(958,548)" opacity="0.92">
+    <rect x="0" y="0" width="212" height="56" rx="12" fill="#1c0916" opacity="0.55"/>
+    <rect x="14" y="14" width="28" height="28" rx="7" fill="url(#brandGradLooka)"/>
+    <polygon points="24,21 24,35 36,28" fill="#1c0916"/>
+    <text x="50" y="30" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#fdf1f6">CLIPNEXO</text>
+    <text x="50" y="45" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#d19bb2">clipnexo.com</text>
+  </g>
+</svg>
